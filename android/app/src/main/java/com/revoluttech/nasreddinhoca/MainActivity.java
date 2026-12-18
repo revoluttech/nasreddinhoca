@@ -16,6 +16,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.window.OnBackInvokedDispatcher;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -65,6 +66,12 @@ public class MainActivity extends Activity {
         });
         web.setWebChromeClient(new WebChromeClient());
 
+        // Android 13+ (and required when targeting Android 16): system back gesture
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBack);
+        }
+
         if (state == null) web.loadUrl(START_URL);
         else web.restoreState(state);
         hideSystemBars();
@@ -112,13 +119,18 @@ public class MainActivity extends Activity {
         web.saveState(out);
     }
 
-    @Override
-    public void onBackPressed() {
-        // Back opens the in-game pause menu instead of closing the app at once.
+    /** Back pauses the game while playing; on a menu or the title screen it closes the app. */
+    private void handleBack() {
         web.evaluateJavascript(
-                "(function(){var p=document.getElementById('pause');var o=document.getElementById('ov');"
-                        + "if(o&&o.hidden&&p){p.click();return 'paused'}return 'menu'})()",
-                r -> { if (r != null && r.contains("menu")) MainActivity.super.onBackPressed(); });
+                "(function(){var p=document.getElementById('pause'),o=document.getElementById('ov'),s=document.getElementById('splash');"
+                        + "if(o&&o.hidden&&s&&s.hidden&&p){p.click();return 'paused'}return 'menu'})()",
+                r -> { if (r != null && r.contains("menu")) finish(); });
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {   // Android 12 and older
+        handleBack();
     }
 
     @Override

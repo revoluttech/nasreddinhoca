@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace "com.revoluttech.nasreddinhoca"
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.revoluttech.nasreddinhoca"
         minSdk 24
-        targetSdk 34
+        targetSdk 36
         // CI passes -PversionCode=<run number> so each build can be installed over the last one
         versionCode((project.findProperty("versionCode") ?: "1") as int)
         versionName "1.0." + (project.findProperty("versionCode") ?: "1")
@@ -51,8 +51,8 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    aaptOptions {
-        // keep .json, .mp3, .webp, .woff2 uncompressed-safe and readable by the asset loader
+    androidResources {
+        // media is already compressed; storing it as-is keeps the APK fast to read
         noCompress "mp3", "webp", "jpg", "woff2"
     }
 }
