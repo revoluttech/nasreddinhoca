@@ -46,8 +46,20 @@ gradle -p android assembleRelease        # Gradle 8.7+
 
 Or open the `android/` folder in Android Studio and press Run.
 
-The release build is signed with the Android debug key so it installs directly. Before publishing on Google
-Play, create your own keystore and add a `signingConfigs.release` block in `android/app/build.gradle`.
+### Signing
+
+Release builds are signed with the project's release key when these environment variables are set
+(in CI they come from the repository's Actions secrets):
+
+| Variable | GitHub secret |
+| --- | --- |
+| `ANDROID_KEYSTORE_FILE` (path to the `.jks`) | `ANDROID_KEYSTORE_BASE64` (the keystore, base64-encoded) |
+| `ANDROID_KEYSTORE_PASSWORD` | `ANDROID_KEYSTORE_PASSWORD` |
+| `ANDROID_KEY_ALIAS` | `ANDROID_KEY_ALIAS` |
+| `ANDROID_KEY_PASSWORD` | `ANDROID_KEY_PASSWORD` |
+
+Without them the build falls back to the Android debug key. The keystore is never committed (`*.jks` is
+in `.gitignore`). Each CI build also produces `HocaninKitaplari.aab`, the App Bundle for Google Play.
 
 ## Credits
 
