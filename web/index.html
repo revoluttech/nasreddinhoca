@@ -52,6 +52,22 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
 .bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
 .bub.kid{background:#ffe3df}.bub.kid::after{border-top-color:#ffe3df}
 .bub.heart{background:#e3f6ea;color:#16794a}.bub.heart::after{border-top-color:#e3f6ea}
+#splash{position:absolute;inset:0;z-index:20;overflow:hidden;background:#1d4e89;color:#fff}
+#splash[hidden]{display:none}
+#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+#splash::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,26,46,.62) 0%,rgba(12,26,46,.12) 38%,rgba(12,26,46,0) 58%,rgba(12,26,46,.55) 100%)}
+.sp-in{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
+.sp-kicker{margin:0;font-weight:800;font-size:15px;letter-spacing:.02em;color:#ffe7a8;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.sp-title{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:clamp(46px,13vw,84px);line-height:.92;margin:6px 0 0;color:#fff;text-shadow:0 3px 0 #d2402f,0 6px 18px rgba(0,0,0,.55)}
+.sp-btns{margin-top:auto;display:grid;gap:10px;width:min(320px,100%)}
+.sp-btns .btn{width:100%;font-size:17px;min-height:50px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.sp-go{font-size:20px!important;min-height:58px!important;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.sp-btns .btn.alt{background:rgba(255,255,255,.9);color:#10223a}
+.sp-note{margin:10px 0 0;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.sp-snd{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));right:10px;border:0;border-radius:99px;min-height:44px;padding:0 14px;background:rgba(16,34,58,.72);color:#fff;font-weight:800;font-size:14px}
+@media (min-aspect-ratio:1/1){.sp-in{align-items:flex-start;text-align:start;padding-left:6%;justify-content:center}.sp-btns{margin-top:22px}.sp-title{font-size:clamp(48px,7vw,92px)}}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;background:#1d4e89}
 </style>
 <style>
@@ -107,6 +123,20 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
     </div>
     <div id="stick" hidden><div id="knob"></div></div>
     <div id="ov" hidden></div>
+    <div id="splash" hidden>
+      <picture><source media="(min-aspect-ratio: 1/1)" srcset="tex/title_wide.jpg"><img src="tex/title_tall.jpg" alt="Nasreddin Hoca eşeğine ters binmiş, Akşehir'de taş köprüden geçiyor"></picture>
+      <div class="sp-in">
+        <p class="sp-kicker">Nasreddin Hoca ile Akşehir macerası</p>
+        <h2 class="sp-title">Hoca'nın<br>Kitapları</h2>
+        <div class="sp-btns">
+          <button class="btn sp-go" id="spGo">Oyuna başla</button>
+          <button class="btn alt" id="spLv">Bölümler</button>
+          <button class="btn alt" id="spRec">En iyi süreler</button>
+        </div>
+        <p class="sp-note" id="spNote">Kitapları topla, çocuklara ders ver!</p>
+      </div>
+      <button class="sp-snd" id="spSnd" aria-label="Sesi aç veya kapat">Ses</button>
+    </div>
   </div>
 </div>
 
@@ -206,7 +236,7 @@ function initAudio(){
 function play(n,vol=1,pan=0){if(!AC||!buf[n])return;const s=AC.createBufferSource();s.buffer=buf[n];const g=AC.createGain();g.gain.value=vol;s.connect(g);
   if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);p.connect(master)}else g.connect(master);s.start()}
 function loopVol(n,v){if(!AC||!buf[n])return;let L=loops[n];if(!L){const s=AC.createBufferSource();s.buffer=buf[n];s.loop=true;const g=AC.createGain();g.gain.value=0;s.connect(g);g.connect(master);s.start();L=loops[n]={s,g}}L.g.gain.setTargetAtTime(v,AC.currentTime,.35)}
-function setMute(m){muted=m;try{localStorage.setItem("hocaSes",m?"0":"1")}catch(e){}if(master)master.gain.setTargetAtTime(m?0:1,AC.currentTime,.05);$("snd").textContent=m?"Sessiz":"Ses";$("snd").setAttribute("aria-pressed",String(!m))}
+function setMute(m){muted=m;try{localStorage.setItem("hocaSes",m?"0":"1")}catch(e){}if(master)master.gain.setTargetAtTime(m?0:1,AC.currentTime,.05);$("snd").textContent=m?"Sessiz":"Ses";const sp=$("spSnd");if(sp)sp.textContent=m?"Sessiz":"Ses";$("snd").setAttribute("aria-pressed",String(!m))}
 document.addEventListener("pointerdown",initAudio,{capture:true});document.addEventListener("keydown",initAudio,{capture:true});
 
 /* ---------- Three.js ---------- */
@@ -504,15 +534,23 @@ function mixAmb(dt,chasing){if(!AC)return;ambT-=dt;if(ambT>0)return;ambT=.25;
 function show(html){OV.innerHTML=`<div class="panel">${html}</div>`;OV.hidden=false;$("hud").hidden=state==="title";$("stick").hidden=true;const f=OV.querySelector("button,input");f&&f.focus({preventScroll:true})}
 function hideOv(){OV.hidden=true;$("hud").hidden=false;$("stick").hidden=false}
 const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
-function title(){state="title";
+function splash(){state="title";OV.hidden=true;$("hud").hidden=true;$("stick").hidden=true;$("splash").hidden=false;
+  const s=prog.stars.reduce((a,b)=>a+b,0);$("spNote").textContent=s?`Toplam yıldız: ${s} / ${LV.length*3} · Kitapları topla, çocuklara ders ver!`:"Kitapları topla, çocuklara ders ver!";
+  $("spGo").textContent=prog.unlocked>0||s?"Devam et":"Oyuna başla";$("spGo").focus({preventScroll:true})}
+const hideSplash=()=>{$("splash").hidden=true};
+$("spGo").onclick=()=>{initAudio();hideSplash();const i=Math.min(prog.unlocked,LV.length-1);const next=prog.stars.findIndex((s,k)=>k<=prog.unlocked&&!s);startLevel(next>=0?next:i)};
+$("spLv").onclick=()=>{initAudio();hideSplash();title()};
+$("spRec").onclick=()=>{initAudio();hideSplash();records()};
+$("spSnd").onclick=()=>{initAudio();setMute(!muted)};
+function title(){state="title";$("splash").hidden=true;
   show(`<h2>Hoca'nın Kitapları</h2>
   <p>Nasreddin Hoca eşeğine yine ters binmiş. Kitapları Akşehir'e dağılmış: hepsini topla! Yaramaz çocuklar kitap kapar, komşular Hoca'yı lafa tutar. Nehre dikkat: Hoca ıslanırsa eşek kaçar!</p>
   <div class="lesson"><b>"Hocam, neden eşeğe ters biniyorsun?"</b><br>"Önünüzden gitsem size sırtımı dönerim, arkanızdan gitsem siz bana sırtınızı dönersiniz. Böyle binince hep yüz yüzeyiz!"</div>
   <h3>Bölümler</h3>
   <div class="lvls">${LV.map((l,i)=>`<button class="lv" data-l="${i}" ${i>prog.unlocked?"disabled":""}><b>${i+1}. ${esc(l.name)}</b><span class="stars">${i>prog.unlocked?"Kilitli":starStr(prog.stars[i])}</span>${prog.best[i][0]?`<span class="small" style="display:block">En iyi ${fmt(prog.best[i][0].t)}</span>`:""}</button>`).join("")}</div>
-  <div class="row"><button class="btn alt" id="rec">En iyi süreler</button></div>
+  <div class="row"><button class="btn alt" id="rec">En iyi süreler</button><button class="btn alt" id="home">Ana ekran</button></div>
   <p class="keys">Telefonda sol alttaki joystick'i, bilgisayarda ok tuşlarını ya da WASD'yi kullan. Sesi sağ üstteki düğmeden açıp kapatabilirsin.</p>`);
-  OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records}
+  OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records;$("home").onclick=splash}
 function startLevel(i){build(i);state="intro";const lv=LV[i];
   show(`<h2>${i+1}. ${esc(lv.name)}</h2><p>Bu bölümde <b>${total} kitap</b> var. ${kids.length} yaramaz çocuk ve ${nbs.length} meraklı komşu dolaşıyor.</p><p class="small">Nehirden taş köprüyle geç: Hoca suya düşerse ıslanır, eşek kaçar! Süre "Başla"ya basınca işler. Kitapları toplayınca çocuklara "${esc(lv.pz.title)}" dersini vereceksin.</p>${prog.best[i][0]?`<p class="small">Bu bölümün rekoru: <b>${fmt(prog.best[i][0].t)}</b> (${esc(prog.best[i][0].n)})</p>`:""}<div class="row"><button class="btn" id="go">Başla</button><button class="btn alt" id="back">Bölümler</button></div>`);
   $("go").onclick=()=>{state="play";hideOv()};$("back").onclick=title}
@@ -586,7 +624,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   mixAmb(dt,chasingN);
   placeBubbles(["play","celebrate","lesson"].includes(state)?dt:0);
   ren.render(scene,cam);requestAnimationFrame(loop)}
-function start(d){if(d&&d.prog)prog=d.prog;fixProg();prepModels();setMute(muted);resize();build(0);const l=$("loading");if(l)l.remove();title();requestAnimationFrame(loop)}
+function start(d){if(d&&d.prog)prog=d.prog;fixProg();prepModels();setMute(muted);resize();build(0);const l=$("loading");if(l)l.remove();splash();requestAnimationFrame(loop)}
 man.onLoad=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})};
 }
 </script>
