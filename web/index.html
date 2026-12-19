@@ -307,7 +307,7 @@ TEXN.forEach(n=>T[n]=tl.load(`tex/${n}.jpg`,t=>{t.encoding=THREE.sRGBEncoding;t.
 SPRN.forEach(n=>SP[n]=tl.load(`spr/${n}.webp`,t=>{t.encoding=THREE.sRGBEncoding}));
 /* 3B karakterler (Higgsfield / Meshy) */
 const MDL={hoca_donkey:{h:1.75,off:-Math.PI/2},donkey:{h:1.15,off:0},hoca_walk:{h:1.45,off:0},kid1:{h:.98,off:0},kid2:{h:.95,off:0},kid3:{h:1.0,off:0},nb_man:{h:1.45,off:0},nb_woman:{h:1.4,off:0}};
-const GL={};let BOOKM=null;if(THREE.GLTFLoader){const gll=new THREE.GLTFLoader(man);Object.keys(MDL).forEach(n=>gll.load(`mdl/${n}.json`,g=>{GL[n]=g}));gll.load("mdl/book.json",g=>{BOOKM=g.scene},undefined,()=>{})}
+const GL={};let BOOKM=null;if(THREE.GLTFLoader){const gll=new THREE.GLTFLoader(man);Object.keys(MDL).forEach(n=>gll.load(`mdl/${n}.json`,g=>{GL[n]=g}))}
 function skinBox(o){const B=new THREE.Box3(),v=new THREE.Vector3();let sk=false;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isSkinnedMesh){sk=true;const n=m.geometry.attributes.position.count;for(let i=0;i<n;i+=5){m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);B.expandByPoint(v)}}});return sk?B:new THREE.Box3().setFromObject(o)}
 function prepModels(){for(const n in GL){const g=GL[n],o=g.scene,B=skinBox(o),S=B.getSize(new THREE.Vector3()),M=MDL[n],k=M.h/S.y;M.k=k;M.p=[-(B.min.x+B.max.x)/2*k,-B.min.y*k,-(B.min.z+B.max.z)/2*k];
   o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.isSkinnedMesh)m.frustumCulled=false;const mt=m.material;if(mt){mt.metalness=0;mt.roughness=.9;if(mt.map)mt.map.encoding=THREE.sRGBEncoding;mt.needsUpdate=true}}});
@@ -411,11 +411,26 @@ function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas"
   r.addColorStop(0,"rgba(255,236,150,.95)");r.addColorStop(.35,"rgba(255,200,70,.45)");r.addColorStop(1,"rgba(255,180,40,0)");g.fillStyle=r;g.fillRect(0,0,128,128);
   g.fillStyle="rgba(255,255,230,.95)";for(const [x,y,s] of [[64,20,7],[104,64,5],[64,108,6],[22,64,5]]){g.beginPath();g.moveTo(x,y-s*2);g.lineTo(x+s*.5,y-s*.5);g.lineTo(x+s*2,y);g.lineTo(x+s*.5,y+s*.5);g.lineTo(x,y+s*2);g.lineTo(x-s*.5,y+s*.5);g.lineTo(x-s*2,y);g.lineTo(x-s*.5,y-s*.5);g.fill()}
   glowT=new THREE.CanvasTexture(c);return glowT}
-function makeBookMesh(){if(BOOKM){if(!bookProto){const o=BOOKM.clone(true),B=new THREE.Box3().setFromObject(o),S=B.getSize(new THREE.Vector3()),C=B.getCenter(new THREE.Vector3()),k=.62/Math.max(S.x,S.y,S.z);
-      o.position.set(-C.x*k,-C.y*k,-C.z*k);o.scale.setScalar(k);o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.material){m.material=new THREE.MeshLambertMaterial({map:m.material.map||null,color:m.material.map?0xffffff:0x9a2a1f});if(m.material.map)m.material.map.encoding=THREE.sRGBEncoding}}});bookProto=new THREE.Group();bookProto.add(o)}
-    return bookProto.clone(true)}
-  const cover=tmat("book_red"),pg=cmat(0xf1e2b8),lea=cmat(0x7a1f1a),m=new THREE.Mesh(box(.44,.11,.34),[pg,lea,cover,lea,pg,pg]);m.castShadow=true;return m}
-function addBook(i,j,k){const g=new THREE.Group();const bm=makeBookMesh();g.add(bm);
+/* sade, renkli kitaplar: deri kapak, ince yaldız çerçeve, küçük göbek */
+const BOOKC=[["#9a2a22","#6e1a15"],["#1f6b45","#134a2f"],["#1f4f8a","#143563"],["#7a4a24","#56321a"]];const bookMats={};
+function bookMat(k){const c=k%BOOKC.length;if(bookMats[c])return bookMats[c];const [base,dark]=BOOKC[c];
+  const cv=document.createElement("canvas");cv.width=256;cv.height=192;const g=cv.getContext("2d");
+  const gr=g.createLinearGradient(0,0,256,192);gr.addColorStop(0,base);gr.addColorStop(1,dark);g.fillStyle=gr;g.fillRect(0,0,256,192);
+  for(let n=0;n<900;n++){g.fillStyle=`rgba(0,0,0,${Math.random()*.08})`;g.fillRect(Math.random()*256,Math.random()*192,2,2)}
+  g.strokeStyle="#e8c25a";g.lineWidth=5;g.strokeRect(18,16,220,160);g.lineWidth=1.5;g.strokeRect(28,26,200,140);
+  g.fillStyle="#e8c25a";g.beginPath();g.moveTo(128,72);g.lineTo(152,96);g.lineTo(128,120);g.lineTo(104,96);g.closePath();g.fill();
+  g.fillStyle=dark;g.beginPath();g.arc(128,96,7,0,Math.PI*2);g.fill();
+  const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+  const pc=document.createElement("canvas");pc.width=64;pc.height=32;const pg=pc.getContext("2d");pg.fillStyle="#f3e6c4";pg.fillRect(0,0,64,32);pg.fillStyle="rgba(150,120,80,.35)";for(let y=2;y<32;y+=3)pg.fillRect(0,y,64,1);
+  const pt=new THREE.CanvasTexture(pc);pt.encoding=THREE.sRGBEncoding;
+  return bookMats[c]={cover:new THREE.MeshLambertMaterial({map:t}),edge:new THREE.MeshLambertMaterial({color:new THREE.Color(dark).convertSRGBToLinear()}),pages:new THREE.MeshLambertMaterial({map:pt})}}
+function makeBookMesh(k){const M=bookMat(k),o=new THREE.Group(),W=.5,D=.38,T=.035,P=.1;
+  const top=new THREE.Mesh(box(W,T,D),[M.edge,M.edge,M.cover,M.edge,M.edge,M.edge]);top.position.y=P/2+T/2;
+  const bot=new THREE.Mesh(box(W,T,D),[M.edge,M.edge,M.edge,M.cover,M.edge,M.edge]);bot.position.y=-P/2-T/2;
+  const pages=new THREE.Mesh(box(W-.03,P,D-.04),[M.pages,M.pages,M.pages,M.pages,M.pages,M.pages]);pages.position.x=.01;
+  const spine=new THREE.Mesh(box(.04,P+2*T,D),M.edge);spine.position.x=-W/2+.005;
+  [top,bot,pages,spine].forEach(m=>{m.castShadow=true;o.add(m)});o.rotation.z=.18;o.rotation.x=-.12;const w=new THREE.Group();w.add(o);return w}
+function addBook(i,j,k){const g=new THREE.Group();const bm=makeBookMesh(k);g.add(bm);
   const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85}));gl.scale.set(1.25,1.25,1);g.add(gl);
   const sp=blob(.6);sp.position.y=-.47;g.add(sp);g.position.set(i,.5,j);L.add(g);
   books.push({g,bm,gl,x:i,z:j,alive:true,ph:Math.random()*6})}
