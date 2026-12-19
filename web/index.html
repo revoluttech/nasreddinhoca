@@ -574,7 +574,7 @@ function update(dt){
   /* eşeğin koku oku */
   let nb=null,nd=1e9;for(const b of books)if(b.alive){const d=Math.hypot(b.x-hoca.x,b.z-hoca.z);if(d<nd){nd=d;nb=b}}
   if(arrow){const on=state==="play"&&!hoca.isFoot&&nb&&nd>1.7;arrow.visible=on;
-    if(on){const a=Math.atan2(nb.x-hoca.x,nb.z-hoca.z),r=1.35+Math.sin(t*5)*.1;arrow.position.set(hoca.x+Math.sin(a)*r,gy+.07,hoca.z+Math.cos(a)*r);arrow.rotation.y=a;arrow.children[1].material.opacity=.75+.25*Math.sin(t*6);
+    if(on){const a=Math.atan2(nb.x-hoca.x,nb.z-hoca.z),r=1.35+Math.sin(t*5)*.1;arrow.position.set(hoca.x+Math.sin(a)*r,gy+.07,hoca.z+Math.cos(a)*r);arrow.rotation.y=a+Math.PI;arrow.children[1].material.opacity=.75+.25*Math.sin(t*6);
       hint("arrow",`<span>Eşek en yakın kitabın kokusunu aldı. <b>Altın oku</b> takip et!</span>`)}}
   if(state==="play"&&!hoca.isFoot&&nb){sniffT-=dt;const now=performance.now()/1000;if(sniffT<=0&&nd>5&&now>talkUntil){sniffT=24+Math.random()*8;play("sniff",.7);setTimeout(()=>{if(state==="play"){say(hoca,"Eşeğim bir koku aldı. Kitap şu tarafta olmalı!","",2.8);play("h_koku",1)}},700);talkUntil=now+4}}
   if(state==="play"){const wn=[[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]].some(([a,b])=>isWater(hoca.x+a,hoca.z+b));if(wn&&!onBridge(hoca.x,hoca.z))hint("water",`<span>Nehre girme! Hoca ıslanır, eşek kaçar ve <b>bir can</b> gider. <b>Taş köprüden</b> geç.</span>`)}
