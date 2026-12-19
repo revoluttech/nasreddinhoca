@@ -9,19 +9,24 @@ children with puzzles drawn from his fıkras.
 
 ## Gameplay
 
-- Four levels: Akşehir Çarşısı, Nehir Kenarı, Hoca'nın Bağı, Akşam Meydanı.
-- Collect every book; children snatch books back, neighbours follow Hoca and stop him to ask about his
-  stories (he answers with the punchline of each fıkra).
-- Cross the river on the Ottoman stone bridges — if Hoca rides into the water he gets soaked and the
-  donkey runs away for a while.
-- Each level ends with a lesson puzzle (choose the punchline, order the story, match sayings, build the
-  saying from word tiles). A timer and a best-times table track your runs.
+- Four levels that get harder: level 1 has 5 books, one slow child and one neighbour; level 4 has 8 books,
+  four fast children and three neighbours.
+- Each level starts with a summary of one of **30 fıkras** (retold in our own words), drawn at random
+  without repeats until all 30 have been played.
+- Collect the glowing books. The donkey smells the nearest book and a golden arrow points the way.
+- Hoca has **3 lives**: a child catching him (and snatching a book) or riding into the river costs one.
+  Neighbours only stop him to ask about his stories. Hoca blinks only when a life is lost.
+- When every book is collected, the children and neighbours gather around Hoca and he tells the level's
+  story (voiced, with subtitles, skippable). Then come questions about that story: choose Hoca's
+  punchline, put the scenes in order, build his saying from word tiles.
+- A first-run visual guide explains the controls and every object; it is always available from the
+  `?` button. A timer and a best-times table track your runs.
 
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
-| `web/` | The complete game: one `index.html` plus textures (`tex/`), sprites (`spr/`), 3D characters (`mdl/`, glTF as JSON), sounds (`snd/`), fonts and three.js (`vendor/`). Works offline. |
+| `web/` | The complete game: one `index.html` plus textures (`tex/`), sprites (`spr/`), 3D characters (`mdl/`, glTF as JSON), sounds and story narrations (`snd/`), guide icons (`ui/`), fonts and three.js (`vendor/`). Works offline. |
 | `android/` | Minimal Android app (Java, WebView + `WebViewAssetLoader`) that packs `web/` into the APK and runs it full-screen. |
 | `.github/workflows/android.yml` | Builds the APK on every push to `main` and publishes it as a GitHub Release. |
 

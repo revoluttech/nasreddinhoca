@@ -108,6 +108,36 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
 .rt th,.rt td{text-align:start;padding:5px 6px;border-bottom:1px solid var(--soft)}
 .rt th{font-size:13px;color:var(--muted)}
 .rt tr.me td{background:light-dark(#fff4d6,#3a3214);font-weight:800}
+.storyc{border-radius:14px;padding:12px 14px;margin-top:10px;background:light-dark(#fff4d6,#3a3214);border:2px solid #e8a21a}
+.storyc .kick{margin:0;font-size:13px;font-weight:800;color:#b5770d;text-transform:uppercase;letter-spacing:.04em}
+.storyc h3{margin-top:2px!important;color:var(--red)!important}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.goal{display:flex;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--soft);border-radius:14px;padding:6px 8px;font-size:14px;line-height:1.2}
+.goal img,.goal .ic{width:44px;height:44px;object-fit:contain;flex:none}
+.goal b{display:block;font-size:15px}
+.ic{display:grid;place-items:center}
+.ic svg{width:40px;height:40px}
+.legend{display:grid;gap:8px;margin-top:8px}
+.legend .goal{align-items:flex-start}
+.legend .goal img,.legend .goal .ic{width:52px;height:52px}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:light-dark(#e6f6f6,#10333a);border-radius:14px;padding:10px 12px;margin-top:8px}
+.ctl svg{flex:none}
+.ctl p{margin:0;flex:1;min-width:180px}
+.kbd{display:inline-block;border:2px solid var(--muted);border-bottom-width:4px;border-radius:7px;padding:0 7px;font-weight:800;font-size:14px;line-height:1.5;margin:1px}
+.hearts{color:#ff5a5a;letter-spacing:1px;font-size:17px}
+.hearts .lost{color:rgba(255,255,255,.35)}
+.chip.hit{animation:hit .6s}
+@keyframes hit{30%{transform:scale(1.25);background:#d2402f}}
+#toast{position:absolute;z-index:4;left:50%;top:62px;transform:translateX(-50%);width:max-content;max-width:min(420px,88%);background:rgba(16,34,58,.86);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+#toast img{width:34px;height:34px;object-fit:contain;flex:none}
+body.app #toast{top:calc(64px + env(safe-area-inset-top))}
+#cap{position:absolute;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(640px,94%);background:rgba(255,250,238,.96);color:#10223a;border-radius:18px;padding:12px 16px 12px;box-shadow:0 8px 28px rgba(0,0,0,.35);border:3px solid #e8a21a}
+#cap .ck{margin:0;font-size:13px;font-weight:800;color:#b5770d;text-transform:uppercase;letter-spacing:.04em}
+#capT{font-family:"Baloo 2",sans-serif;font-size:22px;line-height:1.1;color:#d2402f;display:block}
+#capS{margin:6px 0 0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em}
+#capSkip{position:absolute;right:10px;top:8px;border:0;border-radius:99px;min-height:40px;padding:0 14px;background:#1d4e89;color:#fff;font-weight:800}
+#capBar{height:5px;border-radius:9px;background:#f1e2b8;margin-top:8px;overflow:hidden}
+#capBar i{display:block;height:100%;width:0;background:#e8a21a}
 #nm{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);flex:1;min-height:46px}
 </style>
 <div id="wrap">
@@ -117,11 +147,13 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
       <span class="chip" id="hName">Çarşı</span>
       <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z" fill="#fff"/><path d="M20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6z" fill="#ffd166"/></svg><span id="hBooks">0/0</span></span>
       <span class="chip" id="hTime"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 9v4l3 2M9 3h6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span id="hT">0:00</span></span>
-      <span class="chip" id="hHits">Kaptı 0</span>
+      <span class="chip" id="hLife" aria-label="Kalan can"><span class="hearts" id="hHearts">♥♥♥</span></span>
       <span class="chip" id="hWet" hidden style="background:#1f7fb8">Islak! Eşek kaçtı</span>
-      <button id="snd" class="tb" aria-pressed="true" aria-label="Sesi aç veya kapat">Ses</button><button id="pause" aria-label="Duraklat">II</button>
+      <button id="help" class="tb" aria-label="Nasıl oynanır">?</button><button id="snd" class="tb" style="margin-inline-start:0" aria-pressed="true" aria-label="Sesi aç veya kapat">Ses</button><button id="pause" aria-label="Duraklat">II</button>
     </div>
     <div id="stick" hidden><div id="knob"></div></div>
+    <div id="toast" hidden></div>
+    <div id="cap" hidden><p class="ck">Hikâye vakti</p><b id="capT"></b><p id="capS"></p><div id="capBar"><i id="capI"></i></div><button id="capSkip">Atla ›</button></div>
     <div id="ov" hidden></div>
     <div id="splash" hidden>
       <picture><source media="(min-aspect-ratio: 1/1)" srcset="tex/title_wide.jpg"><img src="tex/title_tall.jpg" alt="Nasreddin Hoca eşeğine ters binmiş, Akşehir'de taş köprüden geçiyor"></picture>
@@ -149,11 +181,11 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
 .credit{max-width:1000px;margin:-24px auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}
 </style>
 <section class="info">
-  <div><h3>Kitapları topla</h3><p>Joystick ya da ok tuşları / WASD ile Hoca'yı sür. Bölümdeki bütün kitapları topladığında ders vakti gelir.</p></div>
-  <div><h3>Çocuklara dikkat</h3><p>Yaramaz çocuklar kitap kapar ve haritaya geri fırlatır. Komşular Hoca'yı lafa tutup bir süre durdurur.</p></div>
+  <div><h3>Kitapları topla</h3><p>Joystick ya da ok tuşları / WASD ile Hoca'yı sür. Eşek en yakın kitabın kokusunu alır, altın ok yolu gösterir. Bütün kitaplar toplanınca herkes Hoca'nın etrafına toplanır ve Hoca bir fıkra anlatır.</p></div>
+  <div><h3>Üç can</h3><p>Yaramaz çocuk yakalarsa ya da Hoca nehre düşerse bir can gider. Komşular yalnızca lafa tutar, can almaz. İlk bölüm kolay, sonrakiler gittikçe zorlaşır.</p></div>
   <div><h3>Nehre dikkat</h3><p>Nehri Osmanlı taş köprülerinden geç. Hoca suya girerse sırılsıklam olur, eşek korkup kaçar; eşek dönene kadar Hoca yavaşça yürür.</p></div>
   <div><h3>Saate karşı</h3><p>Süre, bölüm başlayınca işler ve bulmaca çözülünce durur. En hızlı beş süre her bölümün tablosuna yazılır.</p></div>
-  <div><h3>Ders ver, ilerle</h3><p>Her bölümde Hoca'nın bir fıkrasına dayalı farklı bir bulmaca var. Doğru çözünce çocuklar uslanır, sonraki bölüm açılır.</p></div>
+  <div><h3>30 fıkra</h3><p>Her bölümde 30 fıkradan biri rastgele seçilir. Hoca hikâyeyi anlatır, sonra çocuklara o hikâyeden sorular sorar.</p></div>
   <div><h3>Akşehir'in sesleri</h3><p>Çarşının uğultusu, mektepte ders okuyan çocuklar, nehrin şırıltısı ve "Hocaaa!" diye seslenen komşular. Ses ilk dokunuşta başlar.</p></div>
 </section>
 <p class="credit">Dokular, 3B karakterler, müzik ve sesler Higgsfield ile üretildi.</p>
@@ -183,6 +215,13 @@ sents:[{hint:"Hoca pazardan döner; çocuklardan yalnızca parasını veren düd
 {hint:"Eşeği çalınan Hoca'yı herkes suçlayınca Hoca sorar:",words:["Hırsızın","hiç","mi","suçu","yok?"],extra:["kürküm","bülbül"]}],
 lesson:"Sıranızı bekleyin, hakkı hak edene verin ve suçu başkasına atmayın."}}
 ];
+const STORIES=[{"id":"kurk","t":"Ye Kürküm Ye","teaser":"Hoca bir düğüne eski giysileriyle gider; kimse ona yer göstermez. Eve dönüp en güzel kürkünü giyer ve geri gelir. Bu kez herkes onu başköşeye oturtur… Hoca'nın ne yaptığını hikâye vaktinde öğreneceksin!","narr":"Gelin çocuklar, oturun bakalım. Bir gün eski giysilerimle bir düğüne gittim. Kimse yüzüme bakmadı, bana bir yer bile göstermediler. Hemen eve döndüm, en güzel kürkümü giyip geri geldim. Bu kez herkes ayağa kalktı, beni başköşeye oturttu, önüme sıcak çorbalar koydu. Ben de kürkümün yenini çorbaya batırdım: Ye kürküm ye! dedim. Çünkü o ikram bana değil, kürküme yapılmıştı. İnsanlara giysisine göre değil, kalbine göre değer verin çocuklar.","a":"Ye kürküm ye! Bu ikram bana değil, kürküme yapıldı.","w":["Kürküm üşümesin diye ısıtıyorum.","Çorba soğumasın diye üstünü örtüyorum."],"sc":["Hoca eski giysileriyle düğüne gider, kimse ilgilenmez.","Eve dönüp en güzel kürkünü giyer.","Herkes onu başköşeye oturtur, önüne yemek koyar.","Hoca kürkün yenini çorbaya batırıp 'Ye kürküm ye!' der."],"words":["Ye","kürküm","ye!"],"x":["düğün","çorbam"],"lesson":"İnsanlara giysisine göre değil, kalbine göre değer verin."},{"id":"kazan","t":"Doğuran Kazan","teaser":"Hoca komşusundan ödünç bir kazan alır. Geri verirken içine küçük bir tencere koyar ve 'Kazanın doğurdu' der. Komşu çok sevinir… Peki kazanı ikinci kez alınca ne olur?","narr":"Gelin çocuklar, size kazanın hikâyesini anlatayım. Bir gün komşumdan ödünç bir kazan aldım. Geri verirken içine küçük bir tencere koydum: Kazanın doğurdu! dedim. Komşum çok sevindi, tencereyi de aldı. Sonra kazanı yine istedim, ama bu kez geri getirmedim. Komşum sorunca: Sizlere ömür, kazan öldü! dedim. Kazan ölür mü? diye bağırdı. Ben de: Doğurduğuna inandın da öldüğüne neden inanmıyorsun? dedim. Ödünç aldığınızı dürüstçe geri verin çocuklar.","a":"Doğurduğuna inandın da öldüğüne neden inanmıyorsun?","w":["Kazanlar da canlıdır komşu.","Tencereyi geri verirsen kazanı veririm."],"sc":["Hoca komşusundan ödünç bir kazan alır.","Kazanı içine küçük bir tencere koyarak geri verir: 'Kazanın doğurdu!'","Hoca kazanı yine ister ve bu kez geri getirmez.","'Kazan öldü' der; komşu şaşırınca Hoca cevabını verir."],"words":["Kazan","doğurdu,","kazan","öldü!"],"x":["tencere","sattı"],"lesson":"Ödünç aldığınızı dürüstçe ve zamanında geri verin."},{"id":"bulbul","t":"Acemi Bülbül","teaser":"Hoca komşusunun bahçesindeki armut ağacına çıkıp armut yemeye başlar. Tam o sırada bahçenin sahibi gelir! Hoca telaşla bülbül gibi ötmeye başlar…","narr":"Gelin çocuklar, size bir itirafım var. Bir gün komşumun bahçesindeki armut ağacına çıktım, armutları yemeye başladım. Bahçe sahibi gelince telaşlandım, bülbül gibi ötmeye başladım. Adam: Bülbül böyle mi öter? diye sordu. Ben de: Acemi bülbül ancak bu kadar öter! dedim. Herkes güldü, ama ben hatamı anladım. Başkasının bahçesine izinsiz girmeyin, hatanızı da bahanelerle örtmeyin çocuklar.","a":"Acemi bülbül ancak bu kadar öter!","w":["Bülbüller de armut sever.","Ağaca ben değil, rüzgâr çıktı."],"sc":["Hoca komşunun bahçesindeki armut ağacına çıkar.","Armutları yemeye başlar.","Bahçe sahibi gelince Hoca bülbül gibi ötmeye başlar.","'Bülbül böyle mi öter?' sorusuna 'Acemi bülbül bu kadar öter' der."],"words":["Acemi","bülbül","bu","kadar","öter!"],"x":["armut","kuş"],"lesson":"Başkasının malına izinsiz el uzatmayın, hatanızı bahaneyle örtmeyin."},{"id":"duduk","t":"Parayı Veren Düdüğü Çalar","teaser":"Hoca pazara gidecektir. Mahallenin bütün çocukları 'Bana düdük getir!' diye bağırır. Ama yalnızca bir çocuk Hoca'ya parasını uzatır… Akşam Hoca pazardan döner.","narr":"Gelin çocuklar, düdüğün hikâyesini bilir misiniz? Bir gün pazara gidecektim. Mahallenin bütün çocukları etrafımı sardı: Hocam bana düdük getir, bana da! Yalnızca bir çocuk bana parasını uzattı. Akşam pazardan tek bir düdükle döndüm ve onu parasını veren çocuğa verdim. Ötekiler: Hani bizimki? dediler. Ben de gülümsedim: Parayı veren düdüğü çalar! Sıranızı bekleyin, emeğe saygı gösterin çocuklar.","a":"Parayı veren düdüğü çalar!","w":["Düdükler pazarda bitmişti.","Herkese yarın getiririm."],"sc":["Hoca pazara gideceğini söyler.","Bütün çocuklar düdük ister, biri parasını verir.","Hoca pazardan tek bir düdükle döner.","Düdüğü parasını veren çocuğa verir."],"words":["Parayı","veren","düdüğü","çalar!"],"x":["pazar","alan"],"lesson":"Her işin bir emeği ve bedeli vardır; sıranızı bekleyin."},{"id":"halep","t":"Halep Oradaysa Arşın Burada","teaser":"Akşehir'de biri, Halep'teyken çok uzağa atladığını anlatıp durmaktadır. Herkes ona hayran kalmıştır. Hoca da dinler ve ona bir şey söyler…","narr":"Gelin çocuklar, size bir palavracının hikâyesini anlatayım. Adamın biri, Halep'teyken tam altmış arşın uzağa atladığını anlatıp övünüyordu. Ben de: Haydi, burada da atla da görelim! dedim. Adam: Ama ben Halep'te atladım! diye kıvırdı. Ben de gülümsedim: Halep oradaysa arşın burada! Yapabildiğiniz şeyi söyleyin, yapamadığınızla övünmeyin çocuklar.","a":"Halep oradaysa arşın burada!","w":["O zaman Halep'e gidelim.","Ben de Halep'te uçmuştum."],"sc":["Bir adam Halep'te çok uzağa atladığını anlatır.","Herkes ona hayran kalır.","Hoca 'Burada da atla da görelim' der.","Adam kıvırınca Hoca 'Halep oradaysa arşın burada' der."],"words":["Halep","oradaysa","arşın","burada!"],"x":["atla","uzak"],"lesson":"Palavra atmayın; iddianızı yapıp gösterin."},{"id":"hindi","t":"Bu Da Düşünür","teaser":"Pazarda konuşan küçük bir papağan çok pahalıya satılmaktadır. Hoca bunu görünce evden hindisini getirir ve ondan da çok para ister. Herkes şaşırır…","narr":"Gelin çocuklar, size pazardaki papağanı anlatayım. Pazarda küçücük bir papağan on iki altına satılıyordu, çünkü konuşabiliyordu. Ben de evden kocaman hindimi getirip on beş altın istedim. Papağan konuşuyor, seninki ne yapar? dediler. Ben de: Bu da düşünür! dedim. Çok konuşmak değil, düşünmek değerlidir çocuklar.","a":"Bu da düşünür!","w":["Bu da yumurtlar!","Bu daha büyük, daha çok eder!"],"sc":["Pazarda konuşan bir papağan pahalıya satılır.","Hoca evden hindisini getirir.","Hindi için papağandan çok para ister.","'Seninki ne yapar?' sorusuna 'Bu da düşünür' der."],"words":["Bu","da","düşünür!"],"x":["konuşur","papağan"],"lesson":"Çok konuşmak değil, düşünerek konuşmak değerlidir."},{"id":"yuruyus","t":"Yürüyüş","teaser":"Bir yolcu tarlada çalışan Hoca'ya köye kaç saatte varacağını sorar. Hoca hemen cevap vermez, ona 'Biraz yürü bakalım' der. Yolcu biraz gidince…","narr":"Gelin çocuklar, bir yolcunun hikâyesini anlatayım. Bir gün tarlada çalışırken bir yolcu geldi: Köye kaç saatte varırım? diye sordu. Ben de: Biraz yürü bakalım, dedim. Adam söylene söylene yürüdü. Biraz gidince arkasından seslendim: Üç saatte varırsın! Adam kızdı: Bunu baştan söylesene! Ben de: Senin nasıl yürüdüğünü nereden bilebilirdim? dedim. Cevap vermeden önce soruyu iyi anlayın çocuklar.","a":"Senin nasıl yürüdüğünü nereden bilebilirdim?","w":["Köy yerinden oynar, belli olmaz.","Ben de yeni hesapladım."],"sc":["Yolcu, köye kaç saatte varacağını sorar.","Hoca 'Biraz yürü bakalım' der.","Yolcu yürüyünce Hoca 'Üç saatte varırsın' diye seslenir.","Yolcu kızınca Hoca nedenini açıklar."],"words":["Nasıl","yürüdüğünü","bilmem","gerekti!"],"x":["köy","saat"],"lesson":"Doğru cevap verebilmek için önce durumu iyi anlayın."},{"id":"hirsiz","t":"Hırsızın Hiç mi Suçu Yok?","teaser":"Hoca'nın eşeği çalınır. Komşular toplanır ve hepsi Hoca'yı suçlamaya başlar: Kapını kilitlemedin, ahırın dökülüyor, haberin bile olmadı…","narr":"Gelin çocuklar, eşeğimin çalındığı günü anlatayım. Eşeğim çalınınca komşular toplandı. Biri: Neden kapına kilit takmadın? dedi. Öteki: Ahırın dökülüyor zaten! dedi. Bir başkası: Nasıl duymadın? dedi. Hepsi beni suçluyordu. Ben de dedim ki: Peki komşular, kabahatin hepsi benim mi? Hırsızın hiç mi suçu yok? Zor durumdaki birini suçlamak yerine ona yardım edin çocuklar.","a":"Kabahatin hepsi benim mi? Hırsızın hiç mi suçu yok?","w":["Haklısınız, yarın bir kilit alırım.","Eşek zaten yaşlıydı."],"sc":["Hoca'nın eşeği çalınır.","Komşular toplanır.","Herkes Hoca'yı suçlamaya başlar.","Hoca 'Hırsızın hiç mi suçu yok?' diye sorar."],"words":["Hırsızın","hiç","mi","suçu","yok?"],"x":["kilit","eşek"],"lesson":"Zor durumdaki birini suçlamayın; asıl suçluyu unutmayın."},{"id":"ay","t":"Kuyuya Düşen Ay","teaser":"Bir gece Hoca kuyudan su çekecekken suyun içinde ayı görür. 'Eyvah, ay kuyuya düşmüş!' der ve onu kurtarmaya karar verir…","narr":"Gelin çocuklar, ayı nasıl kurtardığımı anlatayım. Bir gece kuyudan su çekecektim, bir de baktım ki ay kuyunun içinde! Eyvah, ay kuyuya düşmüş! dedim. Hemen bir kanca bağlayıp çekmeye başladım. İp kopunca sırtüstü yere düştüm. Gözümü açınca gökyüzünde ayı gördüm. Oh, dedim, düştük ama ayı da kurtardık! Bir işte zarar görseniz de iyi yanına bakmayı bilin çocuklar.","a":"Düştük ama ayı da kurtardık!","w":["Bu ay başka bir ay olmalı.","Kuyuya bir daha bakmayacağım."],"sc":["Hoca gece kuyuda ayın yansımasını görür.","Ayın kuyuya düştüğünü sanır.","Kancayla çekerken ip kopar, Hoca sırtüstü düşer.","Gökte ayı görünce 'Ayı kurtardık!' der."],"words":["Ayı","da","kurtardık!"],"x":["kuyu","ip"],"lesson":"Zor anlarda bile işin iyi tarafını görmeyi bilin."},{"id":"maya","t":"Ya Tutarsa?","teaser":"Hoca elinde bir kap yoğurt mayasıyla gölün kenarına gelir ve kaşık kaşık suya maya çalmaya başlar. Görenler çok şaşırır…","narr":"Gelin çocuklar, gölün hikâyesini anlatayım. Bir gün elimde bir kap yoğurt mayasıyla gölün kenarına gittim. Kaşık kaşık mayayı suya dökmeye başladım. Görenler güldü: Hocam, hiç göl maya tutar mı? dediler. Ben de: Ya tutarsa? dedim. Tutarsa hepimize yoğurt olur! İmkânsız görünen işlere bile umutla başlamaktan korkmayın çocuklar.","a":"Ya tutarsa?","w":["Tutmasa da balıklar yer.","Tutar tutar, siz bekleyin."],"sc":["Hoca elinde maya ile göl kenarına gelir.","Mayayı kaşık kaşık suya döker.","Görenler 'Göl maya tutar mı?' diye güler.","Hoca 'Ya tutarsa?' der."],"words":["Ya","tutarsa?"],"x":["göl","yoğurt"],"lesson":"Umut etmekten ve denemekten vazgeçmeyin."},{"id":"testi","t":"Testi Kırılmadan Önce","teaser":"Hoca oğlunu çeşmeye su almaya gönderir. Eline testiyi verirken ona sıkı sıkı tembih eder. Komşu bunu görünce Hoca'ya bir soru sorar…","narr":"Gelin çocuklar, testinin hikâyesini anlatayım. Bir gün oğlumu çeşmeye su almaya gönderdim. Eline testiyi verirken: Sakın kırma, dikkat et! diye sıkı sıkı tembih ettim. Komşum gördü: Hocam, daha testiyi kırmadı ki, neden kızıyorsun? dedi. Ben de: Kırdıktan sonra söylemenin ne faydası var? dedim. Başınıza bir iş gelmeden önce tedbirinizi alın çocuklar.","a":"Kırdıktan sonra söylemenin ne faydası var?","w":["Testi kıymetli, dikkat etmeli.","Önceden söyledim ki sonra söylemeyeyim."],"sc":["Hoca oğlunu su almaya gönderir.","Eline testiyi verir.","'Sakın kırma!' diye sıkı tembih eder.","Komşu sorunca Hoca 'Kırdıktan sonra ne faydası var?' der."],"words":["Kırdıktan","sonra","ne","faydası","var?"],"x":["testi","su"],"lesson":"İş işten geçmeden önce tedbirli olun."},{"id":"kaz","t":"Kazın Ayağı","teaser":"Hoca, Timur'a hediye olarak kızarmış bir kaz götürür. Yolda canı çeker ve kazın bir budunu yer. Timur tek bacaklı kazı görünce çok kızar…","narr":"Gelin çocuklar, kazın hikâyesini anlatayım. Bir gün Timur'a kızarmış bir kaz götürüyordum. Yolda dayanamadım, bir budunu yedim. Timur tek bacaklı kazı görünce kızdı. Ben de çeşme başında tek ayak üstünde uyuyan kazları gösterdim: Bizim buranın kazları tek ayaklıdır! dedim. Timur'un adamları bağırınca kazlar iki ayak üstünde kaçtı. Ben de: Size de öyle bağırsalar dört ayakla kaçardınız! dedim. Ama çocuklar, kazın ayağı öyle değil; hatanızı kabul etmek her zaman daha iyidir.","a":"Kazın ayağı öyle değil! Bağırsalar siz de dört ayakla kaçardınız.","w":["Haklısın, kaz iki ayaklıymış.","Kaçanlar başka kazdı."],"sc":["Hoca Timur'a kızarmış kaz götürür.","Yolda kazın bir budunu yer.","Tek ayak üstünde uyuyan kazları gösterir.","Kazlar iki ayakla kaçınca Hoca cevabını verir."],"words":["Kazın","ayağı","öyle","değil!"],"x":["Timur","but"],"lesson":"Bir hata yapınca bahane aramak yerine onu kabul edin."},{"id":"pestemal","t":"Peştemal","teaser":"Hoca ile Timur hamamdadır. Timur, Hoca'ya 'Ben köle olsam bana kaç akçe biçerdin?' diye sorar. Hoca düşünür ve bir fiyat söyler…","narr":"Gelin çocuklar, hamamdaki sohbeti anlatayım. Bir gün Timur'la hamamdaydık. Timur sordu: Hoca, ben köle olsam bana kaç akçe biçerdin? Ben de: On beş akçe, dedim. Timur kızdı: Bu belimdeki peştemal tek başına on beş akçe eder! Ben de: Ben de zaten peştemale biçtim o fiyatı! dedim. İnsanın değeri malında, mülkünde değil, iyiliğindedir çocuklar.","a":"Ben de zaten peştemale biçtim o fiyatı!","w":["Hamamda herkes aynı fiyattır.","Pazarlık payı bırakmıştım."],"sc":["Hoca ile Timur hamamdadır.","Timur kendisine kaç akçe biçileceğini sorar.","Hoca 'On beş akçe' der, Timur kızar.","Hoca o fiyatı peştemale biçtiğini söyler."],"words":["Peştemale","biçtim","o","fiyatı!"],"x":["hamam","akçe"],"lesson":"İnsanın değeri zenginliğinde değil, iyiliğindedir."},{"id":"olum","t":"Biraz da Ben Öleyim","teaser":"Hoca bir yemeğe davetlidir. Ev sahibi börek tepsisini önüne çekip her lokmada 'Oh, öldüm!' diye keyifle inler. Hoca'ya ise hiç börek kalmaz…","narr":"Gelin çocuklar, börek tepsisinin hikâyesini anlatayım. Bir akşam yemeğe davetliydim. Ev sahibi börek tepsisini kendi önüne çekti, her lokmada: Oh, öldüm! diye keyifle inledi. Bana bir dilim bile uzatmadı. Sonunda dayanamadım: Birader, bırak da biraz da ben öleyim! dedim. Güzel şeyleri paylaşın, sofrada önce misafiri düşünün çocuklar.","a":"Bırak da biraz da ben öleyim!","w":["Ölme, bir lokma da bana ver.","Böreği az yesen ölmezdin."],"sc":["Hoca bir yemeğe davet edilir.","Ev sahibi börek tepsisini önüne çeker.","Her lokmada 'Oh, öldüm!' der.","Hoca 'Biraz da ben öleyim!' der."],"words":["Biraz","da","ben","öleyim!"],"x":["börek","tepsi"],"lesson":"Sevdiğiniz şeyleri paylaşın; sofrada misafiri düşünün."},{"id":"yorgan","t":"Yorgan Gitti, Kavga Bitti","teaser":"Gece yarısı Hoca'nın kapısının önünde büyük bir kavga çıkar. Hoca yorganına sarınıp ne olduğunu görmek için dışarı çıkar…","narr":"Gelin çocuklar, bir gece yaşadıklarımı anlatayım. Gece yarısı kapımın önünde büyük bir gürültü koptu. Yorganıma sarınıp ne oluyor diye dışarı çıktım. Kalabalığın içinden biri yorganımı kapıp kaçtı, gürültü de kesildi. Eve dönünce hanım sordu: Kavga neymiş? Ben de: Kavga bizim yorgan içinmiş; yorgan gitti, kavga bitti! dedim. Merak edip her kavganın içine girmeyin çocuklar.","a":"Kavga bizim yorgan içinmiş; yorgan gitti, kavga bitti!","w":["Kavga uzundu, ben uykuluyum.","Bilmem, kimse bir şey söylemedi."],"sc":["Gece yarısı kapının önünde kavga çıkar.","Hoca yorganına sarınıp dışarı çıkar.","Biri yorganı kapıp kaçar, kavga biter.","Hoca 'Yorgan gitti, kavga bitti' der."],"words":["Yorgan","gitti,","kavga","bitti!"],"x":["gece","hanım"],"lesson":"Sizi ilgilendirmeyen kavgalara karışmayın."},{"id":"mum","t":"Mum Ateşiyle Pişen Yemek","teaser":"Hoca arkadaşlarıyla iddiaya girer: Soğuk bir kış gecesini sabaha kadar meydanda geçirecektir. Sabah olunca arkadaşları 'Uzaktaki mumla ısındın!' deyip iddiayı kaybettiğini söyler…","narr":"Gelin çocuklar, bir iddianın hikâyesini anlatayım. Bir kış gecesi arkadaşlarımla iddiaya girdim: sabaha kadar soğuk meydanda bekleyecektim. Titreye titreye bekledim. Sabah arkadaşlarım: Uzaktaki bir mum ışığıyla ısındın, kaybettin! dediler. Ziyafeti ben verecektim. Kazanın altına küçük bir mum yaktım, yemek bir türlü pişmedi. Ne zaman pişecek? dediler. Ben de: Mum ışığı uzaktan insanı ısıtırsa, yakından kazanı da pişirir! dedim. Haksızlığa karşı akıllıca cevap verin çocuklar.","a":"Mum ışığı uzaktan ısıtırsa, yakından kazanı da pişirir!","w":["Biraz daha bekleyin, pişer.","Mumlar bitti, yarın pişer."],"sc":["Hoca soğuk meydanda sabaha kadar bekler.","Arkadaşları mumla ısındığını söyleyip iddiayı kaybettirir.","Hoca kazanın altına küçük bir mum yakar.","Yemek pişmeyince Hoca cevabını verir."],"words":["Mum","kazanı","da","pişirir!"],"x":["soğuk","gece"],"lesson":"Haksızlığa kızmak yerine akıllıca cevap verin."},{"id":"bugu","t":"Paranın Sesi","teaser":"Hoca kadıyken önüne bir dava gelir. Cimri bir aşçı, yemeğinin buğusuna ekmek tutup yiyen yoksul bir adamdan para istemektedir…","narr":"Gelin çocuklar, kadılık yaptığım bir günü anlatayım. Cimri bir aşçı, yoksul bir adamı getirdi: Bu adam yemeğimin buğusuna ekmek tutup yedi, parasını istiyorum! dedi. Ben de cebimden birkaç akçe çıkardım, aşçının kulağının dibinde şıngırdattım. Duydun mu sesini? dedim. Duydum, dedi. O hâlde, dedim, buğunun parası da paranın sesidir! Cimrilik yapmayın, yoksula iyilik edin çocuklar.","a":"Yemeğin buğusunun parası da paranın sesidir!","w":["Yoksul adam parayı ödesin.","Buğu bedavadır, git işine."],"sc":["Cimri aşçı, yoksul adamı kadıya getirir.","Adamın yemeğin buğusuyla ekmek yediğini söyler.","Hoca akçeleri aşçının kulağında şıngırdatır.","'Buğunun parası paranın sesidir' der."],"words":["Buğunun","parası","paranın","sesidir!"],"x":["aşçı","ekmek"],"lesson":"Cimri olmayın; yoksula iyilik edin."},{"id":"hakli","t":"Sen de Haklısın","teaser":"Hoca kadı olduğu ilk gün bir davaya bakar. Önce davacıyı dinler, sonra davalıyı… İkisi de çok güzel konuşur. Katip bir şey fark eder…","narr":"Gelin çocuklar, ilk davamı anlatayım. Kadı olduğum ilk gün, önce davacıyı dinledim: Haklısın! dedim. Sonra davalıyı dinledim, o da öyle güzel konuştu ki: Haklısın! dedim. Katip hemen itiraz etti: Hocam, ikisi birden haklı olamaz ki! Ben de: Sen de haklısın! dedim. Karar vermeden önce herkesi dikkatle dinleyin ve iyice düşünün çocuklar.","a":"Sen de haklısın!","w":["İkisini de hapse atın.","Yarın yeniden düşünürüz."],"sc":["Hoca kadı olarak ilk davasına bakar.","Davacıyı dinleyip 'Haklısın' der.","Davalıyı dinleyip ona da 'Haklısın' der.","Katip itiraz edince ona da 'Sen de haklısın' der."],"words":["Sen","de","haklısın!"],"x":["kadı","dava"],"lesson":"Karar vermeden önce herkesi dinleyin ve iyice düşünün."},{"id":"ters","t":"Eşeğe Ters Binme","teaser":"Hoca bir köyde vaaz verir, herkes çok beğenir. Camiden çıkınca köylüler onu uğurlamak için peşine takılır. Hoca eşeğine ters biner, herkes şaşırır…","narr":"Gelin çocuklar, eşeğe neden ters bindiğimi anlatayım. Bir köyde vaaz verdim, köylüler beni uğurlamak için peşime takıldı. Eşeğime ters bindim. Biri sordu: Hocam, neden ters biniyorsun? Ben de: Düz binip önünüze geçsem size sırtımı dönerim. Siz öne geçseniz, bana sırtınızı dönersiniz. Böyle binince hep yüz yüzeyiz! dedim. Birbirinize saygı gösterin, kimseye sırt çevirmeyin çocuklar.","a":"Böyle binince hep yüz yüzeyiz!","w":["Eşek geri geri yürüyor.","Yolu ezberlemek istiyorum."],"sc":["Hoca bir köyde vaaz verir.","Köylüler onu uğurlamak için peşine takılır.","Hoca eşeğine ters biner.","Nedenini sorunca 'Hep yüz yüzeyiz' der."],"words":["Böyle","hep","yüz","yüzeyiz!"],"x":["eşek","sırt"],"lesson":"Birbirinize saygı gösterin, kimseye sırt çevirmeyin."},{"id":"kavuk","t":"Marifet Kavukta mı?","teaser":"Bir adam, Hoca'ya karmakarışık yazılmış bir mektup getirir ve okumasını ister. Hoca okuyamaz. Adam 'Koca kavuğundan utan!' diye kızar…","narr":"Gelin çocuklar, kavuğumun hikâyesini anlatayım. Adamın biri bana kargacık burgacık yazılmış bir mektup getirdi: Hocam, şunu okuyuver! Baktım, yazı öyle karışıktı ki okunmuyordu. Okuyamadım, dedim. Adam kızdı: Koca kavuğundan bari utan! Ben de kavuğumu çıkarıp onun başına geçirdim: Haydi, marifet kavuktaysa sen oku da görelim! dedim. İnsanı değerli yapan giysisi değil, bilgisidir çocuklar.","a":"Marifet kavuktaysa sen oku da görelim!","w":["Gözlüğümü evde unuttum.","Bu mektup yabancı dilde."],"sc":["Bir adam Hoca'ya karışık yazılı bir mektup getirir.","Hoca mektubu okuyamaz.","Adam 'Kavuğundan utan!' diye kızar.","Hoca kavuğu adamın başına geçirir."],"words":["Marifet","kavuktaysa","sen","oku!"],"x":["mektup","yaz"],"lesson":"İnsanı değerli yapan giysisi değil, bilgisidir."},{"id":"dag","t":"Dağ Yürümezse","teaser":"Akşehirliler Hoca'ya takılır: 'Madem ermiş bir kişisin, bir mucize göster!' Hoca da karşıdaki dağa 'Yanıma gel!' diye seslenir… Dağ elbette yerinden kıpırdamaz.","narr":"Gelin çocuklar, dağla konuştuğum günü anlatayım. Akşehirliler bana takıldı: Hocam, bir mucize göster de görelim! Ben de karşıdaki dağa seslendim: Ey ulu dağ, yanıma gel! Dağ elbette kıpırdamadı. Ben de kalkıp dağa doğru yürümeye başladım. Nereye gidiyorsun? dediler. Ben de: Dağ yürümezse, Hoca yürür! dedim. Bir iş kendiliğinden olmuyorsa, onun için siz çabalayın çocuklar.","a":"Dağ yürümezse, Hoca yürür!","w":["Dağ yarın gelir.","Dağ beni duymadı."],"sc":["Akşehirliler Hoca'dan mucize ister.","Hoca dağa 'Yanıma gel!' der.","Dağ kıpırdamaz.","Hoca dağa doğru yürür: 'Dağ yürümezse Hoca yürür.'"],"words":["Dağ","yürümezse","Hoca","yürür!"],"x":["mucize","gel"],"lesson":"Bir iş kendiliğinden olmuyorsa, onun için siz çabalayın."},{"id":"sirke","t":"Kırk Yıllık Sirke","teaser":"Bir komşu Hoca'nın evinde kırk yıllık sirke olduğunu duyar. Gelip 'Hocam, bir fincan versen de içsek, şifa olur' der…","narr":"Gelin çocuklar, sirkemin hikâyesini anlatayım. Bir gün komşum geldi: Hocam, sende kırk yıllık sirke varmış. Bir fincan ver de içeyim, şifa olsun! dedi. Ben de: Veremem! dedim. Neden? dedi. Herkese bir fincan verseydim, bende kırk yıllık sirke hiç kalır mıydı? dedim. Ama çocuklar, siz benim gibi yapmayın, elinizdekini paylaşmayı bilin!","a":"Herkese verseydim, kırk yıllık sirke bende kalır mıydı?","w":["Sirke çoktan bitti.","Sirke kötüdür, içme."],"sc":["Komşu Hoca'nın kırk yıllık sirkesini duyar.","Gelip bir fincan ister.","Hoca vermez.","Nedenini 'Herkese verseydim kalır mıydı?' diye açıklar."],"words":["Herkese","verseydim","bende","kalmazdı!"],"x":["sirke","fincan"],"lesson":"Elinizdekini paylaşmayı bilin."},{"id":"kedi","t":"Et Nerede?","teaser":"Hoca kasaptan iki kilo et alıp eve getirir. Akşam sofrada et yerine tarhana çorbası vardır. Hanımı 'Eti kedi yedi' der…","narr":"Gelin çocuklar, etin hikâyesini anlatayım. Bir gün kasaptan iki kilo et aldım. Akşam sofrada et yerine tarhana çorbası vardı. Et nerede? dedim. Hanım: Eti kedi yedi! dedi. Getir şu kediyi bakalım, dedim. Kediyi teraziye koydum, tam iki kilo geldi. Peki hanım, dedim, bu kediyse et nerede? Bu etse kedi nerede? Doğruyu söyleyin çocuklar, yalan bir gün ortaya çıkar.","a":"Bu kediyse et nerede? Bu etse kedi nerede?","w":["Kedi çok aç olmalı.","Yarın yine et alırım."],"sc":["Hoca kasaptan iki kilo et alır.","Akşam sofrada et yoktur, 'Kedi yedi' denir.","Hoca kediyi teraziye koyar: tam iki kilo!","'Bu kediyse et nerede?' diye sorar."],"words":["Bu","kediyse","et","nerede?"],"x":["terazi","çorba"],"lesson":"Doğruyu söyleyin; yalan bir gün ortaya çıkar."},{"id":"horoz","t":"Tavuklar Arasında Horoz","teaser":"Hoca'nın arkadaşları hamamda ona bir oyun oynar: Her biri gizlice bir yumurta getirir. 'Herkes bir yumurta yumurtlasın, yumurtlayamayan hamam parasını öder!' derler…","narr":"Gelin çocuklar, hamamda oynanan oyunu anlatayım. Arkadaşlarım bana bir oyun hazırlamışlar. Hamamda: Herkes bir yumurta yumurtlasın, yumurtlayamayan hamam parasını ödesin! dediler. Hepsi gıdaklayıp gizlice getirdikleri yumurtaları çıkardı. Sıra bana gelince ben de horoz gibi öttüm: Üüü ürü üüü! Ne yapıyorsun? dediler. Ben de: Bu kadar tavuğa bir horoz da lazım değil mi? dedim. Oyuna kızmayın, zekânızla cevap verin çocuklar.","a":"Bu kadar tavuğa bir horoz da lazım değil mi?","w":["Benim yumurtam evde kaldı.","Ben tavuk değilim, oynamıyorum."],"sc":["Arkadaşları Hoca'yı hamama davet eder.","'Herkes yumurta yumurtlasın' derler.","Hepsi gizli yumurtalarını çıkarır.","Hoca horoz gibi öter ve cevabını verir."],"words":["Bu","kadar","tavuğa","bir","horoz","lazım!"],"x":["yumurta","hamam"],"lesson":"Size oynanan oyuna kızmak yerine zekânızla cevap verin."},{"id":"bulmak","t":"Bulmak Zevki","teaser":"Hoca'nın eşeği yine kaybolur. Hoca çarşıda bağırır: 'Eşeğimi kim bulursa, eşeği semeriyle ona müjde olarak vereceğim!' Herkes şaşırır…","narr":"Gelin çocuklar, eşeğimi kaybettiğim günü anlatayım. Eşeğim yine kaybolmuştu. Çarşıda bağırdım: Eşeğimi kim bulursa, eşeği yularıyla, semeriyle ona müjde olarak vereceğim! Biri sordu: Hocam, eşeği bulana verdikten sonra kaybetmişsin, kaybetmemişsin ne fark eder? Ben de güldüm: Ya bulmanın zevkini hiç mi saymıyorsun? dedim. Kaybettiğiniz bir şeyi bulmanın sevinci de çok değerlidir çocuklar.","a":"Ya bulmanın zevkini hiç mi saymıyorsun?","w":["Ben zaten yeni eşek alacağım.","O eşek çok huysuzdu."],"sc":["Hoca'nın eşeği kaybolur.","Hoca çarşıda bağırır.","Bulana eşeği semeriyle vereceğini söyler.","'Bulmanın zevki' ile cevap verir."],"words":["Ya","bulmanın","zevki","ne","olacak?"],"x":["eşek","semer"],"lesson":"Kaybettiğiniz bir şeyi bulmanın sevinci de değerlidir."},{"id":"deve","t":"Ya Deve Ya Timur Ya Ben","teaser":"Timur sürekli abartarak konuşur. Hoca da ona bir devesini anlatır: Hem uçan hem okuyan bir deve! Timur 'Bu deveye okumayı öğret!' der ve Hoca'ya süre verir…","narr":"Gelin çocuklar, devemin hikâyesini anlatayım. Timur hep abartarak konuşurdu. Ben de ona öyle bir deve anlattım ki, neredeyse okuyup yazıyordu! Timur: Bu deveye okumayı öğret, yoksa başını alırım! dedi. Ben de on yıl süre istedim. Arkadaşlar korktu: Deve hiç okur mu? Ben de güldüm: On yılda ya deve ölür, ya Timur ölür, ya ben! dedim. Zor bir işte zaman kazanmak da bir akıllılıktır çocuklar.","a":"On yılda ya deve ölür, ya Timur, ya ben!","w":["Deve çok zekidir, öğrenir.","Ben ona harfleri çoktan öğrettim."],"sc":["Timur abartarak konuşur.","Hoca okuyan bir deve anlatır.","Timur deveye okumayı öğretmesini ister.","Hoca on yıl süre ister ve nedenini söyler."],"words":["Ya","deve,","ya","Timur,","ya","ben!"],"x":["okur","on"],"lesson":"Zor bir durumda sakin kalın, akıllıca zaman kazanın."},{"id":"incir","t":"Ayva ile İncir","teaser":"Hoca, Timur'a hediye olarak bir sepet ayva götürecektir. Yolda fikrini değiştirir ve ayvaların yerine incir koyar. Timur incirleri beğenmez ve onları Hoca'ya atar…","narr":"Gelin çocuklar, Timur'a götürdüğüm hediyeyi anlatayım. Önce bir sepet ayva hazırladım, sonra yolda fikrimi değiştirip yerine incir koydum. Timur değerli bir hediye bekliyordu; incirleri görünce kızıp onları tek tek bana fırlattı. Ben her incirde: Şükür! dedim. Neden şükrediyorsun? dedi. Ben de: Ya ayvaları getirseydim hâlim nice olurdu! dedim. Her durumda şükretmeyi bilin çocuklar.","a":"Ya ayvaları getirseydim hâlim nice olurdu!","w":["İncirler çok tatlıymış.","Yarın ayva getiririm."],"sc":["Hoca Timur'a bir sepet ayva hazırlar.","Yolda ayvaların yerine incir koyar.","Timur kızıp incirleri Hoca'ya atar.","Hoca 'Ya ayva getirseydim!' diye şükreder."],"words":["Ya","ayvaları","getirseydim!"],"x":["incir","sepet"],"lesson":"Her durumun daha kötüsü de olabilir; şükretmeyi bilin."},{"id":"fil","t":"Fil İntikamı","teaser":"Timur'un köye gönderdiği fil köylüleri bezdirmiştir. Hoca ve köylüler şikâyet etmek için Timur'a gider. Ama yolda köylüler birer birer korkup kaçar…","narr":"Gelin çocuklar, filin hikâyesini anlatayım. Timur'un köye gönderdiği fil, tarlaları çiğniyor, herkesi bezdiriyordu. Köylülerle şikâyete gittik. Ama yolda herkes korkup birer birer kaçtı, Timur'un karşısına tek başıma çıktım. Ben de kızdım ve dedim ki: Efendim, verdiğiniz fil yalnız kalmasın, bir tane daha gönderin! Birlikte başladığınız işte arkadaşınızı yalnız bırakmayın çocuklar.","a":"Fil yalnız kalmasın, bir tane daha gönderin!","w":["Lütfen fili geri alın.","Köylüler fili çok seviyor."],"sc":["Timur'un fili köylüleri bezdirir.","Hoca ve köylüler şikâyete gider.","Köylüler yolda birer birer kaçar.","Hoca tek başına Timur'a 'Bir fil daha gönderin' der."],"words":["Bir","fil","daha","gönderin!"],"x":["köylü","tarla"],"lesson":"Birlikte başladığınız işte arkadaşınızı yalnız bırakmayın."},{"id":"dam","t":"Damdan Düşeni Getirin","teaser":"Hoca evinin damını onarırken dengesini kaybedip yere düşer. Bütün mahalle başına toplanır, herkes bir şey söyler…","narr":"Gelin çocuklar, damdan düştüğüm günü anlatayım. Evimin damını onarırken ayağım kaydı, yere düştüm. Bütün mahalle başıma toplandı. Biri: Bacağını ov! dedi. Öteki: Su getirin! dedi. Herkes bir şey söylüyordu ama kimse ne hissettiğimi anlamıyordu. Ben de: Bana damdan düşen birini getirin! dedim. Ancak aynı şeyi yaşayan, sizi tam anlar çocuklar.","a":"Bana damdan düşen birini getirin!","w":["Bana bir hekim getirin!","Damı yarın onarırım."],"sc":["Hoca damı onarır.","Ayağı kayıp yere düşer.","Mahalle başına toplanır, herkes bir şey söyler.","Hoca 'Damdan düşen birini getirin' der."],"words":["Damdan","düşeni","getirin!"],"x":["hekim","su"],"lesson":"Birinin derdini en iyi, aynı şeyi yaşayan anlar."},{"id":"acele","t":"Eşeğin Acelesi","teaser":"Hoca eşeğiyle yolda giderken eşek birden koşmaya başlar. Hoca ne yaptıysa onu durduramaz. Görenler 'Hocam, bu telaş ne?' diye seslenir…","narr":"Gelin çocuklar, eşeğimin acelesini anlatayım. Bir gün eşeğimle yolda giderken, eşek birden koşmaya başladı. Ne yaptımsa duramadı. Görenler bağırdı: Hayırdır Hocam, bu telaş ne, nereye böyle? Ben de dönüp: Merak etmeyin, eşeğin acele bir işi çıktı, birlikte oraya gidiyoruz! dedim. Başınıza gelen beklenmedik şeylere bile gülmeyi bilin çocuklar.","a":"Eşeğin acele bir işi çıktı, birlikte gidiyoruz!","w":["Pazara geç kalıyorum!","Eşeğimi yarışa sokuyorum!"],"sc":["Hoca eşeğiyle yolda gider.","Eşek birden koşmaya başlar.","Görenler 'Nereye böyle?' diye sorar.","Hoca 'Eşeğin acele işi var' der."],"words":["Eşeğin","acele","bir","işi","var!"],"x":["pazar","yol"],"lesson":"Beklenmedik durumlara bile gülmeyi bilin."}];
+/* Zorluk: 1. bölüm en kolay */
+const DIFF=[{books:5,kids:1,nbs:1,kidSp:1.5,chase:3,nbR:3.2,nbSp:1.5,steps:["quiz"]},
+{books:6,kids:2,nbs:1,kidSp:1.9,chase:3.8,nbR:3.8,nbSp:1.7,steps:["quiz","order"]},
+{books:7,kids:3,nbs:2,kidSp:2.3,chase:4.5,nbR:4.3,nbSp:1.9,steps:["order","words"]},
+{books:8,kids:4,nbs:3,kidSp:2.7,chase:5.2,nbR:5,nbSp:2.1,steps:["quiz","order","words"]}];
+LV.forEach((l,i)=>Object.assign(l,DIFF[i]));
 const KIDV=[["Hi hi! Kitabın bizde Hocam, gel de al!","k_kitap"],["Yakala yakalayabilirsen!","v_kid_yakala"]];
 /* Komşunun sorusu ve Hoca'nın fıkradaki cevabı */
 const DIALOG=[
@@ -219,12 +258,12 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const SOLID="FHTSMOhtsom";
 let prog={unlocked:0,stars:[0,0,0,0]};
 try{const p=JSON.parse(localStorage.getItem("hocaKitap"));if(p&&p.stars)prog=p}catch(e){}
-const fixProg=()=>{prog.best=prog.best||[[],[],[],[]];prog.name=prog.name||""};fixProg();
+const fixProg=()=>{prog.best=prog.best||[[],[],[],[]];prog.name=prog.name||"";prog.hints=prog.hints||{};if(!Array.isArray(prog.sdeck))prog.sdeck=[]};fixProg();
 const saveProg=()=>{try{localStorage.setItem("hocaKitap",JSON.stringify(prog))}catch(e){}};
 const fmt=s=>{const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
 
 /* ---------- Ses ---------- */
-const SNDN=["music","market","river","school","kids","book","snatch","splash","bray","hooves","win","v_kid_yakala","v_kid_tesekkur","v_hoca_ders","k_kitap","h_sonra","h_islak","h_esek","a_duduk","q_kazan","a_kazan","q_ters","a_ters","q_maya","a_maya","q_kurk","a_kurk","q_halep","a_halep","q_hirsiz","a_hirsiz","q_yorgan","a_yorgan","q_bulbul","a_bulbul","c_hoca1","c_hoca2","c_hoca3","c_hoca4","c_hoca5","c_satici1","c_satici2","c_saka","c_cocuk1","c_cocuk2"];
+const SNDN=["music","market","river","school","kids","book","snatch","splash","bray","hooves","win","v_kid_yakala","v_kid_tesekkur","v_hoca_ders","k_kitap","h_sonra","h_islak","h_esek","a_duduk","q_kazan","a_kazan","q_ters","a_ters","q_maya","a_maya","q_kurk","a_kurk","q_halep","a_halep","q_hirsiz","a_hirsiz","q_yorgan","a_yorgan","q_bulbul","a_bulbul","c_hoca1","c_hoca2","c_hoca3","c_hoca4","c_hoca5","c_satici1","c_satici2","c_saka","c_cocuk1","c_cocuk2","h_koku","h_can","h_soru","sniff","lose"];
 let AC=null,master=null,muted=false;const buf={},loops={};
 try{muted=localStorage.getItem("hocaSes")==="0"}catch(e){}
 function initAudio(){
@@ -233,6 +272,7 @@ function initAudio(){
   AC=new C();master=AC.createGain();master.gain.value=muted?0:1;master.connect(AC.destination);
   SNDN.forEach(n=>fetch("snd/"+n+".mp3").then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(b=>buf[n]=b).catch(()=>{}));
 }
+function loadSnd(n){if(!AC||buf[n]||loadSnd[n])return;loadSnd[n]=1;fetch("snd/"+n+".mp3").then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(b=>buf[n]=b).catch(()=>{loadSnd[n]=0})}
 function play(n,vol=1,pan=0){if(!AC||!buf[n])return;const s=AC.createBufferSource();s.buffer=buf[n];const g=AC.createGain();g.gain.value=vol;s.connect(g);
   if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);p.connect(master)}else g.connect(master);s.start()}
 function loopVol(n,v){if(!AC||!buf[n])return;let L=loops[n];if(!L){const s=AC.createBufferSource();s.buffer=buf[n];s.loop=true;const g=AC.createGain();g.gain.value=0;s.connect(g);g.connect(master);s.start();L=loops[n]={s,g}}L.g.gain.setTargetAtTime(v,AC.currentTime,.35)}
@@ -267,7 +307,7 @@ TEXN.forEach(n=>T[n]=tl.load(`tex/${n}.jpg`,t=>{t.encoding=THREE.sRGBEncoding;t.
 SPRN.forEach(n=>SP[n]=tl.load(`spr/${n}.webp`,t=>{t.encoding=THREE.sRGBEncoding}));
 /* 3B karakterler (Higgsfield / Meshy) */
 const MDL={hoca_donkey:{h:1.75,off:-Math.PI/2},donkey:{h:1.15,off:0},hoca_walk:{h:1.45,off:0},kid1:{h:.98,off:0},kid2:{h:.95,off:0},kid3:{h:1.0,off:0},nb_man:{h:1.45,off:0},nb_woman:{h:1.4,off:0}};
-const GL={};if(THREE.GLTFLoader){const gll=new THREE.GLTFLoader(man);Object.keys(MDL).forEach(n=>gll.load(`mdl/${n}.json`,g=>{GL[n]=g}))}
+const GL={};let BOOKM=null;if(THREE.GLTFLoader){const gll=new THREE.GLTFLoader(man);Object.keys(MDL).forEach(n=>gll.load(`mdl/${n}.json`,g=>{GL[n]=g}));gll.load("mdl/book.json",g=>{BOOKM=g.scene},undefined,()=>{})}
 function skinBox(o){const B=new THREE.Box3(),v=new THREE.Vector3();let sk=false;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isSkinnedMesh){sk=true;const n=m.geometry.attributes.position.count;for(let i=0;i<n;i+=5){m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);B.expandByPoint(v)}}});return sk?B:new THREE.Box3().setFromObject(o)}
 function prepModels(){for(const n in GL){const g=GL[n],o=g.scene,B=skinBox(o),S=B.getSize(new THREE.Vector3()),M=MDL[n],k=M.h/S.y;M.k=k;M.p=[-(B.min.x+B.max.x)/2*k,-B.min.y*k,-(B.min.z+B.max.z)/2*k];
   o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.isSkinnedMesh)m.frustumCulled=false;const mt=m.material;if(mt){mt.metalness=0;mt.roughness=.9;if(mt.map)mt.map.encoding=THREE.sRGBEncoding;mt.needsUpdate=true}}});
@@ -309,7 +349,7 @@ function sprite(n,tint){const t=SP[n],im=t.image,h=SPRH[n],w=h*im.width/im.heigh
   const m=new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.08,color:tint||0xffffff});const s=new THREE.Sprite(m);s.center.set(.5,.03);s.scale.set(w,h,1);s.userData.w=w;return s}
 
 /* ---------- Oyun durumu ---------- */
-let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0;
+let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0,lives=3,sniffT=3,arrow=null,curStory=null,gatherT=0,storyRun=null;
 const drops=[],bubbles=[];
 function solid(i,j,w){if(i<0||j<0||i>=W||j>=H)return true;const c=grid[j][i];return SOLID.includes(c)||(w&&c==="W")}
 const cell=(x,z)=>{const i=Math.round(x),j=Math.round(z);return i>=0&&j>=0&&i<W&&j<H?grid[j][i]:"F"};
@@ -366,11 +406,27 @@ function findBridges(){const seen={},out=[],wat=(x,z)=>grid[z]&&grid[z][x]==="W"
   const ax=!wat(x0-1,cz)&&!wat(x1+1,cz)?true:!(!wat(cx,z0-1)&&!wat(cx,z1+1))?(x1-x0>=z1-z0):false;
   const n=ax?x1-x0+1:z1-z0+1,w=ax?z1-z0+1:x1-x0+1;
   out.push({ax,n,w,c:ax?(z0+z1)/2:(x0+x1)/2,s0:(ax?x0:z0)-1.5,L:n+3,hb:Math.min(1.1,.16*(n+3))})}return out}
-function addBook(i,j,k){const g=new THREE.Group();const cover=tmat(k%2?"book_green":"book_red"),pg=cmat(0xf1e2b8),lea=cmat(k%2?0x1f4d36:0x7a1f1a);
-  g.add(new THREE.Mesh(box(.44,.11,.34),[pg,lea,cover,lea,pg,pg]));
-  const sp=blob(.6);sp.position.y=-.47;g.add(sp);g.position.set(i,.5,j);L.add(g);g.children[0].castShadow=true;
-  books.push({g,x:i,z:j,alive:true,ph:Math.random()*6})}
+let glowT=null,bookProto=null;
+function glowTex(){if(glowT)return glowT;const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),r=g.createRadialGradient(64,64,0,64,64,64);
+  r.addColorStop(0,"rgba(255,236,150,.95)");r.addColorStop(.35,"rgba(255,200,70,.45)");r.addColorStop(1,"rgba(255,180,40,0)");g.fillStyle=r;g.fillRect(0,0,128,128);
+  g.fillStyle="rgba(255,255,230,.95)";for(const [x,y,s] of [[64,20,7],[104,64,5],[64,108,6],[22,64,5]]){g.beginPath();g.moveTo(x,y-s*2);g.lineTo(x+s*.5,y-s*.5);g.lineTo(x+s*2,y);g.lineTo(x+s*.5,y+s*.5);g.lineTo(x,y+s*2);g.lineTo(x-s*.5,y+s*.5);g.lineTo(x-s*2,y);g.lineTo(x-s*.5,y-s*.5);g.fill()}
+  glowT=new THREE.CanvasTexture(c);return glowT}
+function makeBookMesh(){if(BOOKM){if(!bookProto){const o=BOOKM.clone(true),B=new THREE.Box3().setFromObject(o),S=B.getSize(new THREE.Vector3()),C=B.getCenter(new THREE.Vector3()),k=.62/Math.max(S.x,S.y,S.z);
+      o.position.set(-C.x*k,-C.y*k,-C.z*k);o.scale.setScalar(k);o.traverse(m=>{if(m.isMesh){m.castShadow=true;if(m.material){m.material=new THREE.MeshLambertMaterial({map:m.material.map||null,color:m.material.map?0xffffff:0x9a2a1f});if(m.material.map)m.material.map.encoding=THREE.sRGBEncoding}}});bookProto=new THREE.Group();bookProto.add(o)}
+    return bookProto.clone(true)}
+  const cover=tmat("book_red"),pg=cmat(0xf1e2b8),lea=cmat(0x7a1f1a),m=new THREE.Mesh(box(.44,.11,.34),[pg,lea,cover,lea,pg,pg]);m.castShadow=true;return m}
+function addBook(i,j,k){const g=new THREE.Group();const bm=makeBookMesh();g.add(bm);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85}));gl.scale.set(1.25,1.25,1);g.add(gl);
+  const sp=blob(.6);sp.position.y=-.47;g.add(sp);g.position.set(i,.5,j);L.add(g);
+  books.push({g,bm,gl,x:i,z:j,alive:true,ph:Math.random()*6})}
+/* eşeğin koku oku */
+function makeArrow(){const sh=new THREE.Shape();sh.moveTo(0,.42);sh.lineTo(.26,.08);sh.lineTo(.1,.08);sh.lineTo(.1,-.3);sh.lineTo(-.1,-.3);sh.lineTo(-.1,.08);sh.lineTo(-.26,.08);sh.lineTo(0,.42);
+  const geo=new THREE.ShapeGeometry(sh);geo.rotateX(-Math.PI/2);geo.scale(1.45,1,1.45);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:.95,depthWrite:false}));
+  const ring=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2).scale(1.75,1,1.75),new THREE.MeshBasicMaterial({color:0x5a3200,transparent:true,opacity:.5,depthWrite:false}));ring.position.y=-.005;
+  const g=new THREE.Group();g.add(ring,m);g.renderOrder=2;g.visible=false;return g}
 
+function addKid(i,j,kc){const n=["kid1","kid2","kid3"][kc%3],m=model(n),g=new THREE.Group();g.add(blob(.55),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);kids.push({g,m,x:i,z:j,r:.22,dir:Math.random()*6,wt:0,flee:0,cool:0,walk:0,hop:Math.random()*6,hb:1.2})}
+function addNb(i,j,nc){const n=nc%2?"nb_woman":"nb_man",m=model(n),g=new THREE.Group();g.add(blob(.7),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);nbs.push({g,m,sex:n==="nb_woman"?"w":"m",x:i,z:j,r:.26,dir:Math.random()*6,wt:0,cool:0,stop:0,hb:1.65})}
 function build(idx){
   lvIdx=idx;const lv=LV[idx];
   if(L)scene.remove(L);L=new THREE.Group();scene.add(L);
@@ -381,7 +437,7 @@ function build(idx){
   bridges=findBridges();bridges.forEach(addBridge);
   waterT=T.water.clone();waterT.needsUpdate=true;waterT.wrapS=waterT.wrapT=THREE.RepeatWrapping;waterT.encoding=THREE.sRGBEncoding;
   const wm=new THREE.MeshLambertMaterial({map:waterT}),plane=new THREE.PlaneGeometry(1,1),cob=tmat("cobble"),bank=tmat("stone",1,.2);
-  let mosque=false,ti=0,kc=0,nc=0,bc=0;
+  let mosque=false,ti=0,kc=0,nc=0,bc=0;const bcs=[],kcs=[],ncs=[];
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const c=grid[j][i];
     if(c==="R"||c==="P"){const t=mesh(plane,cob,i,.012,j,false);t.rotation.x=-Math.PI/2;L.add(t)}
     if(c==="W"||c==="="){const pgeo=new THREE.PlaneGeometry(1,1),uv=pgeo.attributes.uv;for(let q=0;q<uv.count;q++)uv.setXY(q,(i+uv.getX(q))/2.5,(-j+uv.getY(q))/2.5);const t=mesh(pgeo,wm,i,.02,j,false);t.rotation.x=-Math.PI/2;L.add(t)}
@@ -393,17 +449,31 @@ function build(idx){
     if(C==="S"&&tl){stalls.push({x:ci,z:cj,hb:2.7});const s=sprite("stall",lv.tint);s.position.set(ci,0,cj+.1);L.add(s);const b=blob(2.4);b.position.set(ci,.03,cj);L.add(b)}
     if(c==="F")L.add(mesh(box(1,.7,1),tmat("stone",1,.7),i,.35,j));
     if(c==="m"&&!mosque){mosque=true;addMosque(i+1.5,j+1.5);schools.push([i+1.5,j+1.5])}
-    if(c==="B")addBook(i,j,bc++);
-    if(c==="K"){const n=["kid1","kid2","kid3"][kc++%3],m=model(n),g=new THREE.Group();g.add(blob(.55),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);kids.push({g,m,x:i,z:j,r:.22,dir:Math.random()*6,wt:0,flee:0,cool:0,walk:0,hop:Math.random()*6,hb:1.2})}
-    if(c==="N"){const n=nc++%2?"nb_woman":"nb_man",m=model(n),g=new THREE.Group();g.add(blob(.7),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);nbs.push({g,m,sex:n==="nb_woman"?"w":"m",x:i,z:j,r:.26,dir:Math.random()*6,wt:0,cool:0,stop:0,hb:1.65})}
+    if(c==="B")bcs.push([i,j]);
+    if(c==="K")kcs.push([i,j]);
+    if(c==="N")ncs.push([i,j]);
     if(c==="P"){const g=new THREE.Group(),ride=model("hoca_donkey"),foot=model("hoca_walk");foot.spin.visible=false;ride.yaw=ride.off+Math.PI*.75;foot.yaw=Math.PI*.75;ride.spin.rotation.y=ride.yaw;g.add(blob(1.2),ride.spin,foot.spin);L.add(g);
       const dg=new THREE.Group(),dm=model("donkey");dg.add(blob(1),dm.spin);dg.visible=false;L.add(dg);
       hoca={g,ride,foot,x:i,z:j,r:.3,face:1,inv:0,stun:0,walk:0,foot0:false,isFoot:false,lx:i,lz:j,drip:0,dk:{g:dg,m:dm,x:i,z:j,r:.3,run:0,dir:0,walk:0,wt:0,back:0,face:1}}}
   }
+  const far=(cs,n,seed)=>{const out=[],pts=[...seed];cs=[...cs];while(out.length<n&&cs.length){let bi=0,bd=-1;cs.forEach((c,k)=>{const d=Math.min(...pts.map(p=>Math.hypot(c[0]-p[0],c[1]-p[1])));if(d>bd){bd=d;bi=k}});const c=cs.splice(bi,1)[0];out.push(c);pts.push(c)}return out};
+  const P0=[[hoca.x,hoca.z]];
+  far(bcs,lv.books,P0).forEach(([i,j])=>addBook(i,j,bc++));
+  far(kcs,lv.kids,P0).forEach(([i,j])=>addKid(i,j,kc++));
+  far(ncs,lv.nbs,P0).forEach(([i,j])=>addNb(i,j,nc++));
+  arrow=makeArrow();L.add(arrow);lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
   total=books.length;camT.set(hoca.x,0,hoca.z);
   $("hName").textContent=`${idx+1}. ${lv.name}`;hud();
 }
-function hud(){$("hBooks").textContent=`${hold}/${total}`;$("hHits").textContent=`Kaptı ${hits}`;$("hWet").hidden=!(hoca&&hoca.isFoot)}
+function hud(){$("hBooks").textContent=`${hold}/${total}`;$("hHearts").innerHTML="♥".repeat(Math.max(0,lives))+`<span class="lost">${"♥".repeat(3-Math.max(0,lives))}</span>`;$("hWet").hidden=!(hoca&&hoca.isFoot)}
+let toastT=0;
+function toast(html,sec=3.2){const t=$("toast");t.innerHTML=html;t.hidden=false;toastT=sec;const h=$("hud").getBoundingClientRect(),g=G.getBoundingClientRect();t.style.top=Math.max(54,h.bottom-g.top+8)+"px"}
+function hint(key,html,sec=4.5){if(prog.hints[key])return;prog.hints[key]=1;saveProg();toast(html,sec)}
+function loseLife(why){lives--;hoca.inv=1.8;play("lose",.8);const c=$("hLife");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");hud();
+  if(why==="kid")setTimeout(()=>{if(state==="play"){say(hoca,"Eyvah, kitabım elimden gitti! Dikkat etmeliyim.","",2.6);play("h_can",1)}},500);
+  if(lives<=0){state="over";setTimeout(gameOver,1400)}}
+function gameOver(){if(state!=="over")return;show(`<h2>Hoca çok yoruldu!</h2><p>Bütün canlar bitti. Merak etme, Hoca eşeğine yeniden biniyor.</p><div class="storyc"><p class="kick">Hikâye seni bekliyor</p><h3>${esc(STORIES[curStory].t)}</h3></div><p class="small">İpucu: Altın oku takip et, çocuklardan uzak dur, nehri köprüden geç.</p><div class="row"><button class="btn" id="again">Tekrar dene</button><button class="btn alt" id="menu">Bölümler</button></div>`);
+  $("again").onclick=()=>startLevel(lvIdx,true);$("menu").onclick=title}
 
 /* ---------- Konuşma balonları ---------- */
 function say(ent,text,cls="",dur=1.8){const old=bubbles.find(b=>b.ent===ent);if(old){old.el.textContent=text;old.el.className="bub "+cls;old.t=dur;return}
@@ -435,25 +505,54 @@ function faceSprite(s,dir){s.scale.x=Math.abs(s.userData.w)*(dir<0?-1:1)}
 /* ---------- Su, eşek ---------- */
 const DROPG=new THREE.SphereGeometry(.05,6,5),DROPM=new THREE.MeshBasicMaterial({color:0x7fd0f0});
 function addDrop(x,y,z,vx,vy,vz){const m=new THREE.Mesh(DROPG,DROPM);m.position.set(x,y,z);L.add(m);drops.push({m,vx,vy,vz,t:0})}
-function splash(x,z,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=.8+Math.random()*1.4;addDrop(x,.15,z,Math.cos(a)*s,2.6+Math.random()*2,Math.sin(a)*s)}}
+function splashFx(x,z,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=.8+Math.random()*1.4;addDrop(x,.15,z,Math.cos(a)*s,2.6+Math.random()*2,Math.sin(a)*s)}}
 function updDrops(dt){if(hoca.isFoot){hoca.drip-=dt;if(hoca.drip<=0){hoca.drip=.12;addDrop(hoca.x+(Math.random()-.5)*.36,1.15,hoca.z+(Math.random()-.5)*.36,0,0,0)}}
   for(let k=drops.length-1;k>=0;k--){const d=drops[k];d.t+=dt;d.vy-=9*dt;d.m.position.x+=d.vx*dt;d.m.position.y+=d.vy*dt;d.m.position.z+=d.vz*dt;if(d.m.position.y<0||d.t>1.4){L.remove(d.m);drops.splice(k,1)}}}
-function fall(){const d=hoca.dk;splash(hoca.x,hoca.z,18);play("splash",.9,panOf(hoca));
+function fall(){const d=hoca.dk;splashFx(hoca.x,hoca.z,18);play("splash",.9,panOf(hoca));
   hoca.isFoot=true;wetCount++;hoca.ride.spin.visible=false;hoca.foot.spin.visible=true;hoca.foot.yaw=hoca.ride.yaw-hoca.ride.off;hoca.foot.spin.rotation.y=hoca.foot.yaw;d.m.yaw=hoca.ride.yaw-hoca.ride.off;d.m.spin.rotation.y=d.m.yaw;
   d.x=hoca.lx;d.z=hoca.lz;d.run=6;d.wt=0;d.back=0;d.g.visible=true;
   hoca.x=hoca.lx;hoca.z=hoca.lz;hoca.stun=.9;hoca.inv=1.2;
-  say(hoca,"Eyvah eyvah! Sırılsıklam oldum, eşeğim de kaçtı!","",3.4);setTimeout(()=>play("h_islak",1),350);
+  say(hoca,"Eyvah eyvah! Sırılsıklam oldum, eşeğim de kaçtı!","",3.4);setTimeout(()=>play("h_islak",1),350);loseLife("water");
   setTimeout(()=>{if(hoca.isFoot){say(d,"Aaa-iii! Kaçtım!","kid",1.6);play("bray",.8,panOf(d))}},900);hud()}
 function remount(){const d=hoca.dk;hoca.isFoot=false;hoca.ride.spin.visible=true;hoca.foot.spin.visible=false;d.g.visible=false;hoca.ride.yaw=d.m.yaw+hoca.ride.off;hoca.ride.spin.rotation.y=hoca.ride.yaw;
-  hoca.x=d.x;hoca.z=d.z;hoca.lx=d.x;hoca.lz=d.z;say(hoca,"Gel bakalım eşeğim, gel. Bir daha kaçma!","",2.6);play("h_esek",1);hud()}
+  hoca.x=d.x;hoca.z=d.z;hoca.lx=d.x;hoca.lz=d.z;if(!gathering()){say(hoca,"Gel bakalım eşeğim, gel. Bir daha kaçma!","",2.6);play("h_esek",1)}hud()}
 function updDonkey(dt){const d=hoca.dk;let vx,vz,sp;
   if(d.run>0){d.run-=dt;d.wt-=dt;if(d.wt<=0){d.dir=Math.atan2(d.x-hoca.x,d.z-hoca.z)+(Math.random()-.5)*1.8;d.wt=.6+Math.random()*.5}vx=Math.sin(d.dir);vz=Math.cos(d.dir);sp=3.7}
-  else{const dx=hoca.x-d.x,dz=hoca.z-d.z,dd=Math.max(.001,Math.hypot(dx,dz));if(dd<.75&&state==="play"){remount();return}
-    vx=dx/dd;vz=dz/dd;sp=2.8;d.back+=dt;if(d.back>8){d.x=hoca.x;d.z=hoca.z;remount();return}}
+  else{const dx=hoca.x-d.x,dz=hoca.z-d.z,dd=Math.max(.001,Math.hypot(dx,dz));if(dd<.75&&(state==="play"||gathering())){remount();return}
+    vx=dx/dd;vz=dz/dd;sp=2.8;d.back+=dt;if(d.back>8||gathering()&&d.back>1.5){d.x=hoca.x;d.z=hoca.z;remount();return}}
   const m=move(d,vx*sp,vz*sp,dt,true);if(d.run>0&&m<sp*dt*.3)d.wt=0;d.walk+=m;
   turn(d.m,vx,vz,dt,8);if(GU.donkey){GU.donkey.ph.value=d.walk*6;GU.donkey.amp.value=m>0?GAIT.donkey.amp:0}
   d.g.position.set(d.x,groundY(d.x,d.z)+Math.abs(Math.sin(d.walk*8))*.08,d.z);
   if(d.run>0&&Math.random()<dt*.5){say(d,pick(["Aaa-iii!","Iii-aaa!"]),"kid",.9);play("bray",.45,panOf(d))}}
+
+/* ---------- Hikâye vakti: herkes Hoca'nın etrafında toplanır ---------- */
+const gathering=()=>state==="gather"||state==="story";
+function spotsFor(n){const out=[];for(const R of [1.7,2.3,2.9])for(let a=0;a<16;a++){const an=a/16*Math.PI*2+Math.PI*.25,x=hoca.x+Math.sin(an)*R,z=hoca.z+Math.cos(an)*R,c=cell(x,z);
+    if(SOLID.includes(c)||c==="W"||c==="F"||pen(x,z,.24,true)>0)continue;if(out.some(p=>Math.hypot(p[0]-x,p[1]-z)<.75))continue;out.push([x,z,an])}
+  /* kameraya bakan yarım daireyi öne al */
+  out.sort((p,q)=>Math.abs(Math.atan2(Math.sin(p[2]-Math.PI*.25),Math.cos(p[2]-Math.PI*.25)))-Math.abs(Math.atan2(Math.sin(q[2]-Math.PI*.25),Math.cos(q[2]-Math.PI*.25))));return out}
+function startGather(){state="gather";gatherT=0;$("toast").hidden=true;$("stick").hidden=true;joy={x:0,y:0};arrow.visible=false;hoca.inv=0;
+  const ents=[...kids,...nbs],sp=spotsFor(ents.length);ents.forEach((e,i)=>{const p=sp[i]||[hoca.x+Math.sin(i)*2,hoca.z+Math.cos(i)*2];e.tx=p[0];e.tz=p[1];e.flee=0;e.fol=0;e.stop=0});
+  say(hoca,"Gelin çocuklar, gelin komşular! Toplanın, size bir hikâye anlatayım.","",3.4);play("v_hoca_ders",1);
+  if(AC)loadSnd("n_"+STORIES[curStory].id)}
+function goSpot(e,dt){const dx=e.tx-e.x,dz=e.tz-e.z,d=Math.hypot(dx,dz);
+  if(d>.12){const sp=Math.min(7,2.2+d*.9),vx=dx/d,vz=dz/d,dm=move(e,vx*sp,vz*sp,dt,true);if(dm<sp*dt*.2&&gatherT>2||state==="story"){e.x=e.tx;e.z=e.tz}turn(e.m,vx,vz,dt,8);anim(e.m,dt*sp/1.3)}
+  else{turn(e.m,hoca.x-e.x,hoca.z-e.z,dt,6);anim(e.m,0)}
+  e.g.position.set(e.x,groundY(e.x,e.z),e.z)}
+function sentences(t){return t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t]}
+function beginStory(){const S=STORIES[curStory];state="story";const n="n_"+S.id,parts=sentences(S.narr),tot=parts.reduce((a,p)=>a+p.length,0);
+  let len=parts.length*0+S.narr.length*.068,src=null;
+  if(AC&&buf[n]){len=buf[n].duration;src=AC.createBufferSource();src.buffer=buf[n];const g=AC.createGain();g.gain.value=1;src.connect(g);g.connect(master);src.start()}
+  let acc=0;const cues=parts.map(p=>{const c={t:acc/tot*len,s:p.trim()};acc+=p.length;return c});
+  storyRun={t0:performance.now()/1000,len,cues,src,cur:-1};
+  $("capT").textContent=S.t;$("capS").textContent="";$("cap").hidden=false;$("hud").hidden=true;$("stick").hidden=true;$("capSkip").focus({preventScroll:true})}
+function storyTick(){const r=storyRun;if(!r)return;const el=performance.now()/1000-r.t0;let k=0;while(k+1<r.cues.length&&r.cues[k+1].t<=el)k++;
+  if(k!==r.cur){r.cur=k;$("capS").textContent=r.cues[k].s;const q=r.cues[k].s;if(/[:]/.test(q)||k===r.cues.length-1)say(hoca,q.length>70?q.slice(0,68)+"…":q,"",Math.min(4,r.len/r.cues.length+.3))}
+  $("capI").style.width=Math.min(100,el/r.len*100)+"%";
+  if(el>r.len+.6)endStory()}
+function endStory(){if(state!=="story")return;const r=storyRun;if(r&&r.src)try{r.src.stop()}catch(e){}storyRun=null;$("cap").hidden=true;$("hud").hidden=false;
+  state="lesson";say(hoca,"Şimdi bakalım, hikâyeyi iyi dinlediniz mi?","",2.4);play("h_soru",1);setTimeout(()=>{if(state==="lesson")startPuzzle()},1600)}
+$("capSkip").onclick=endStory;
 
 /* ---------- Güncelleme ---------- */
 const camT=new THREE.Vector3();
@@ -469,21 +568,33 @@ function update(dt){
   hoca.g.position.set(hoca.x,gy+Math.abs(Math.sin(hoca.walk*(hoca.isFoot?9:7)))*.06,hoca.z);
   hoca.ride.spin.rotation.z=hoca.foot.spin.rotation.z=hoca.stun>0?Math.sin(t*12)*.08:0;hoca.ride.spin.rotation.x=moving&&!hoca.isFoot?Math.sin(hoca.walk*14)*.025:0;
   if(GU.hoca_donkey){const U=GU.hoca_donkey;U.ph.value=hoca.walk*7;U.amp.value+=((moving&&!hoca.isFoot?GAIT.hoca_donkey.amp:0)-U.amp.value)*Math.min(1,dt*10)}
-  hoca.g.visible=hoca.inv<=0||Math.floor(t*12)%2===0;
+  hoca.g.visible=hoca.inv<=0||state!=="play"&&state!=="over"||Math.floor(t*12)%2===0;
+  if(gathering()&&!hoca.isFoot)turn(hoca.ride,-1,-1,dt,4);
+  if(toastT>0){toastT-=dt;if(toastT<=0)$("toast").hidden=true}
+  /* eşeğin koku oku */
+  let nb=null,nd=1e9;for(const b of books)if(b.alive){const d=Math.hypot(b.x-hoca.x,b.z-hoca.z);if(d<nd){nd=d;nb=b}}
+  if(arrow){const on=state==="play"&&!hoca.isFoot&&nb&&nd>1.7;arrow.visible=on;
+    if(on){const a=Math.atan2(nb.x-hoca.x,nb.z-hoca.z),r=1.35+Math.sin(t*5)*.1;arrow.position.set(hoca.x+Math.sin(a)*r,gy+.07,hoca.z+Math.cos(a)*r);arrow.rotation.y=a;arrow.children[1].material.opacity=.75+.25*Math.sin(t*6);
+      hint("arrow",`<span>Eşek en yakın kitabın kokusunu aldı. <b>Altın oku</b> takip et!</span>`)}}
+  if(state==="play"&&!hoca.isFoot&&nb){sniffT-=dt;const now=performance.now()/1000;if(sniffT<=0&&nd>5&&now>talkUntil){sniffT=24+Math.random()*8;play("sniff",.7);setTimeout(()=>{if(state==="play"){say(hoca,"Eşeğim bir koku aldı. Kitap şu tarafta olmalı!","",2.8);play("h_koku",1)}},700);talkUntil=now+4}}
+  if(state==="play"){const wn=[[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]].some(([a,b])=>isWater(hoca.x+a,hoca.z+b));if(wn&&!onBridge(hoca.x,hoca.z))hint("water",`<span>Nehre girme! Hoca ıslanır, eşek kaçar ve <b>bir can</b> gider. <b>Taş köprüden</b> geç.</span>`)}
   if(moving&&!hoca.isFoot){hoofT-=dt;if(hoofT<=0){hoofT=1.1;play("hooves",.22)}}
   if(hoca.isFoot)updDonkey(dt);
   updDrops(dt);
   /* kitaplar */
-  for(const b of books){if(!b.alive)continue;b.ph+=dt;b.g.position.set(b.x,.5+Math.sin(b.ph*2.4)*.1+groundY(b.x,b.z),b.z);b.g.children[0].rotation.y+=dt*1.6;
-    if(state==="play"&&Math.hypot(b.x-hoca.x,b.z-hoca.z)<.6){b.alive=false;b.g.visible=false;hold++;hud();play("book",.8);
-      if(hold===total){state="lesson";say(hoca,"Ders vakti çocuklar!","",2.2);play("v_hoca_ders",1);setTimeout(startPuzzle,1500)}}}
+  for(const b of books){if(!b.alive)continue;b.ph+=dt;b.g.position.set(b.x,.55+Math.sin(b.ph*2.4)*.1+groundY(b.x,b.z),b.z);b.bm.rotation.y+=dt*1.4;
+    const pu=1+Math.sin(b.ph*3.2)*.12;b.gl.scale.set(1.25*pu,1.25*pu,1);b.gl.material.opacity=.65+.25*Math.sin(b.ph*3.2);b.gl.material.rotation+=dt*.6;
+    if(state==="play"&&Math.hypot(b.x-hoca.x,b.z-hoca.z)<.65){b.alive=false;b.g.visible=false;hold++;hud();play("book",.8);
+      if(hold<total)toast(`<img src="ui/book.webp" alt=""><span><b>${hold}/${total}</b> · "${esc(STORIES[curStory].t)}" hikâyesinin bir sayfası bulundu!</span>`,2.4);
+      if(hold===total)startGather()}}
   /* çocuklar */
   let chasing=0;
-  for(const k of kids){k.cool=Math.max(0,k.cool-dt);k.flee=Math.max(0,k.flee-dt);
+  const gat=gathering();
+  for(const k of kids){if(gat){goSpot(k,dt);continue}k.cool=Math.max(0,k.cool-dt);k.flee=Math.max(0,k.flee-dt);
     const dx=hoca.x-k.x,dz=hoca.z-k.z,d=Math.max(.001,Math.hypot(dx,dz));let vx=0,vz=0,sp=lv.kidSp;
     if(state==="celebrate"){if(d>1.1){vx=dx/d;vz=dz/d;sp=2.2}}
     else if(k.flee>0){vx=-dx/d;vz=-dz/d;sp=lv.kidSp*1.1}
-    else if(d<lv.chase&&state==="play"&&hoca.inv<=0&&k.cool<=0){vx=dx/d;vz=dz/d;chasing++}
+    else if(d<lv.chase&&state==="play"&&hoca.inv<=0&&k.cool<=0){vx=dx/d;vz=dz/d;chasing++;hint("kid",`<img src="ui/kid1.webp" alt=""><span>Yaramaz çocuk geliyor! Yakalarsa kitabını kapar ve <b>bir can</b> gider. Kaç!</span>`)}
     else{k.wt-=dt;if(k.wt<=0){k.dir=Math.random()*Math.PI*2;k.wt=1+Math.random()*1.5}vx=Math.sin(k.dir);vz=Math.cos(k.dir);sp=1.2}
     if(k.stuck>0){k.stuck-=dt;vx=Math.sin(k.dir);vz=Math.cos(k.dir)}
     const want=sp*dt*(vx||vz?1:0),dm=move(k,vx*sp,vz*sp,dt);
@@ -493,21 +604,21 @@ function update(dt){
     if(state==="play"&&d<.62&&k.cool<=0&&hoca.inv<=0){
       if(hold>0){hold--;hits++;hud();const fc=freeCells(3);const [i,j]=pick(fc.length?fc:freeCells(0));const b=books.find(b=>!b.alive);b.x=i;b.z=j;b.alive=true;b.g.visible=true;const v=pick(KIDV);say(k,v[0],"kid");play("snatch",.8,panOf(k));play(v[1],.95,panOf(k))}
       else{say(k,"Hoca! Hoca! Hi hi!","kid",1.2)}
-      hoca.inv=1.5;k.flee=2;k.cool=3}}
+      k.flee=2.4;k.cool=3.5;loseLife("kid")}}
   /* komşular */
-  for(const n of nbs){n.cool=Math.max(0,n.cool-dt);n.stop=Math.max(0,n.stop-dt);
+  for(const n of nbs){if(gat){goSpot(n,dt);continue}n.cool=Math.max(0,n.cool-dt);n.stop=Math.max(0,n.stop-dt);
     const d=Math.hypot(hoca.x-n.x,hoca.z-n.z);
     if(n.stop<=0){let vx,vz,sp=1.1;
-      if(state==="play"&&n.cool<=0&&d<5&&d>.3){vx=(hoca.x-n.x)/d;vz=(hoca.z-n.z)/d;sp=2.1;
+      if(state==="play"&&n.cool<=0&&d<lv.nbR&&d>.3){vx=(hoca.x-n.x)/d;vz=(hoca.z-n.z)/d;sp=lv.nbSp;hint("nb",`<img src="ui/nb_man.webp" alt=""><span>Meraklı komşu Hoca'yı lafa tutar. Biraz bekletir ama <b>can almaz</b>.</span>`);
         if(!n.fol){n.fol=1;const c=CALLS[n.sex==="w"?1:0],now=performance.now()/1000;say(n,c.t,"",2.4);if(now>talkUntil){play(c.v,.75,panOf(n));talkUntil=now+dur(c.v)}
           if(Math.random()<.5)setTimeout(()=>{if(state==="play"&&n.fol){say(hoca,"Sonra komşu, sonra! Kitaplarımı topluyorum.","",2.6);play("h_sonra",.9)}},dur(c.v)*1000+300)}}
-      else{if(n.fol&&state==="play"&&d>=5)say(n,"Of, yetişemedim…","",1.2);n.fol=0;n.wt-=dt;if(n.wt<=0){n.dir=Math.random()*Math.PI*2;n.wt=1.5+Math.random()*2}vx=Math.sin(n.dir);vz=Math.cos(n.dir)}
+      else{if(n.fol&&state==="play"&&d>=lv.nbR)say(n,"Of, yetişemedim…","",1.2);n.fol=0;n.wt-=dt;if(n.wt<=0){n.dir=Math.random()*Math.PI*2;n.wt=1.5+Math.random()*2}vx=Math.sin(n.dir);vz=Math.cos(n.dir)}
       const dm=move(n,vx*sp,vz*sp,dt);if(!n.fol&&dm<.3*sp*dt)n.wt=0;if(n.fol&&dm<.2*sp*dt){n.dir=Math.random()*6.28}if(dm>0)turn(n.m,vx,vz,dt,n.fol?9:6);anim(n.m,dm>0?dt*sp/1.1:0);n.g.position.set(n.x,groundY(n.x,n.z),n.z)}
     else turn(n.m,hoca.x-n.x,hoca.z-n.z,dt,8);
     if(state==="play"&&d<.72&&n.cool<=0){const D=nextDialog(n.sex),qd=dur(D.qv),ad=dur(D.av),now=performance.now()/1000;
       n.cool=qd+ad+5;n.fol=0;n.stop=qd+.4;hoca.stun=Math.min(2.4,qd);talkUntil=now+qd+ad+.6;
       say(n,D.q,"",qd+.4);play(D.qv,1,panOf(n));
-      setTimeout(()=>{if(state==="play"||state==="lesson"){say(hoca,D.a,"",ad+.6);play(D.av,1)}},qd*1000+250)}}
+      setTimeout(()=>{if(state==="play"){say(hoca,D.a,"",ad+.6);play(D.av,1)}},qd*1000+250)}}
   /* uzaktan seslenen komşular */
   if(state==="play"){callT-=dt;const now=performance.now()/1000;if(callT<=0&&now>talkUntil){callT=6+Math.random()*7;
     const ok=CALLS.filter(c=>c.who==="stall"?stalls.length:c.who==="kid"?kids.length:nbs.length);const c=pick(ok);
@@ -517,13 +628,15 @@ function update(dt){
   if(state==="celebrate"){celebT-=dt;if(celebT<=0)levelDone()}
   /* kamera */
   camT.lerp(tv.set(hoca.x,0,hoca.z),Math.min(1,dt*4));
+  const zt=gat?1.45:1;if(Math.abs(cam.zoom-zt)>.002){cam.zoom+=(zt-cam.zoom)*Math.min(1,dt*2);cam.updateProjectionMatrix()}
+  if(gat){gatherT+=dt;if(state==="gather"&&gatherT>Math.max(3.2,dur("v_hoca_ders")+.4)&&([...kids,...nbs].every(e=>Math.hypot(e.tx-e.x,e.tz-e.z)<.3)||gatherT>6))beginStory();if(state==="story")storyTick()}
   cam.position.set(camT.x+12,12,camT.z+12);cam.lookAt(camT);
   sun.position.set(camT.x+6,16,camT.z+9);sun.target.position.copy(camT);
   chasingN=chasing;
 }
 let ambT=0,chasingN=0;
 function mixAmb(dt,chasing){if(!AC)return;ambT-=dt;if(ambT>0)return;ambT=.25;
-  const lv=LV[lvIdx],live=["play","lesson","celebrate"].includes(state),k=live?1:.45;
+  const lv=LV[lvIdx],live=["play","gather","story","celebrate"].includes(state),k=live?1:.45;
   loopVol("music",.3);
   if(!hoca){loopVol("market",.25*k);return}
   let dw=99,ds=99;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(grid[j][i]==="W")dw=Math.min(dw,Math.hypot(i-hoca.x,j-hoca.z));
@@ -544,33 +657,66 @@ $("spRec").onclick=()=>{initAudio();hideSplash();records()};
 $("spSnd").onclick=()=>{initAudio();setMute(!muted)};
 function title(){state="title";$("splash").hidden=true;
   show(`<h2>Hoca'nın Kitapları</h2>
-  <p>Nasreddin Hoca eşeğine yine ters binmiş. Kitapları Akşehir'e dağılmış: hepsini topla! Yaramaz çocuklar kitap kapar, komşular Hoca'yı lafa tutar. Nehre dikkat: Hoca ıslanırsa eşek kaçar!</p>
+  <p>Nasreddin Hoca eşeğine yine ters binmiş. Kitapları Akşehir'e dağılmış: hepsini topla, sonra herkes etrafına toplansın, Hoca bir fıkra anlatsın! Her bölümde 30 fıkradan biri rastgele gelir.</p>
   <div class="lesson"><b>"Hocam, neden eşeğe ters biniyorsun?"</b><br>"Önünüzden gitsem size sırtımı dönerim, arkanızdan gitsem siz bana sırtınızı dönersiniz. Böyle binince hep yüz yüzeyiz!"</div>
   <h3>Bölümler</h3>
   <div class="lvls">${LV.map((l,i)=>`<button class="lv" data-l="${i}" ${i>prog.unlocked?"disabled":""}><b>${i+1}. ${esc(l.name)}</b><span class="stars">${i>prog.unlocked?"Kilitli":starStr(prog.stars[i])}</span>${prog.best[i][0]?`<span class="small" style="display:block">En iyi ${fmt(prog.best[i][0].t)}</span>`:""}</button>`).join("")}</div>
-  <div class="row"><button class="btn alt" id="rec">En iyi süreler</button><button class="btn alt" id="home">Ana ekran</button></div>
+  <div class="row"><button class="btn alt" id="hp">Nasıl oynanır?</button><button class="btn alt" id="rec">En iyi süreler</button><button class="btn alt" id="home">Ana ekran</button></div>
   <p class="keys">Telefonda sol alttaki joystick'i, bilgisayarda ok tuşlarını ya da WASD'yi kullan. Sesi sağ üstteki düğmeden açıp kapatabilirsin.</p>`);
-  OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records;$("home").onclick=splash}
-function startLevel(i){build(i);state="intro";const lv=LV[i];
-  show(`<h2>${i+1}. ${esc(lv.name)}</h2><p>Bu bölümde <b>${total} kitap</b> var. ${kids.length} yaramaz çocuk ve ${nbs.length} meraklı komşu dolaşıyor.</p><p class="small">Nehirden taş köprüyle geç: Hoca suya düşerse ıslanır, eşek kaçar! Süre "Başla"ya basınca işler. Kitapları toplayınca çocuklara "${esc(lv.pz.title)}" dersini vereceksin.</p>${prog.best[i][0]?`<p class="small">Bu bölümün rekoru: <b>${fmt(prog.best[i][0].t)}</b> (${esc(prog.best[i][0].n)})</p>`:""}<div class="row"><button class="btn" id="go">Başla</button><button class="btn alt" id="back">Bölümler</button></div>`);
-  $("go").onclick=()=>{state="play";hideOv()};$("back").onclick=title}
+  OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records;$("home").onclick=splash;$("hp").onclick=()=>help(title)}
+function pickStory(){if(!prog.sdeck.length){let d=shuffle(STORIES.map((_,i)=>i));if(d[0]===curStory)d.push(d.shift());prog.sdeck=d}const k=prog.sdeck.shift();saveProg();return k}
+const HEART_SVG=`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.3 5.3 3.2 1.6-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="#ff5a5a"/></svg>`;
+const ARROW_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="18" ry="7" fill="#e7dcc2"/><path d="M24 6l13 15h-7v16H18V21h-7z" fill="#ffc83a" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const RIVER_SVG=`<svg viewBox="0 0 48 48"><path d="M2 30c8-4 12 4 22 0s14-4 22 0v14H2z" fill="#4aa3d8"/><path d="M6 28q18-22 36 0" fill="none" stroke="#a08c6a" stroke-width="7"/><path d="M15 28q9-10 18 0" fill="#4aa3d8"/></svg>`;
+const STICK_SVG=`<svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="48" fill="rgba(16,34,58,.18)" stroke="#1d4e89" stroke-width="3"/><circle cx="64" cy="40" r="18" fill="#fff" stroke="#1d4e89" stroke-width="3"/><g fill="#1d4e89"><path d="M52 6l7 9H45z"/><path d="M52 98l7-9H45z"/><path d="M6 52l9-7v14z"/><path d="M98 52l-9-7v14z"/></g><path d="M66 46c6 6 10 14 8 24-1 6-6 10-12 10H52c-4 0-7-3-9-6l-8-12c-1-2 0-5 3-5 2 0 3 1 4 2l4 5V38c0-2 2-4 4-4s4 2 4 4v8" fill="#ffd9b8" stroke="#7a4a2a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+function goalsHtml(){const lv=LV[lvIdx];return `<div class="goals">
+  <div class="goal"><img src="ui/book.webp" alt=""><span><b>${total} kitap</b>Bunları topla</span></div>
+  <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Dikkatli ol</span></div>
+  <div class="goal"><img src="ui/kid1.webp" alt=""><span><b>${kids.length} yaramaz çocuk</b>Kitap kapar, can alır</span></div>
+  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>${nbs.length} meraklı komşu</b>Lafa tutar</span></div></div>`}
+function startLevel(i,keep){if(!keep||curStory==null)curStory=pickStory();build(i);state="intro";const lv=LV[i],S=STORIES[curStory];$("cap").hidden=true;$("toast").hidden=true;
+  if(AC)loadSnd("n_"+S.id);
+  const card=()=>{state="intro";show(`<h2>${i+1}. ${esc(lv.name)}</h2><div class="storyc"><p class="kick">Bu bölümün hikâyesi</p><h3>${esc(S.t)}</h3><p>${esc(S.teaser)}</p></div>${goalsHtml()}
+    ${prog.best[i][0]?`<p class="small">Bu bölümün rekoru: <b>${fmt(prog.best[i][0].t)}</b> (${esc(prog.best[i][0].n)})</p>`:""}<div class="row"><button class="btn" id="go">Başla</button><button class="btn alt" id="hlp">Nasıl oynanır?</button><button class="btn alt" id="back">Bölümler</button></div>`);
+    $("go").onclick=()=>{state="play";hideOv()};$("back").onclick=title;$("hlp").onclick=()=>help(card)};
+  if(!prog.hints.tut){prog.hints.tut=1;saveProg();help(card)}else card()}
+function help(after){const prev=state;state="help";show(`<h2>Nasıl oynanır?</h2>
+  <div class="ctl">${STICK_SVG}<p><b>Hoca'yı yönlendirmek için</b> sol alttaki <b>joystick</b>'i parmağınla istediğin yöne sürükle.<br><span class="small">Bilgisayarda: <span class="kbd">↑</span><span class="kbd">↓</span><span class="kbd">←</span><span class="kbd">→</span> ya da <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></span></p></div>
+  <h3>Haritada neler var?</h3><div class="legend">
+  <div class="goal"><img src="ui/book.webp" alt=""><span><b>Kitaplar: bunları topla!</b>Parlayan kitapların üstünden geç. Hepsi toplanınca herkes Hoca'nın etrafına toplanır, Hoca bir fıkra anlatır.</span></div>
+  <div class="goal"><span class="ic">${ARROW_SVG}</span><span><b>Eşeğin oku</b>Eşek en yakın kitabın kokusunu alır. Hoca'nın yanındaki altın ok o kitabı gösterir.</span></div>
+  <div class="goal"><img src="ui/kid1.webp" alt=""><span><b>Yaramaz çocuk: kaç!</b>Yakalarsa kitabını kapıp başka yere atar ve bir can gider.</span></div>
+  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>Meraklı komşu</b>Peşine takılır, bir fıkra sorar. Hoca cevap verirken biraz bekler, can gitmez.</span></div>
+  <div class="goal"><span class="ic">${RIVER_SVG}</span><span><b>Nehir ve taş köprü</b>Nehre girersen Hoca ıslanır ve bir can gider. Köprüden geç.</span></div>
+  <div class="goal"><img src="ui/donkey.webp" alt=""><span><b>Kaçan eşek</b>Hoca ıslanınca eşek kaçar. Hoca yaya yürür, eşek dönünce yeniden biner.</span></div>
+  <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Can gidince Hoca yanıp söner. Canlar biterse bölüm baştan başlar.</span></div>
+  <div class="goal"><img src="ui/hoca_donkey.webp" alt=""><span><b>Hikâye ve sorular</b>Hoca'nın anlattığı fıkrayı iyi dinle: ardından o hikâyeden sorular gelir. 30 fıkra var!</span></div>
+  </div><div class="row"><button class="btn" id="ok">Anladım</button></div>`);
+  $("ok").onclick=()=>{state=prev;if(after)after();else{hideOv();if(state==="paused")state="play"}}}
+$("help").onclick=()=>{if(state!=="play")return;state="paused";help(()=>{state="play";hideOv()})};
 function pause(){if(state!=="play")return;state="paused";show(`<h2>Mola</h2><p>Hoca eşeğinden inmeden bir nefes alıyor.</p><div class="row"><button class="btn" id="res">Devam et</button><button class="btn alt" id="rst">Baştan başla</button><button class="btn alt" id="menu">Bölümler</button></div>`);
-  $("res").onclick=()=>{state="play";hideOv()};$("rst").onclick=()=>startLevel(lvIdx);$("menu").onclick=title}
+  $("res").onclick=()=>{state="play";hideOv()};$("rst").onclick=()=>startLevel(lvIdx,true);$("menu").onclick=title}
 $("pause").onclick=pause;
 $("snd").onclick=()=>{initAudio();setMute(!muted)};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){pause();if(AC)AC.suspend()}else if(AC)AC.resume()});
 
 /* ---------- Bulmacalar ---------- */
 function bad(el){P.mist++;el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
-function startPuzzle(){const pz=LV[lvIdx].pz;state="puzzle";P={mist:0};
+function makePz(type){const S=STORIES[curStory];
+  if(type==="quiz")return {type,title:S.t,story:"Hikâyenin sonunda Hoca ne dedi?",a:S.a,w:S.w,lesson:S.lesson};
+  if(type==="order")return {type,title:S.t,story:"Hikâyenin sahnelerini doğru sıraya koy: önce olanı ilk seç.",cards:S.sc,lesson:S.lesson};
+  return {type:"words",title:S.t,story:"Kelimelere sırayla dokunarak Hoca'nın sözünü kur. Araya karışan yabancı kelimelere dikkat!",sents:[{hint:"Hoca'nın hikâyedeki sözü:",words:S.words,extra:S.x}],lesson:S.lesson}}
+let PZ=null,PSTEP=0,PMIST=0;
+function startPuzzle(){PSTEP=0;PMIST=0;setupStep()}
+function setupStep(){const pz=PZ=makePz(LV[lvIdx].steps[PSTEP]);state="puzzle";P={mist:PMIST};
   if(pz.type==="quiz")P.opts=shuffle([pz.a,...pz.w]),P.no=[];
   if(pz.type==="order")P.cards=shuffle(pz.cards.map((_,i)=>i)),P.got=[];
   if(pz.type==="match")P.L=shuffle(pz.pairs.map((_,i)=>i)),P.R=shuffle(pz.pairs.map((_,i)=>i)),P.sel=null,P.done=[];
   if(pz.type==="words")P.si=0,newSent();
   drawPuzzle()}
-function newSent(){const s=LV[lvIdx].pz.sents[P.si];P.tiles=shuffle([...s.words,...s.extra]);P.used=[];P.placed=0}
-function head(pz){return `<h2>Ders vakti!</h2><h3>${esc(pz.title)}</h3><p>${esc(pz.story)}</p>`}
-function drawPuzzle(){const pz=LV[lvIdx].pz;let h=head(pz),done=false;
+function newSent(){const s=PZ.sents[P.si];P.tiles=shuffle([...s.words,...s.extra]);P.used=[];P.placed=0}
+function head(pz){const n=LV[lvIdx].steps.length;return `<h2>Ders vakti!</h2><h3>${esc(pz.title)}</h3>${n>1?`<p class="small">Soru ${PSTEP+1} / ${n}</p>`:""}<p>${esc(pz.story)}</p>`}
+function drawPuzzle(){const pz=PZ;let h=head(pz),done=false;
   if(pz.type==="quiz"){done=P.win;
     h+=P.opts.map((o,k)=>`<button class="opt ${P.win&&o===pz.a?"ok":P.no.includes(k)?"no":""}" data-k="${k}" ${P.win||P.no.includes(k)?"disabled":""}>${esc(o)}</button>`).join("")}
   if(pz.type==="order"){done=P.got.length===pz.cards.length;
@@ -578,12 +724,14 @@ function drawPuzzle(){const pz=LV[lvIdx].pz;let h=head(pz),done=false;
   if(pz.type==="match"){done=P.done.length===pz.pairs.length;
     h+=`<div class="mgrid"><div>${P.L.map(i=>`<button class="opt ${P.done.includes(i)?"ok":P.sel===i?"sel":""}" data-s="${i}" ${P.done.includes(i)?"disabled":""} style="margin-top:8px">"${esc(pz.pairs[i][0])}"</button>`).join("")}</div><div>${P.R.map(i=>`<button class="opt ${P.done.includes(i)?"ok":""}" data-t="${i}" ${P.done.includes(i)?"disabled":""} style="margin-top:8px">${esc(pz.pairs[i][1])}</button>`).join("")}</div></div>`}
   if(pz.type==="words"){const s=pz.sents[P.si];done=P.si>=pz.sents.length-1&&P.placed===s.words.length;
-    h+=`<p class="small">${P.si+1}/${pz.sents.length}: ${esc(s.hint)}</p><div class="ans">${s.words.slice(0,P.placed).map(w=>`<span class="tile put">${esc(w)}</span>`).join("")}</div><div class="row" style="margin-top:0">${P.tiles.map((w,k)=>`<button class="tile" data-k="${k}" ${P.used.includes(k)?"disabled":""}>${esc(w)}</button>`).join("")}</div>`}
-  if(done)h+=`<div class="lesson"><b>Çocuklar dersi anladı!</b><br>${esc(pz.lesson)}</div><div class="row"><button class="btn" id="fin">Çocuklara anlat</button></div>`;
+    h+=`<p class="small">${pz.sents.length>1?`${P.si+1}/${pz.sents.length}: `:""}${esc(s.hint)}</p><div class="ans">${s.words.slice(0,P.placed).map(w=>`<span class="tile put">${esc(w)}</span>`).join("")}</div><div class="row" style="margin-top:0">${P.tiles.map((w,k)=>`<button class="tile" data-k="${k}" ${P.used.includes(k)?"disabled":""}>${esc(w)}</button>`).join("")}</div>`}
+  const more=PSTEP<LV[lvIdx].steps.length-1;
+  if(done&&more)h+=`<p><b>Aferin, doğru!</b></p><div class="row"><button class="btn" id="fin">Sonraki soru</button></div>`;
+  else if(done)h+=`<div class="lesson"><b>Çocuklar dersi anladı!</b><br>${esc(pz.lesson)}</div><div class="row"><button class="btn" id="fin">Çocuklara anlat</button></div>`;
   else h+=`<p class="small" style="margin-top:12px">Hata: ${P.mist}</p>`;
   const keep=OV.querySelector(".panel")?.scrollTop||0;
   show(h);OV.querySelector(".panel").scrollTop=keep;
-  if(done){$("fin").onclick=celebrate;return}
+  if(done){PMIST=P.mist;$("fin").onclick=more?()=>{PSTEP++;setupStep()}:celebrate;return}
   const upd=()=>{const e=OV.querySelector(".small:last-of-type");if(e)e.textContent=`Hata: ${P.mist}`};
   if(pz.type==="quiz")OV.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(P.opts[k]===pz.a){P.win=1;play("book",.7);drawPuzzle()}else{P.no.push(k);P.mist++;drawPuzzle()}});
   if(pz.type==="order")OV.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const c=+b.dataset.k;if(c===P.got.length){P.got.push(c);play("book",.5);drawPuzzle()}else{b.classList.add("no");bad(b);setTimeout(()=>b.classList.remove("no"),500);upd()}});
@@ -600,12 +748,12 @@ function table(i,hl){const b=prog.best[i];if(!b.length)return `<p class="small">
 function records(){state="title";show(`<h2>En iyi süreler</h2><p class="small">Her bölümün en hızlı 5 süresi, bu cihazda saklanır.</p>${LV.map((l,i)=>`<h3>${i+1}. ${esc(l.name)}</h3>${table(i,-1)}`).join("")}<div class="row"><button class="btn" id="bk">Geri</button><button class="btn alt" id="clr">Süreleri sil</button></div>`);
   $("bk").onclick=title;$("clr").onclick=()=>{const b=$("clr");if(b.dataset.ok){prog.best=[[],[],[],[]];saveProg();records()}else{b.dataset.ok=1;b.textContent="Emin misin? Tekrar dokun"}}}
 function levelDone(){state="done";play("win",.9);
-  let s=3;if(hits>=3)s--;if(hits>=6)s--;if(P.mist>=2)s--;s=Math.max(1,s);
+  let s=Math.max(1,lives);if(P.mist>=2)s--;s=Math.max(1,s);
   prog.stars[lvIdx]=Math.max(prog.stars[lvIdx],s);prog.unlocked=Math.max(prog.unlocked,Math.min(LV.length-1,lvIdx+1));saveProg();
   const t=Math.round(lvTime*10)/10,b=prog.best[lvIdx],qual=b.length<5||t<b[b.length-1].t,top=!b.length||t<b[0].t,last=lvIdx===LV.length-1;
   const body=()=>`<h2>${last?"Akşehir uslandı!":"Bölüm tamam!"}</h2><p class="stars" style="font-size:34px">${starStr(s)}</p>
   <p class="big">${fmt(t)}${top?' <span class="rec">Yeni rekor!</span>':""}</p>
-  <p>Kaptırılan kitap: <b>${hits}</b> · Nehre düşme: <b>${wetCount}</b> · Bulmaca hatası: <b>${P.mist}</b></p>`;
+  <p>Kalan can: <b>${lives}</b> · Kaptırılan kitap: <b>${hits}</b> · Nehre düşme: <b>${wetCount}</b> · Soru hatası: <b>${P.mist}</b></p><div class="storyc"><p class="kick">Öğrendiğimiz hikâye</p><h3>${esc(STORIES[curStory].t)}</h3><p>${esc(STORIES[curStory].lesson)}</p></div>`;
   const after=hl=>{show(body()+`<h3>En iyi süreler</h3>${table(lvIdx,hl)}
   ${last?`<p>Bütün çocuklar artık uslu, komşular da Hoca'yı rahat bırakıyor. Toplam yıldız: <b>${prog.stars.reduce((a,b)=>a+b,0)} / ${LV.length*3}</b></p>`:`<p class="small">Sıradaki: ${esc(LV[lvIdx+1].name)}</p>`}
   <div class="row">${last?`<button class="btn" id="menu">Bölümler</button>`:`<button class="btn" id="nx">Sonraki bölüm</button><button class="btn alt" id="menu">Bölümler</button>`}<button class="btn alt" id="rp">Tekrar oyna</button></div>`);
@@ -619,10 +767,10 @@ function levelDone(){state="done";play("win",.9);
 window.claude?.hot?.snapshot(()=>({prog}));
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(["play","lesson","puzzle"].includes(state)){lvTime+=dt;const s=Math.floor(lvTime*10);if(s!==lastSec){lastSec=s;$("hT").textContent=fmt(lvTime)}}
-  if(hoca)update(["play","celebrate","lesson"].includes(state)?dt:0);
+  if(["play","puzzle"].includes(state)){lvTime+=dt;const s=Math.floor(lvTime*10);if(s!==lastSec){lastSec=s;$("hT").textContent=fmt(lvTime)}}
+  if(hoca)update(["play","celebrate","gather","story","over"].includes(state)?dt:0);
   mixAmb(dt,chasingN);
-  placeBubbles(["play","celebrate","lesson"].includes(state)?dt:0);
+  placeBubbles(["play","celebrate","gather","story","over"].includes(state)?dt:0);
   ren.render(scene,cam);requestAnimationFrame(loop)}
 function start(d){if(d&&d.prog)prog=d.prog;fixProg();prepModels();setMute(muted);resize();build(0);const l=$("loading");if(l)l.remove();splash();requestAnimationFrame(loop)}
 man.onLoad=()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})};
