@@ -661,6 +661,8 @@ function update(dt){
   for(const b of books){if(!b.alive)continue;b.ph+=dt;b.g.position.set(b.x,.55+Math.sin(b.ph*2.4)*.1+groundY(b.x,b.z),b.z);b.bm.rotation.y+=dt*1.4;
     const pu=1+Math.sin(b.ph*3.2)*.12;b.gl.scale.set(1.25*pu,1.25*pu,1);b.gl.material.opacity=.65+.25*Math.sin(b.ph*3.2);b.gl.material.rotation+=dt*.6;
     if(state==="play"&&Math.hypot(b.x-hoca.x,b.z-hoca.z)<.65){b.alive=false;b.g.visible=false;hold++;hud();play("book",.8);
+      if(hold<total&&kids.length){kids.forEach(k=>{k.flee=Math.max(k.flee,3);k.cool=Math.max(k.cool,3)});let nk=kids[0],nd2=1e9;kids.forEach(k=>{const d=Math.hypot(k.x-hoca.x,k.z-hoca.z);if(d<nd2){nd2=d;nk=k}});
+        if(nd2<9)say(nk,pick(["Eyvah, ders var! Kaçın!","Hoca kitap buldu, kaçalım!","Ders istemiyoruz!","Kaçııın, okuma vakti!"]),"kid",1.6)}
       if(hold<total)toast(`<img src="ui/book.webp" alt=""><span><b>${hold}/${total}</b> · "${esc(STORIES[curStory].t)}" hikâyesinin bir sayfası bulundu!</span>`,2.4);
       if(hold===total)startGather()}}
   /* çocuklar */
