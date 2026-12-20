@@ -13,7 +13,7 @@ children with puzzles drawn from his fıkras.
   four fast children and three neighbours.
 - Each level starts with a summary of one of **30 fıkras** (retold in our own words), drawn at random
   without repeats until all 30 have been played.
-- In the last level a pile of hay (saman) pops up at random; if the donkey eats it, it runs 1.5× faster for 8 seconds.
+- In the last level a pile of hay (saman) pops up at random; if the donkey eats it, it runs 1.5× faster for 8 seconds. A şıra chest also appears now and then: drinking from it gives Hoca +1 life (up to 5).
 - Collect the glowing books. The donkey smells the nearest book and a golden arrow points the way.
 - Hoca has **3 lives**: a child catching him (and snatching a book) or riding into the river costs one.
   Neighbours only stop him to ask about his stories. Hoca blinks only when a life is lost.
