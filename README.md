@@ -10,7 +10,7 @@ children with puzzles drawn from his fıkras.
 ## Gameplay
 
 - Four levels that get harder: level 1 has 5 books, one slow child and one neighbour; level 4 has 8 books,
-  three quicker children and three neighbours.
+  four fast children and three neighbours.
 - Each level starts with a summary of one of **30 fıkras** (retold in our own words), drawn at random
   without repeats until all 30 have been played.
 - In the last level a pile of hay (saman) pops up at random; if the donkey eats it, it runs 1.5× faster for 8 seconds. A şıra chest also appears now and then: drinking from it gives Hoca +1 life (up to 5).
