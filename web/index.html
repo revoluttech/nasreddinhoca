@@ -128,6 +128,7 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
 .hearts .lost{color:rgba(255,255,255,.35)}
 .chip.hit{animation:hit .6s}
 @keyframes hit{30%{transform:scale(1.25);background:#d2402f}}
+#hBoost{position:absolute;z-index:4;right:14px;bottom:calc(22px + env(safe-area-inset-bottom));background:#c98a12;color:#fff;font-weight:800;border-radius:99px;padding:8px 14px;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none}
 #toast{position:absolute;z-index:4;left:50%;top:62px;transform:translateX(-50%);width:max-content;max-width:min(420px,88%);background:rgba(16,34,58,.86);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px;line-height:1.3;text-align:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
 #toast img{width:34px;height:34px;object-fit:contain;flex:none}
 body.app #toast{top:calc(64px + env(safe-area-inset-top))}
@@ -153,6 +154,7 @@ body.app #toast{top:calc(64px + env(safe-area-inset-top))}
     </div>
     <div id="stick" hidden><div id="knob"></div></div>
     <div id="toast" hidden></div>
+    <div id="hBoost" hidden>Saman gücü ×1,5</div>
     <div id="cap" hidden><p class="ck">Hikâye vakti</p><b id="capT"></b><p id="capS"></p><div id="capBar"><i id="capI"></i></div><button id="capSkip">Atla ›</button></div>
     <div id="ov" hidden></div>
     <div id="splash" hidden>
@@ -220,7 +222,7 @@ const STORIES=[{"id":"kurk","t":"Ye Kürküm Ye","teaser":"Hoca bir düğüne es
 const DIFF=[{books:5,kids:1,nbs:1,kidSp:1.5,chase:3,nbR:3.2,nbSp:1.5,steps:["quiz"]},
 {books:6,kids:2,nbs:1,kidSp:1.9,chase:3.8,nbR:3.8,nbSp:1.7,steps:["quiz","order"]},
 {books:7,kids:3,nbs:2,kidSp:2.3,chase:4.5,nbR:4.3,nbSp:1.9,steps:["order","words"]},
-{books:8,kids:4,nbs:3,kidSp:2.7,chase:5.2,nbR:5,nbSp:2.1,steps:["quiz","order","words"]}];
+{books:8,kids:4,nbs:3,kidSp:2.7,chase:5.2,nbR:5,nbSp:2.1,hay:true,steps:["quiz","order","words"]}];
 LV.forEach((l,i)=>Object.assign(l,DIFF[i]));
 const KIDV=[["Hi hi! Kitabın bizde Hocam, gel de al!","k_kitap"],["Yakala yakalayabilirsen!","v_kid_yakala"]];
 /* Komşunun sorusu ve Hoca'nın fıkradaki cevabı */
@@ -263,7 +265,7 @@ const saveProg=()=>{try{localStorage.setItem("hocaKitap",JSON.stringify(prog))}c
 const fmt=s=>{const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
 
 /* ---------- Ses ---------- */
-const SNDN=["music","market","river","school","kids","book","snatch","splash","bray","hooves","win","v_kid_yakala","v_kid_tesekkur","v_hoca_ders","k_kitap","h_sonra","h_islak","h_esek","a_duduk","q_kazan","a_kazan","q_ters","a_ters","q_maya","a_maya","q_kurk","a_kurk","q_halep","a_halep","q_hirsiz","a_hirsiz","q_yorgan","a_yorgan","q_bulbul","a_bulbul","c_hoca1","c_hoca2","c_hoca3","c_hoca4","c_hoca5","c_satici1","c_satici2","c_saka","c_cocuk1","c_cocuk2","h_koku","h_can","h_soru","sniff","lose"];
+const SNDN=["music","market","river","school","kids","book","snatch","splash","bray","hooves","win","v_kid_yakala","v_kid_tesekkur","v_hoca_ders","k_kitap","h_sonra","h_islak","h_esek","a_duduk","q_kazan","a_kazan","q_ters","a_ters","q_maya","a_maya","q_kurk","a_kurk","q_halep","a_halep","q_hirsiz","a_hirsiz","q_yorgan","a_yorgan","q_bulbul","a_bulbul","c_hoca1","c_hoca2","c_hoca3","c_hoca4","c_hoca5","c_satici1","c_satici2","c_saka","c_cocuk1","c_cocuk2","h_koku","h_can","h_soru","sniff","lose","h_saman"];
 let AC=null,master=null,muted=false;const buf={},loops={};
 try{muted=localStorage.getItem("hocaSes")==="0"}catch(e){}
 function initAudio(){
@@ -349,7 +351,7 @@ function sprite(n,tint){const t=SP[n],im=t.image,h=SPRH[n],w=h*im.width/im.heigh
   const m=new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.08,color:tint||0xffffff});const s=new THREE.Sprite(m);s.center.set(.5,.03);s.scale.set(w,h,1);s.userData.w=w;return s}
 
 /* ---------- Oyun durumu ---------- */
-let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0,lives=3,sniffT=3,arrow=null,curStory=null,gatherT=0,storyRun=null;
+let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0,lives=3,sniffT=3,hay=null,hayT=8,boost=0,arrow=null,curStory=null,gatherT=0,storyRun=null;
 const drops=[],bubbles=[];
 function solid(i,j,w){if(i<0||j<0||i>=W||j>=H)return true;const c=grid[j][i];return SOLID.includes(c)||(w&&c==="W")}
 const cell=(x,z)=>{const i=Math.round(x),j=Math.round(z);return i>=0&&j>=0&&i<W&&j<H?grid[j][i]:"F"};
@@ -442,6 +444,29 @@ function makeArrow(){const sh=new THREE.Shape();sh.moveTo(0,.42);sh.lineTo(.26,.
 
 function addKid(i,j,kc){const n=["kid1","kid2","kid3"][kc%3],m=model(n),g=new THREE.Group();g.add(blob(.55),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);kids.push({g,m,x:i,z:j,r:.22,dir:Math.random()*6,wt:0,flee:0,cool:0,walk:0,hop:Math.random()*6,hb:1.2})}
 function addNb(i,j,nc){const n=nc%2?"nb_woman":"nb_man",m=model(n),g=new THREE.Group();g.add(blob(.7),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);nbs.push({g,m,sex:n==="nb_woman"?"w":"m",x:i,z:j,r:.26,dir:Math.random()*6,wt:0,cool:0,stop:0,hb:1.65})}
+/* ---------- Saman yığını (son bölüm): eşek yerse 1,5 kat hızlanır ---------- */
+let hayMat=null;
+function makeHay(){if(!hayMat){const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");g.fillStyle="#d9a93a";g.fillRect(0,0,128,128);
+    for(let n=0;n<260;n++){const x=Math.random()*128,y=Math.random()*128,a=Math.random()*Math.PI,l=8+Math.random()*16;g.strokeStyle=["#f3d36b","#b9861f","#e8c25a","#9c6d14"][n%4];g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);hayMat=new THREE.MeshLambertMaterial({map:t})}
+  const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(.42,14,8,0,Math.PI*2,0,Math.PI/2),hayMat);dome.scale.set(1,.85,1);dome.castShadow=true;inner.add(dome);
+  const top=new THREE.Mesh(new THREE.SphereGeometry(.22,10,6,0,Math.PI*2,0,Math.PI/2),hayMat);top.position.y=.3;inner.add(top);
+  const sm=new THREE.MeshBasicMaterial({color:0xf3d36b});for(let n=0;n<9;n++){const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.32,4),sm),a=n/9*Math.PI*2;st.position.set(Math.cos(a)*.3,.22,Math.sin(a)*.3);st.rotation.set(Math.sin(a)*.9,0,-Math.cos(a)*.9);inner.add(st)}
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55}));gl.scale.set(1.5,1.5,1);gl.position.y=.25;g.add(gl);
+  const sh=blob(.8);sh.position.y=.01;g.add(sh);return {g,inner,gl}}
+function spawnHay(){const pool=freeCells(4).filter(([i,j])=>!isWater(i,j)&&!"W=".includes(grid[j][i])&&Math.hypot(i-hoca.x,j-hoca.z)<12);if(!pool.length){hayT=2;return}if(!pool.length)return;
+  const [i,j]=pick(pool),h=makeHay();h.x=i;h.z=j;h.life=11;h.age=0;h.g.position.set(i,groundY(i,j),j);L.add(h.g);hay=h;play("book",.5);
+  hint("hay",`<span>Saman yığını çıktı! Eşek yerse <b>1,5 kat hızlanır</b>. Çabuk ol, kaybolmadan yetiş!</span>`)}
+function updHay(dt,t){if(!LV[lvIdx].hay)return;if(boost>0){boost-=dt;if(boost<=0){boost=0;$("hBoost").hidden=true}else $("hBoost").textContent=`Saman gücü ×1,5 · ${Math.ceil(boost)} sn`}
+  if(state!=="play")return;
+  if(!hay){hayT-=dt;if(hayT<=0)spawnHay();return}
+  hay.age+=dt;hay.life-=dt;const pop=Math.min(1,hay.age/.35),k=pop<1?pop*1.25-Math.sin(pop*Math.PI)*.0:1+Math.sin(hay.age*3)*.03;hay.inner.scale.setScalar(pop<1?Math.sin(pop*Math.PI/2)*1.15:k);
+  hay.g.visible=hay.life>2.5||Math.floor(t*8)%2===0;hay.gl.material.opacity=.4+.2*Math.sin(t*4);
+  const d=Math.hypot(hay.x-hoca.x,hay.z-hoca.z);
+  if(!hoca.isFoot&&d<.85){L.remove(hay.g);hay=null;hayT=10+Math.random()*7;boost=8;$("hBoost").hidden=false;play("bray",.8);
+    say(hoca,"Afiyet olsun eşeğim! Haydi bakalım, şimdi rüzgâr gibi gideriz!","",2.8);setTimeout(()=>play("h_saman",1),400);return}
+  if(hay.life<=0){L.remove(hay.g);hay=null;hayT=7+Math.random()*6}}
 function build(idx){
   lvIdx=idx;const lv=LV[idx];
   if(L)scene.remove(L);L=new THREE.Group();scene.add(L);
@@ -476,7 +501,7 @@ function build(idx){
   far(bcs,lv.books,P0).forEach(([i,j])=>addBook(i,j,bc++));
   far(kcs,lv.kids,P0).forEach(([i,j])=>addKid(i,j,kc++));
   far(ncs,lv.nbs,P0).forEach(([i,j])=>addNb(i,j,nc++));
-  arrow=makeArrow();L.add(arrow);lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
+  arrow=makeArrow();L.add(arrow);hay=null;hayT=7;clearBoost();lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
   total=books.length;camT.set(hoca.x,0,hoca.z);
   $("hName").textContent=`${idx+1}. ${lv.name}`;hud();
 }
@@ -542,11 +567,12 @@ function updDonkey(dt){const d=hoca.dk;let vx,vz,sp;
 
 /* ---------- Hikâye vakti: herkes Hoca'nın etrafında toplanır ---------- */
 const gathering=()=>state==="gather"||state==="story";
+function clearBoost(){boost=0;$("hBoost").hidden=true}
 function spotsFor(n){const out=[];for(const R of [1.7,2.3,2.9])for(let a=0;a<16;a++){const an=a/16*Math.PI*2+Math.PI*.25,x=hoca.x+Math.sin(an)*R,z=hoca.z+Math.cos(an)*R,c=cell(x,z);
     if(SOLID.includes(c)||c==="W"||c==="F"||pen(x,z,.24,true)>0)continue;if(out.some(p=>Math.hypot(p[0]-x,p[1]-z)<.75))continue;out.push([x,z,an])}
   /* kameraya bakan yarım daireyi öne al */
   out.sort((p,q)=>Math.abs(Math.atan2(Math.sin(p[2]-Math.PI*.25),Math.cos(p[2]-Math.PI*.25)))-Math.abs(Math.atan2(Math.sin(q[2]-Math.PI*.25),Math.cos(q[2]-Math.PI*.25))));return out}
-function startGather(){state="gather";gatherT=0;$("toast").hidden=true;$("stick").hidden=true;joy={x:0,y:0};arrow.visible=false;hoca.inv=0;
+function startGather(){clearBoost();state="gather";gatherT=0;$("toast").hidden=true;$("stick").hidden=true;joy={x:0,y:0};arrow.visible=false;hoca.inv=0;
   const ents=[...kids,...nbs],sp=spotsFor(ents.length);ents.forEach((e,i)=>{const p=sp[i]||[hoca.x+Math.sin(i)*2,hoca.z+Math.cos(i)*2];e.tx=p[0];e.tz=p[1];e.flee=0;e.fol=0;e.stop=0});
   say(hoca,"Gelin çocuklar, gelin komşular! Toplanın, size bir hikâye anlatayım.","",3.4);play("v_hoca_ders",1);
   if(AC)loadSnd("n_"+STORIES[curStory].id)}
@@ -576,7 +602,7 @@ function update(dt){
   if(waterT)waterT.offset.y-=dt*.12;
   hoca.inv=Math.max(0,hoca.inv-dt);hoca.stun=Math.max(0,hoca.stun-dt);
   let moving=false;
-  if(state==="play"&&hoca.stun<=0){const v=input(),sp=hoca.isFoot?2.1:3.4;if(v.m>.05){const onB=!!onBridge(hoca.x,hoca.z)||cell(hoca.x,hoca.z)==="=";const d=move(hoca,v.vx*sp,v.vz*sp,dt,hoca.isFoot||onB);turn(hoca.isFoot?hoca.foot:hoca.ride,v.vx,v.vz,dt);hoca.walk+=d;moving=d>0}}
+  if(state==="play"&&hoca.stun<=0){const v=input(),sp=hoca.isFoot?2.1:3.4*(boost>0?1.5:1);if(v.m>.05){const onB=!!onBridge(hoca.x,hoca.z)||cell(hoca.x,hoca.z)==="=";const d=move(hoca,v.vx*sp,v.vz*sp,dt,hoca.isFoot||onB);turn(hoca.isFoot?hoca.foot:hoca.ride,v.vx,v.vz,dt);hoca.walk+=d;moving=d>0}}
   if(!hoca.isFoot){if(isWater(hoca.x,hoca.z)&&!onBridge(hoca.x,hoca.z)&&state==="play")fall();else if(pen(hoca.x,hoca.z,.32,true)<=0){hoca.lx=hoca.x;hoca.lz=hoca.z}}
   if(hoca.isFoot)anim(hoca.foot,moving?dt*1.5:0);
   const gy=groundY(hoca.x,hoca.z);
@@ -585,6 +611,7 @@ function update(dt){
   if(GU.hoca_donkey){const U=GU.hoca_donkey;U.ph.value=hoca.walk*7;U.amp.value+=((moving&&!hoca.isFoot?GAIT.hoca_donkey.amp:0)-U.amp.value)*Math.min(1,dt*10)}
   hoca.g.visible=hoca.inv<=0||state!=="play"&&state!=="over"||Math.floor(t*12)%2===0;
   if(gathering()&&!hoca.isFoot)turn(hoca.ride,-1,-1,dt,4);
+  updHay(dt,t);
   if(toastT>0){toastT-=dt;if(toastT<=0)$("toast").hidden=true}
   /* eşeğin koku oku */
   let nb=null,nd=1e9;for(const b of books)if(b.alive){const d=Math.hypot(b.x-hoca.x,b.z-hoca.z);if(d<nd){nd=d;nb=b}}
@@ -680,6 +707,7 @@ function title(){state="title";$("splash").hidden=true;
   <p class="keys">Telefonda sol alttaki joystick'i, bilgisayarda ok tuşlarını ya da WASD'yi kullan. Sesi sağ üstteki düğmeden açıp kapatabilirsin.</p>`);
   OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records;$("home").onclick=splash;$("hp").onclick=()=>help(title)}
 function pickStory(){if(!prog.sdeck.length){let d=shuffle(STORIES.map((_,i)=>i));if(d[0]===curStory)d.push(d.shift());prog.sdeck=d}const k=prog.sdeck.shift();saveProg();return k}
+const HAY_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="18" ry="4" fill="#e7dcc2"/><path d="M5 39C6 22 15 14 24 14s18 8 19 25z" fill="#d9a93a" stroke="#9c6d14" stroke-width="2"/><path d="M12 36l4-14M20 37l2-18M28 37l-1-17M36 36l-4-13M24 14l-3-7M26 14l4-8M22 15l-8-5" stroke="#f3d36b" stroke-width="2" stroke-linecap="round"/></svg>`;
 const HEART_SVG=`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.3 5.3 3.2 1.6-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="#ff5a5a"/></svg>`;
 const ARROW_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="18" ry="7" fill="#e7dcc2"/><path d="M24 6l13 15h-7v16H18V21h-7z" fill="#ffc83a" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const RIVER_SVG=`<svg viewBox="0 0 48 48"><path d="M2 30c8-4 12 4 22 0s14-4 22 0v14H2z" fill="#4aa3d8"/><path d="M6 28q18-22 36 0" fill="none" stroke="#a08c6a" stroke-width="7"/><path d="M15 28q9-10 18 0" fill="#4aa3d8"/></svg>`;
@@ -688,7 +716,7 @@ function goalsHtml(){const lv=LV[lvIdx];return `<div class="goals">
   <div class="goal"><img src="ui/book.webp" alt=""><span><b>${total} kitap</b>Bunları topla</span></div>
   <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Dikkatli ol</span></div>
   <div class="goal"><img src="ui/kid1.webp" alt=""><span><b>${kids.length} yaramaz çocuk</b>Kitap kapar, can alır</span></div>
-  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>${nbs.length} meraklı komşu</b>Lafa tutar</span></div></div>`}
+  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>${nbs.length} meraklı komşu</b>Lafa tutar</span></div>${lv.hay?`<div class="goal" style="grid-column:1/-1"><span class="ic">${HAY_SVG}</span><span><b>Saman yığını</b>Ara sıra belirir: eşek yerse 1,5 kat hızlanır!</span></div>`:""}</div>`}
 function startLevel(i,keep){if(!keep||curStory==null)curStory=pickStory();build(i);state="intro";const lv=LV[i],S=STORIES[curStory];$("cap").hidden=true;$("toast").hidden=true;
   if(AC)loadSnd("n_"+S.id);
   const card=()=>{state="intro";show(`<h2>${i+1}. ${esc(lv.name)}</h2><div class="storyc"><p class="kick">Bu bölümün hikâyesi</p><h3>${esc(S.t)}</h3><p>${esc(S.teaser)}</p></div>${goalsHtml()}
@@ -704,6 +732,7 @@ function help(after){const prev=state;state="help";show(`<h2>Nasıl oynanır?</h
   <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>Meraklı komşu</b>Peşine takılır, bir fıkra sorar. Hoca cevap verirken biraz bekler, can gitmez.</span></div>
   <div class="goal"><span class="ic">${RIVER_SVG}</span><span><b>Nehir ve taş köprü</b>Nehre girersen Hoca ıslanır ve bir can gider. Köprüden geç.</span></div>
   <div class="goal"><img src="ui/donkey.webp" alt=""><span><b>Kaçan eşek</b>Hoca ıslanınca eşek kaçar. Hoca yaya yürür, eşek dönünce yeniden biner.</span></div>
+  <div class="goal"><span class="ic">${HAY_SVG}</span><span><b>Saman yığını (son bölüm)</b>Rastgele bir yerde belirir, kısa süre sonra kaybolur. Eşek yerse 8 saniye boyunca 1,5 kat hızlı koşar.</span></div>
   <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Can gidince Hoca yanıp söner. Canlar biterse bölüm baştan başlar.</span></div>
   <div class="goal"><img src="ui/hoca_donkey.webp" alt=""><span><b>Hikâye ve sorular</b>Hoca'nın anlattığı fıkrayı iyi dinle: ardından o hikâyeden sorular gelir. 30 fıkra var!</span></div>
   </div><div class="row"><button class="btn" id="ok">Anladım</button></div>`);
