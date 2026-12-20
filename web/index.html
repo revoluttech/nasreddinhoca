@@ -224,7 +224,7 @@ const STORIES=[{"id":"kurk","t":"Ye Kürküm Ye","teaser":"Hoca bir düğüne es
 const DIFF=[{books:5,kids:1,nbs:1,kidSp:1.5,chase:3,nbR:3.2,nbSp:1.5,steps:["quiz"]},
 {books:6,kids:2,nbs:1,kidSp:1.9,chase:3.8,nbR:3.8,nbSp:1.7,steps:["quiz","order"]},
 {books:7,kids:3,nbs:2,kidSp:2.3,chase:4.5,nbR:4.3,nbSp:1.9,steps:["order","words"]},
-{books:8,kids:4,nbs:3,kidSp:2.7,chase:5.2,nbR:5,nbSp:2.1,hay:true,chest:true,steps:["quiz","order","words"]}];
+{books:8,kids:3,nbs:3,kidSp:2.3,chase:4.2,nbR:5,nbSp:2.1,hay:true,chest:true,steps:["quiz","order","words"]}];
 LV.forEach((l,i)=>Object.assign(l,DIFF[i]));
 const KIDV=[["Hi hi! Kitabın bizde Hocam, gel de al!","k_kitap"],["Yakala yakalayabilirsen!","v_kid_yakala"]];
 /* Komşunun sorusu ve Hoca'nın fıkradaki cevabı */
@@ -488,11 +488,11 @@ function makeChest(){if(!chestM){const c=document.createElement("canvas");c.widt
   const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.6,color:0xffe0a0}));gl.scale.set(1.7,1.7,1);gl.position.y=.35;g.add(gl);
   const sh=blob(.9);sh.position.y=.01;g.add(sh);return {g,inner,lidP,jug,gl}}
 function spawnChest(){const pool=freeCells(5).filter(([i,j])=>!isWater(i,j)&&!"W=".includes(grid[j][i])&&Math.hypot(i-hoca.x,j-hoca.z)<14&&!(hay&&Math.hypot(i-hay.x,j-hay.z)<3));if(!pool.length){chestT=2;return}
-  const [i,j]=pick(pool),c=makeChest();c.x=i;c.z=j;c.life=14;c.age=0;c.open=0;c.inner.rotation.y=Math.atan2(hoca.x-i,hoca.z-j)*0;c.g.position.set(i,groundY(i,j),j);L.add(c.g);chest=c;play("book",.5);
+  const [i,j]=pick(pool),c=makeChest();c.x=i;c.z=j;c.life=16;c.age=0;c.open=0;c.inner.rotation.y=Math.atan2(hoca.x-i,hoca.z-j)*0;c.g.position.set(i,groundY(i,j),j);L.add(c.g);chest=c;play("book",.5);
   hint("chest",`<span>Bir <b>şıra sandığı</b> belirdi! Hoca içerse <b>bir can</b> kazanır (en çok ${MAXL}).</span>`)}
 function updChest(dt,t){if(!LV[lvIdx].chest)return;
   if(chest&&chest.open>0){chest.open+=dt;chest.lidP.rotation.x=-Math.min(1.9,chest.open*4);chest.jug.position.y=.3+Math.min(.35,chest.open*.6);chest.jug.rotation.z=Math.min(1,chest.open)*.9;
-    if(chest.open>1.8){L.remove(chest.g);chest=null;chestT=25+Math.random()*12}return}
+    if(chest.open>1.8){L.remove(chest.g);chest=null;chestT=12+Math.random()*6}return}
   if(state!=="play")return;
   if(!chest){if(lives<MAXL){chestT-=dt;if(chestT<=0)spawnChest()}return}
   chest.age+=dt;chest.life-=dt;const pop=Math.min(1,chest.age/.4);chest.inner.scale.setScalar(pop<1?Math.sin(pop*Math.PI/2)*1.15:1);chest.inner.position.y=pop<1?0:Math.abs(Math.sin(chest.age*2.2))*.05;
@@ -500,7 +500,7 @@ function updChest(dt,t){if(!LV[lvIdx].chest)return;
   if(Math.hypot(chest.x-hoca.x,chest.z-hoca.z)<.9&&lives<MAXL){chest.open=.01;chest.jug.visible=true;lives=Math.min(MAXL,lives+1);hud();play("win",.6);
     const c=$("hLife");c.classList.remove("gain");void c.offsetWidth;c.classList.add("gain");
     say(hoca,"Oh, buz gibi şıra! Canıma can kattı, çok şükür!","",2.8);setTimeout(()=>play("h_sira",1),350);toast(`<span class="ic" style="width:34px;height:34px">${HEART_SVG}</span><span><b>+1 can!</b> Şimdi ${lives} canın var (en çok ${MAXL}).</span>`,2.6);return}
-  if(chest.life<=0){L.remove(chest.g);chest=null;chestT=14+Math.random()*10}}
+  if(chest.life<=0){L.remove(chest.g);chest=null;chestT=8+Math.random()*6}}
 function build(idx){
   lvIdx=idx;const lv=LV[idx];
   if(L)scene.remove(L);L=new THREE.Group();scene.add(L);
@@ -535,7 +535,7 @@ function build(idx){
   far(bcs,lv.books,P0).forEach(([i,j])=>addBook(i,j,bc++));
   far(kcs,lv.kids,P0).forEach(([i,j])=>addKid(i,j,kc++));
   far(ncs,lv.nbs,P0).forEach(([i,j])=>addNb(i,j,nc++));
-  arrow=makeArrow();L.add(arrow);hay=null;hayT=7;chest=null;chestT=15;clearBoost();lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
+  arrow=makeArrow();L.add(arrow);hay=null;hayT=7;chest=null;chestT=8;clearBoost();lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
   total=books.length;camT.set(hoca.x,0,hoca.z);
   $("hName").textContent=`${idx+1}. ${lv.name}`;hud();
 }
