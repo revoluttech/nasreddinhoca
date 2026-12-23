@@ -111,6 +111,12 @@ header p{margin:0;color:#cfe3f5;font-size:15px}
 .storyc{border-radius:14px;padding:12px 14px;margin-top:10px;background:light-dark(#fff4d6,#3a3214);border:2px solid #e8a21a}
 .storyc .kick{margin:0;font-size:13px;font-weight:800;color:#b5770d;text-transform:uppercase;letter-spacing:.04em}
 .storyc h3{margin-top:2px!important;color:var(--red)!important}
+.tasks{margin-top:12px;background:var(--bg);border:2px solid var(--soft);border-radius:14px;padding:10px 12px;font-size:15px}
+.tasks ul{margin:6px 0 0;padding-left:20px}
+.tasks li{margin:3px 0}
+.tasks li.done{color:#2e9b55;font-weight:700}
+.chh{margin:14px 0 4px}
+.chh small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
 .goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .goal{display:flex;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--soft);border-radius:14px;padding:6px 8px;font-size:14px;line-height:1.2}
 .goal img,.goal .ic{width:44px;height:44px;object-fit:contain;flex:none}
@@ -199,7 +205,7 @@ body.app #toast{top:calc(64px + env(safe-area-inset-top))}
 <script>
 {
 /* ---------- Bölümler ---------- */
-const MAPS=[["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F...B......hH....hH...WWW......F", "F..........HH....HH...WWW......F", "F.sSsS..........R.......WW.....F", "F.SSSS..........R.......WW.....F", "F............K..R.......WW.....F", "F.hH.....B......R.....sSWW..B..F", "F.HH............R.....SSWW.....F", "F...............R.......WW.....F", "F.tT...oO.......R...hH..WWK....F", "F.TT...OO.......R...HH..WW.....F", "F........B......R.......WW.....F", "FB..............R.....B.WWtT...F", "F...............R.......WWTT...F", "F...............R.....WWW......F", "FRRRRRRRRRRRRRRRRRRR=====RRRRRRF", "F......N........R...=====N.....F", "F.sSsS..........R...=====...hH.F", "F.SSSS..........R...WWWW....HH.F", "F........B......R...WWWW.......F", "F.tT............R...WWWW.......F", "F.TT............R...WWWW.......F", "F......hH....K..R...WWWW....B..F", "F......HH.......R...WWWW.......F", "F...............R...WWWW.......F", "F.B......sSsS...P..R====R......F", "F........SSSS...R..R====R......F", "F...............R...====.......F", "F.hH.......tT...R...B.WWW.hH...F", "F.HH.......TT...R.....WWW.HH...F", "F......B......B.R.....WWW......F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F...B.WWWWW..tT........B......F", "F.....WWWWW..TT...............F", "F.....WWWWW..........oO.......F", "F.....WWWWW..........OO.......F", "F......WWWWW.........K...tT...F", "F......WWWWW.............TT...F", "F......WWWWW..................F", "F........WWWW......B.....hH...F", "F........WWWW............HH...F", "F..........WWWW...............F", "FB.........WWWW....RRRRRRRRRRRF", "F...........WWWWWW.R....N.....F", "FRRRRRRRRRRRR=====RR..........F", "F......tT...R=====.....B.tT...F", "F......TT...R=====.......TT...F", "F.hH........R..WWWW...........F", "F.HH........R..WWWW...........F", "F.....K.....R..WWWW......K....F", "F.B.........R...WWWW..........F", "F...........R.....WWW......B..F", "F...tT.B....R.....WWWWW.......F", "F...TT......R.....======......F", "F........B..R.....======......F", "F.hH........R.....======......F", "F.HH........R......WWWWW......F", "F.....N.....P.......WWWW...B..F", "F.................K..WWWW.....F", "F...B........tT......WWWW.....F", "F............TT......WWWW.....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F.B..tT.tT.tT.tTWW.tT..tT...B..F", "F....TT.TT.TT.TTWW.TT..TT......F", "F.........K......WW............F", "F.tT.tT.tT.tT.tT.WWtT..tT.tT...F", "F.TT.TT.TT.TT.TT.WWTT..TT.TT...F", "F....B...........WW......B.....F", "F.tT.tT.tT.tT....WWtT..tT.tT...F", "F.TT.TT.TT.TT....WWTT..TT.TT...F", "F................WW............F", "F.tT.B..tT.tT...WW.tT..tT.tTK..F", "F.TT....TT.TT...==.TT..TT.TT...F", "F.........RRRRRR==RRRRRRRR.....F", "F.tT.tT...R.....==.......R.....F", "F.TT.TT...R.....WW.......R.....F", "F.........R..NWWW....B...R..tT.F", "F.........R...WWW........R..TT.F", "F.tT.tT...R...WWW........R.....F", "F.TT.TT...R...WWW........R.....F", "F...B.....R...WWW....tT..R.....F", "F.........R...===....TT..R.....F", "F.tT.tT...RRRR===RRRRRRRRR.....F", "F.TT.TT...RRRR===RRRRRRRRR.....F", "F.............===....K.........F", "F.tT.N..tT.tT...WW.tT..tT.B....F", "F.TT....TT.TT...WW.TT..TT......F", "F...............WW.............F", "F.tT.tT.tT.tT...WW.tT..tT.tT...F", "F.TT.TT.TT.TT...WW.TT..TT.TT...F", "F.B.......P......WW..oO........F", "F.........R......WW..OO........F", "F.tT.tT.tT.tT....WWtT..tT.K....F", "F.TT.TT.TT.TT....WWTT..TT......F", "F................WW.......B....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F.B.....hH.....hH.....hH...B..F", "F.......HH.....HH.....HH......F", "F..............K..............F", "F.hH...RRRRRRRRRRRRRRRRR...hH.F", "F.HH...RRRRRRRRRRRRRRRRR...HH.F", "F......R..............RR......F", "F.B....R..............RR...B..F", "F......R..............RR......F", "F......R..............RR......F", "F.K....R..............RR...N..F", "F......R.....mMMM.....RR......F", "F......R.....MMMM.....RR......F", "F.hH...R.....MMMM.....RR...hH.F", "F.HH...R.....MMMM.....RR...HH.F", "F......R..............RR......F", "F.B....R..............RR...K..F", "F......R..B...........RR......F", "F.N....R..............RR...B..F", "F......RRRRRRRRRRPRRRRRR......F", "F.hH.......B...WWWWW===WWW....F", "F.HH...........WWWWW===WWW....F", "FW...RR....WWWWWWWWW===WWWWWWWF", "FW...RR....WWWWWWWWW===WWWWWWWF", "FWWWW===WWWWWWW.....RR..K.WWWWF", "F.WWW===WWW...............B...F", "F.hH.RR...B.............N..hH.F", "F.HH.RR....................HH.F", "F.......tT.......B......tT....F", "F.......TT..............TT....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"]];
+const MAPS=[["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F...B......hH....hH...WWW......F", "F..........HH....HH...WWW......F", "F.sSsS..........R.......WW.....F", "F.SSSS..........R.......WW.....F", "F............K..R.......WW.....F", "F.hH.....B......R.....sSWW..B..F", "F.HH............R.....SSWW.....F", "F...............R.......WW.....F", "F.tT...oO.......R...hH..WWK....F", "F.TT...OO.......R...HH..WW.....F", "F........B......R.......WW.....F", "FB..............R.....B.WWtT...F", "F...............R.......WWTT...F", "F...............R.....WWW......F", "FRRRRRRRRRRRRRRRRRRR=====RRRRRRF", "F......N........R...=====N.....F", "F.sSsS..........R...=====...hH.F", "F.SSSS..........R...WWWW....HH.F", "F........B......R...WWWW.......F", "F.tT............R...WWWW.......F", "F.TT............R...WWWW.......F", "F......hH....K..R...WWWW....B..F", "F......HH.......R...WWWW.......F", "F...............R...WWWW.......F", "F.B......sSsS...P..R====R......F", "F........SSSS...R..R====R......F", "F...............R...====.......F", "F.hH.......tT...R...B.WWW.hH...F", "F.HH.......TT...R.....WWW.HH...F", "F......B......B.R.....WWW......F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F...B.WWWWW..tT........B......F", "F.....WWWWW..TT...............F", "F.....WWWWW..........oO.......F", "F.....WWWWW..........OO.......F", "F......WWWWW.........K...tT...F", "F......WWWWW.............TT...F", "F......WWWWW..................F", "F........WWWW......B.....hH...F", "F........WWWW............HH...F", "F..........WWWW...............F", "FB.........WWWW....RRRRRRRRRRRF", "F...........WWWWWW.R....N.....F", "FRRRRRRRRRRRR=====RR..........F", "F......tT...R=====.....B.tT...F", "F......TT...R=====.......TT...F", "F.hH........R..WWWW...........F", "F.HH........R..WWWW...........F", "F.....K.....R..WWWW......K....F", "F.B.........R...WWWW..........F", "F...........R.....WWW......B..F", "F...tT.B....R.....WWWWW.......F", "F...TT......R.....======......F", "F........B..R.....======......F", "F.hH........R.....======......F", "F.HH........R......WWWWW......F", "F.....N.....P.......WWWW...B..F", "F.................K..WWWW.....F", "F...B........tT......WWWW.....F", "F............TT......WWWW.....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F.B..tT.tT.tT.tTWW.tT..tT...B..F", "F....TT.TT.TT.TTWW.TT..TT......F", "F.........K......WW............F", "F.tT.tT.tT.tT.tT.WWtT..tT.tT...F", "F.TT.TT.TT.TT.TT.WWTT..TT.TT...F", "F....B...........WW......B.....F", "F.tT.tT.tT.tT....WWtT..tT.tT...F", "F.TT.TT.TT.TT....WWTT..TT.TT...F", "F................WW............F", "F.tT.B..tT.tT...WW.tT..tT.tTK..F", "F.TT....TT.TT...==.TT..TT.TT...F", "F.........RRRRRR==RRRRRRRR.....F", "F.tT.tT...R.....==.......R.....F", "F.TT.TT...R.....WW.......R.....F", "F.........R..NWWW....B...R..tT.F", "F.........R...WWW........R..TT.F", "F.tT.tT...R...WWW........R.....F", "F.TT.TT...R...WWW........R.....F", "F...B.....R...WWW....tT..R.....F", "F.........R...===....TT..R.....F", "F.tT.tT...RRRR===RRRRRRRRR.....F", "F.TT.TT...RRRR===RRRRRRRRR.....F", "F.............===....K.........F", "F.tT.N..tT.tT...WW.tT..tT.B....F", "F.TT....TT.TT...WW.TT..TT......F", "F...............WW.............F", "F.tT.tT.tT.tT...WW.tT..tT.tT...F", "F.TT.TT.TT.TT...WW.TT..TT.TT...F", "F.B.......P......WW..oO........F", "F.........R......WW..OO........F", "F.tT.tT.tT.tT....WWtT..tT.K....F", "F.TT.TT.TT.TT....WWTT..TT......F", "F................WW.......B....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F.B.....hH.....hH.....hH...B..F", "F.......HH.....HH.....HH......F", "F..............K..............F", "F.hH...RRRRRRRRRRRRRRRRR...hH.F", "F.HH...RRRRRRRRRRRRRRRRR...HH.F", "F......R..............RR......F", "F.B....R..............RR...B..F", "F......R..............RR......F", "F......R..............RR......F", "F.K....R..............RR...N..F", "F......R.....mMMM.....RR......F", "F......R.....MMMM.....RR......F", "F.hH...R.....MMMM.....RR...hH.F", "F.HH...R.....MMMM.....RR...HH.F", "F......R..............RR......F", "F.B....R..............RR...K..F", "F......R..B...........RR......F", "F.N....R..............RR...B..F", "F......RRRRRRRRRRPRRRRRR......F", "F.hH.......B...WWWWW===WWW....F", "F.HH...........WWWWW===WWW....F", "FW...RR....WWWWWWWWW===WWWWWWWF", "FW...RR....WWWWWWWWW===WWWWWWWF", "FWWWW===WWWWWWW.....RR..K.WWWWF", "F.WWW===WWW...............B...F", "F.hH.RR...B.............N..hH.F", "F.HH.RR....................HH.F", "F.......tT.......B......tT....F", "F.......TT..............TT....F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"], ["FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", "F..............B.WWW........E..F", "FhH...hH...hH....WWW.....B.....F", "FHH...HH...HH....WWW..VVVV.VVV.F", "F..B....K........WWW...........F", "F.............tT.WWW........K..F", "FtT.......cC..TT..WWW..VVV.VVV.F", "FTT.......CC......WWW..........F", "F.....N...........===......tT..F", "F.RRRRRRRRRRRRRRRR===......TT..F", "F.E.R....B........===..G.....B.F", "F...R.........tT..WWW..........F", "FhH.R..hH.....TT..WWW..VVV.VVV.F", "FHH.R..HH..K....G.WWW........K.F", "F...R.............WWW...B......F", "F.B.R.......hH.....WWW.VVV.VVV.F", "F...R.......HH.....WWW.........F", "F...R..........K...WWW.......B.F", "FtT.R..hH..........WWW.VVV.VVV.F", "FTT.R..HH....tT....WWW.........F", "F...R........TT....WWW..hH.....F", "F...R.....B........===..HH.....F", "F.RRRRRRRRRRRRRRRRR===......tT.F", "F.tTR..........E...===......TT.F", "F.TTR.......hH.....WWW...K.....F", "F...R..hH...HH....WWW.VVVV.VVV.F", "F...R..HH.........WWW..........F", "F...P.........tT..WWW..B...N...F", "F........N....TT..WWW.VVVV.VVV.F", "F..............B..WWW........B.F", "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"]];
 const LV=[
 {name:"Akşehir Çarşısı",ground:"ground_earth",sky:0x9fd3ee,light:0xffffff,tint:0xffffff,trees:["plane","cypress"],market:.55,kidSp:2.0,chase:4.5,map:MAPS[0],pz:{type:"quiz",title:"Ye Kürküm Ye",
 story:"Hoca bir düğüne gündelik elbisesiyle gider, kimse yüzüne bakmaz. Eve dönüp kürkünü giyince başköşeye oturtulur, önüne yemekler dizilir. Hoca kürkünün yenini çorbaya daldırır. Sence ne dedi?",
@@ -225,7 +231,15 @@ const DIFF=[{books:5,kids:1,nbs:1,kidSp:1.5,chase:3,nbR:3.2,nbSp:1.5,steps:["qui
 {books:6,kids:2,nbs:1,kidSp:1.9,chase:3.8,nbR:3.8,nbSp:1.7,steps:["quiz","order"]},
 {books:7,kids:3,nbs:2,kidSp:2.3,chase:4.5,nbR:4.3,nbSp:1.9,steps:["order","words"]},
 {books:8,kids:4,nbs:3,kidSp:2.7,chase:5.2,nbR:5,nbSp:2.1,hay:true,chest:true,steps:["quiz","order","words"]}];
-LV.forEach((l,i)=>Object.assign(l,DIFF[i]));
+LV.forEach((l,i)=>Object.assign(l,DIFF[i],{ch:1}));
+/* ---------- 2. Kısım: Hoca Yolda ---------- */
+LV.push({ch:2,name:"Sivrihisar Bağları",ground:"ground_grass",sky:0xb5e0ee,light:0xfff3dc,tint:0xfff6e8,trees:["pear","cypress","pear"],market:.04,map:MAPS[4],
+  books:6,kids:2,nbs:1,kidSp:2.2,chase:4.6,nbR:3.8,nbSp:1.7,steps:["quiz","order"],rhythm:[20,7],geese:4,hens:3,tags:["koy"],tasks:["hens","dry","fast"],secret:"nohit"});
+const CH=[{n:"1. Kısım: Akşehir",d:"Hoca'nın kitapları Akşehir'e dağıldı."},{n:"2. Kısım: Hoca Yolda",d:"Timur Hoca'yı huzuruna çağırdı. Hoca kitaplarıyla yola çıkıyor."}];
+const chOpen=c=>c===1||prog.stars[3]>0;
+const TASKS={hens:{t:"Kaybolan 3 tavuğu kümese götür",ok:()=>hensIn>=3},dry:{t:"Dereye hiç düşmeden bitir",ok:()=>wetCount===0},
+  fast:{t:"Kitapları 2:30'dan kısa sürede topla",ok:()=>playT<=150},nohit:{t:"Hiç kitap kaptırmadan bitir",ok:()=>hits===0}};
+const STAG={koy:["bulbul","ay","maya","bulmak","acele","yuruyus","dam","testi","hirsiz","kedi","duduk","yorgan"]};
 const KIDV=[["Hi hi! Kitabın bizde Hocam, gel de al!","k_kitap"],["Yakala yakalayabilirsen!","v_kid_yakala"]];
 /* Komşunun sorusu ve Hoca'nın fıkradaki cevabı */
 const DIALOG=[
@@ -259,10 +273,10 @@ const $=i=>document.getElementById(i),G=$("game"),OV=$("ov");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const SOLID="FHTSMOhtsom";
+const SOLID="FHTSMOhtsomVCc";
 let prog={unlocked:0,stars:[0,0,0,0]};
 try{const p=JSON.parse(localStorage.getItem("hocaKitap"));if(p&&p.stars)prog=p}catch(e){}
-const fixProg=()=>{prog.best=prog.best||[[],[],[],[]];prog.name=prog.name||"";prog.hints=prog.hints||{};if(!Array.isArray(prog.sdeck))prog.sdeck=[]};fixProg();
+const fixProg=()=>{prog.best=prog.best||[[],[],[],[]];prog.stars=prog.stars||[];while(prog.stars.length<8)prog.stars.push(0);while(prog.best.length<8)prog.best.push([]);prog.tasks=prog.tasks||{};prog.tdeck=prog.tdeck||{};if(prog.stars[3]>0)prog.unlocked=Math.max(prog.unlocked,4);prog.name=prog.name||"";prog.hints=prog.hints||{};if(!Array.isArray(prog.sdeck))prog.sdeck=[]};fixProg();
 const saveProg=()=>{try{localStorage.setItem("hocaKitap",JSON.stringify(prog))}catch(e){}};
 const fmt=s=>{const m=Math.floor(s/60),r=s-m*60;return m+":"+(r<10?"0":"")+r.toFixed(1)};
 
@@ -300,8 +314,8 @@ new ResizeObserver(resize).observe(G);
 
 /* ---------- Varlıklar (Higgsfield ile üretildi) ---------- */
 const TEXN=["ground_earth","ground_grass","cobble","stone","water","roof","facade_front","facade_side","kilim","book_red","book_green","iznik"];
-const SPRN=["cypress","plane","pear","stall"];
-const SPRH={cypress:4.6,plane:4.0,pear:3.2,stall:2.5};
+const SPRN=["cypress","plane","pear","stall","vine","coop"];
+const SPRH={cypress:4.6,plane:4.0,pear:3.2,stall:2.5,vine:1.35,coop:2.2};
 const T={},SP={};
 const man=new THREE.LoadingManager();
 man.onProgress=(u,l,t)=>{const e=$("loading");if(e)e.textContent=`Akşehir yükleniyor… %${Math.round(l/t*100)}`};
@@ -353,7 +367,7 @@ function sprite(n,tint){const t=SP[n],im=t.image,h=SPRH[n],w=h*im.width/im.heigh
   const m=new THREE.SpriteMaterial({map:t,transparent:true,alphaTest:.08,color:tint||0xffffff});const s=new THREE.Sprite(m);s.center.set(.5,.03);s.scale.set(w,h,1);s.userData.w=w;return s}
 
 /* ---------- Oyun durumu ---------- */
-let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0,lives=3,sniffT=3,hay=null,hayT=8,boost=0,chest=null,chestT=18,arrow=null,curStory=null,gatherT=0,storyRun=null;
+let stalls=[];let L=null,grid=[],W=0,H=0,hoca=null,books=[],kids=[],nbs=[],bridges=[],schools=[],waterT=null,total=0,lvIdx=0,state="title",hits=0,hold=0,celebT=0,P=null,lvTime=0,wetCount=0,lastSec=-1,callT=8,hoofT=0,lives=3,sniffT=3,hens=[],geese=[],hensIn=0,lostN=0,playT=0,rhT=0,rhMode="chase",coop=null,hay=null,hayT=8,boost=0,chest=null,chestT=18,arrow=null,curStory=null,gatherT=0,storyRun=null;
 const drops=[],bubbles=[];
 function solid(i,j,w){if(i<0||j<0||i>=W||j>=H)return true;const c=grid[j][i];return SOLID.includes(c)||(w&&c==="W")}
 const cell=(x,z)=>{const i=Math.round(x),j=Math.round(z);return i>=0&&j>=0&&i<W&&j<H?grid[j][i]:"F"};
@@ -444,7 +458,7 @@ function makeArrow(){const sh=new THREE.Shape();sh.moveTo(0,.42);sh.lineTo(.26,.
   const ring=new THREE.Mesh(new THREE.ShapeGeometry(sh).rotateX(-Math.PI/2).scale(1.75,1,1.75),new THREE.MeshBasicMaterial({color:0x5a3200,transparent:true,opacity:.5,depthWrite:false}));ring.position.y=-.005;
   const g=new THREE.Group();g.add(ring,m);g.renderOrder=2;g.visible=false;return g}
 
-function addKid(i,j,kc){const n=["kid1","kid2","kid3"][kc%3],m=model(n),g=new THREE.Group();g.add(blob(.55),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);kids.push({g,m,x:i,z:j,r:.22,dir:Math.random()*6,wt:0,flee:0,cool:0,walk:0,hop:Math.random()*6,hb:1.2})}
+function addKid(i,j,kc){const n=["kid1","kid2","kid3"][kc%3],m=model(n),g=new THREE.Group();g.add(blob(.55),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);kids.push({g,m,x:i,z:j,hx:i,hz:j,r:.22,dir:Math.random()*6,wt:0,flee:0,cool:0,walk:0,hop:Math.random()*6,hb:1.2})}
 function addNb(i,j,nc){const n=nc%2?"nb_woman":"nb_man",m=model(n),g=new THREE.Group();g.add(blob(.7),m.spin);m.spin.rotation.y=m.yaw;g.position.set(i,0,j);L.add(g);nbs.push({g,m,sex:n==="nb_woman"?"w":"m",x:i,z:j,r:.26,dir:Math.random()*6,wt:0,cool:0,stop:0,hb:1.65})}
 /* ---------- Saman yığını (son bölüm): eşek yerse 1,5 kat hızlanır ---------- */
 let hayMat=null;
@@ -501,6 +515,61 @@ function updChest(dt,t){if(!LV[lvIdx].chest)return;
     const c=$("hLife");c.classList.remove("gain");void c.offsetWidth;c.classList.add("gain");
     say(hoca,"Oh, buz gibi şıra! Canıma can kattı, çok şükür!","",2.8);setTimeout(()=>play("h_sira",1),350);toast(`<span class="ic" style="width:34px;height:34px">${HEART_SVG}</span><span><b>+1 can!</b> Şimdi ${lives} canın var (en çok ${MAXL}).</span>`,2.6);return}
   if(chest.life<=0){L.remove(chest.g);chest=null;chestT=8+Math.random()*6}}
+/* ---------- Sivrihisar: bağ, kümes, tavuklar, kazlar ---------- */
+let vineM=null;
+function vineMats(){if(vineM)return vineM;vineM={leaf:new THREE.MeshLambertMaterial({color:new THREE.Color(0x5f8f2e).convertSRGBToLinear()}),leaf2:new THREE.MeshLambertMaterial({color:new THREE.Color(0x7aa83a).convertSRGBToLinear()}),
+  post:new THREE.MeshLambertMaterial({color:new THREE.Color(0x6b4a2e).convertSRGBToLinear()}),grape:new THREE.MeshLambertMaterial({color:new THREE.Color(0x5b2a6e).convertSRGBToLinear()}),
+  geoL:new THREE.BoxGeometry(1,.62,.46),geoP:new THREE.BoxGeometry(.08,.95,.08),geoG:new THREE.SphereGeometry(.09,6,5)};return vineM}
+function addVine(i,j){const sp=sprite("vine",LV[lvIdx].tint);sp.position.set(i,0,j);sp.scale.multiplyScalar(.92+((i*7+j*3)%4)*.05);L.add(sp);const b=blob(1.1);b.position.set(i,.03,j);L.add(b)}
+function addCoop(ci,cj){const sp=sprite("coop",LV[lvIdx].tint);sp.position.set(ci,0,cj+.15);L.add(sp);const sh=blob(2.2);sh.position.set(ci,.03,cj);L.add(sh);coop={x:ci,z:cj}}
+function henMesh(){const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);const body=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),cmat(0xa85a24));body.scale.set(1,.9,1.3);body.position.y=.2;body.castShadow=true;inner.add(body);
+  const tail=new THREE.Mesh(new THREE.ConeGeometry(.08,.18,6),cmat(0x5a2c10));tail.position.set(0,.3,-.2);tail.rotation.x=-.8;inner.add(tail);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),cmat(0xb8692c));head.position.set(0,.37,.17);inner.add(head);
+  const comb=new THREE.Mesh(box(.03,.07,.09),cmat(0xd2402f));comb.position.set(0,.46,.17);inner.add(comb);
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(.03,.07,5),cmat(0xe8b23a));beak.rotation.x=Math.PI/2;beak.position.set(0,.36,.27);inner.add(beak);
+  const sh=blob(.5);sh.position.y=.01;g.add(sh);return {g,inner}}
+function addHen(i,j){const h=henMesh();h.g.position.set(i,0,j);L.add(h.g);hens.push({g:h.g,inner:h.inner,x:i,z:j,r:.16,st:"wander",dir:Math.random()*6,wt:0,ph:Math.random()*6,hx:i,hz:j})}
+function gooseMesh(){const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);const w=cmat(0xf4f1ea),o=cmat(0xe8902a);
+  const body=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),w);body.scale.set(.85,.8,1.35);body.position.y=.32;body.castShadow=true;inner.add(body);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,.42,6),w);neck.position.set(0,.6,.24);neck.rotation.x=.25;inner.add(neck);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),w);head.position.set(0,.82,.3);inner.add(head);
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(.04,.14,6),o);beak.rotation.x=Math.PI/2;beak.position.set(0,.8,.43);inner.add(beak);
+  [-.08,.08].forEach(x=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.18,4),o);l.position.set(x,.09,0);inner.add(l)});
+  const sh=blob(.7);sh.position.y=.01;g.add(sh);return {g,inner,neck,head,beak}}
+function addGoose(x,z,hx,hz){const m=gooseMesh();m.g.position.set(x,0,z);L.add(m.g);geese.push({...m,x,z,r:.22,hb:1.05,hx,hz,dir:Math.random()*6,wt:0,ph:Math.random()*6,honk:0,cool:2,run:0,face:0})}
+function sfx(kind){if(!AC||muted)return;const t=AC.currentTime,g=AC.createGain();g.connect(master);
+  if(kind==="drum"){[0,.22].forEach((d,k)=>{const o=AC.createOscillator(),e=AC.createGain();o.type="sine";o.frequency.setValueAtTime(k?95:70,t+d);o.frequency.exponentialRampToValueAtTime(40,t+d+.25);e.gain.setValueAtTime(.0001,t+d);e.gain.exponentialRampToValueAtTime(.9,t+d+.01);e.gain.exponentialRampToValueAtTime(.0001,t+d+.35);o.connect(e);e.connect(g);o.start(t+d);o.stop(t+d+.4)})}
+  if(kind==="tek"){[0,.18,.36].forEach((d,k)=>{const o=AC.createOscillator(),e=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(k===2?80:320,t+d);o.frequency.exponentialRampToValueAtTime(k===2?45:180,t+d+.12);e.gain.setValueAtTime(.0001,t+d);e.gain.exponentialRampToValueAtTime(k===2?.9:.35,t+d+.01);e.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(e);e.connect(g);o.start(t+d);o.stop(t+d+.3)})}
+  if(kind==="honk"){[0,.2].forEach(d=>{const o=AC.createOscillator(),o2=AC.createOscillator(),e=AC.createGain();o.type="sawtooth";o2.type="square";o.frequency.setValueAtTime(420,t+d);o.frequency.linearRampToValueAtTime(300,t+d+.16);o2.frequency.setValueAtTime(426,t+d);o2.frequency.linearRampToValueAtTime(305,t+d+.16);e.gain.setValueAtTime(.0001,t+d);e.gain.exponentialRampToValueAtTime(.18,t+d+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(e);o2.connect(e);e.connect(g);o.start(t+d);o2.start(t+d);o.stop(t+d+.2);o2.stop(t+d+.2)})}
+  if(kind==="cluck"){[0,.09,.2].forEach(d=>{const o=AC.createOscillator(),e=AC.createGain();o.type="square";o.frequency.setValueAtTime(900,t+d);o.frequency.exponentialRampToValueAtTime(520,t+d+.06);e.gain.setValueAtTime(.0001,t+d);e.gain.exponentialRampToValueAtTime(.08,t+d+.01);e.gain.exponentialRampToValueAtTime(.0001,t+d+.07);o.connect(e);e.connect(g);o.start(t+d);o.stop(t+d+.08)})}}
+function updRhythm(dt){const lv=LV[lvIdx];if(!lv.rhythm||state!=="play")return;rhT+=dt;const [c,h]=lv.rhythm,len=rhMode==="chase"?c:h;
+  if(rhT>=len){rhT=0;rhMode=rhMode==="chase"?"home":"chase";
+    if(rhMode==="home"){sfx("drum");if(kids[0])say(kids[0],"Davul çaldı, eve dönüyoruz!","kid",1.8);hint("drum",`<span>Davul çalınca çocuklar <b>evlerine döner</b>: kitapları toplamak için en iyi an! Tekrar davul çalınca kovalamaya başlarlar.</span>`,5)}
+    else{sfx("tek");if(kids[0])say(kids[0],"Haydi, yine Hoca'nın peşine!","kid",1.6)}}}
+function updHens(dt){if(!hens.length)return;const play_=state==="play";let lead={x:hoca.x,z:hoca.z};
+  for(const h of hens){h.ph+=dt;if(h.st==="home")continue;
+    if(h.st==="follow"){if(hoca.isFoot&&play_&&h.drop!==1){h.st="wander";h.drop=1;continue}
+      const dx=lead.x-h.x,dz=lead.z-h.z,d=Math.hypot(dx,dz);let sp=0;if(d>.55){sp=Math.min(5.5,d*3.2);move(h,dx/d*sp,dz/d*sp,dt,true);h.g.rotation.y=Math.atan2(dx,dz)}
+      h.inner.position.y=sp>0?Math.abs(Math.sin(h.ph*14))*.05:0;lead={x:h.x,z:h.z};
+      if(coop&&play_&&Math.hypot(h.x-coop.x,h.z-coop.z)<2.4){h.st="home";hensIn++;h.g.visible=false;sfx("cluck");
+        toast(`<span class="ic" style="width:34px;height:34px">${HEN_SVG}</span><span><b>${hensIn}/${hens.length}</b> tavuk kümeste!</span>`,2.2);if(hensIn===hens.length){say(hoca,"Aferin bana! Tavuklar yuvasına kavuştu.","",2.4)}}}
+    else{h.wt-=dt;if(h.wt<=0){h.dir=Math.random()*6.28;h.wt=.8+Math.random()*1.6;if(Math.hypot(h.x-h.hx,h.z-h.hz)>2.5)h.dir=Math.atan2(h.hx-h.x,h.hz-h.z)}
+      const sp=.7;move(h,Math.sin(h.dir)*sp,Math.cos(h.dir)*sp,dt,true);h.g.rotation.y=h.dir;h.inner.rotation.x=Math.sin(h.ph*6)>.7?.4:0;
+      if(play_&&!hoca.isFoot&&Math.hypot(h.x-hoca.x,h.z-hoca.z)<.75){h.st="follow";h.drop=0;sfx("cluck");hint("hen",`<span>Tavuk Hoca'nın peşine takıldı! Onu <b>kümese</b> götür.</span>`,4)}}
+    h.g.position.set(h.x,groundY(h.x,h.z),h.z)}}
+function updGeese(dt){if(!geese.length)return;const play_=state==="play";
+  for(const q of geese){q.ph+=dt;q.cool=Math.max(0,q.cool-dt);q.run=Math.max(0,q.run-dt);const dx=hoca.x-q.x,dz=hoca.z-q.z,d=Math.hypot(dx,dz);let vx=0,vz=0,sp=0;
+    if(play_&&!gathering()&&d<2.4&&q.cool<=0){q.cool=5;q.run=1.6;sfx("honk");say(q,"Ga-ga-gak!","kid",1.2);
+      for(const k of kids)if(Math.hypot(k.x-q.x,k.z-q.z)<10)k.alert=4;hint("goose",`<span>Kazlar Hoca'yı görünce <b>bağırır</b> ve yakındaki çocukları çağırır. Kazlardan uzak dur!</span>`,4.5)}
+    if(q.run>0&&d>.5){vx=dx/d;vz=dz/d;sp=2.3}
+    else{q.wt-=dt;if(q.wt<=0){q.dir=Math.random()*6.28;q.wt=1+Math.random()*2;if(Math.hypot(q.x-q.hx,q.z-q.hz)>2.6)q.dir=Math.atan2(q.hx-q.x,q.hz-q.z)}vx=Math.sin(q.dir);vz=Math.cos(q.dir);sp=.6}
+    if(sp>0){move(q,vx*sp,vz*sp,dt,true);q.face=Math.atan2(vx,vz)}q.g.rotation.y=q.face;
+    q.neck.rotation.x=.25+(q.run>0?.6:0);q.head.position.z=q.run>0?.42:.3;q.beak.position.z=q.run>0?.55:.43;q.inner.position.y=sp>1?Math.abs(Math.sin(q.ph*12))*.05:0;
+    if(play_&&q.run>0&&d<.5&&hoca.stun<=0){hoca.stun=.6;q.run=0}
+    q.g.position.set(q.x,groundY(q.x,q.z),q.z)}}
+function tasksHtml(live){const lv=LV[lvIdx];if(!lv.tasks)return "";const done=prog.tasks[lvIdx]||[],cleared=prog.stars[lvIdx]>0;
+  const row=(id,secret)=>{const T=TASKS[id],had=done.includes(id),now=live&&T.ok();return `<li class="${had?"done":""}">${secret&&!cleared?"<i>Gizli görev: bölümü bir kez bitirince açılır</i>":esc(T.t)}${had?" ✓":""}</li>`};
+  return `<div class="tasks"><b>Görevler</b> <span class="small">(3 görevden 2'si = 1 yıldız)</span><ul>${lv.tasks.map(id=>row(id,false)).join("")}${lv.secret?row(lv.secret,true):""}</ul></div>`}
 function build(idx){
   lvIdx=idx;const lv=LV[idx];
   if(L)scene.remove(L);L=new THREE.Group();scene.add(L);
@@ -511,12 +580,13 @@ function build(idx){
   bridges=findBridges();bridges.forEach(addBridge);
   waterT=T.water.clone();waterT.needsUpdate=true;waterT.wrapS=waterT.wrapT=THREE.RepeatWrapping;waterT.encoding=THREE.sRGBEncoding;
   const wm=new THREE.MeshLambertMaterial({map:waterT}),plane=new THREE.PlaneGeometry(1,1),cob=tmat("cobble"),bank=tmat("stone",1,.2);
-  let mosque=false,ti=0,kc=0,nc=0,bc=0;const bcs=[],kcs=[],ncs=[];
+  let mosque=false,ti=0,kc=0,nc=0,bc=0;const bcs=[],kcs=[],ncs=[],ecs=[],gcs=[];hens=[];geese=[];hensIn=0;lostN=0;playT=0;rhT=0;rhMode="chase";coop=null;
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const c=grid[j][i];
     if(c==="R"||c==="P"){const t=mesh(plane,cob,i,.012,j,false);t.rotation.x=-Math.PI/2;L.add(t)}
     if(c==="W"||c==="="){const pgeo=new THREE.PlaneGeometry(1,1),uv=pgeo.attributes.uv;for(let q=0;q<uv.count;q++)uv.setXY(q,(i+uv.getX(q))/2.5,(-j+uv.getY(q))/2.5);const t=mesh(pgeo,wm,i,.02,j,false);t.rotation.x=-Math.PI/2;L.add(t)}
     if(c==="W")[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dz])=>{const n=grid[j+dz]&&grid[j+dz][i+dx];if(n&&n!=="W"&&n!=="="&&n!=="F"){const e=mesh(box(dx?.12:1.04,.1,dx?1.04:.12),bank,i+dx*.5,.05,j+dz*.5,false);L.add(e)}});
-    const tl="htsom".includes(c),C=c.toUpperCase(),ci=i+.5,cj=j+.5;
+    const tl="htsomc".includes(c),C=c.toUpperCase(),ci=i+.5,cj=j+.5;
+    if(c==="V")addVine(i,j);if(C==="C"&&tl)addCoop(ci,cj);
     if(C==="H"&&tl)addHouse(ci,cj,i+j);
     if(C==="O"&&tl){addSchool(ci,cj);schools.push([ci,cj])}
     if(C==="T"&&tl){const n=lv.trees[(i*7+j*3+ti++)%lv.trees.length];const s=sprite(n,lv.tint);s.position.set(ci,0,cj);L.add(s);const b=blob(n==="cypress"?1.5:2.6);b.position.set(ci,.03,cj);L.add(b)}
@@ -526,6 +596,8 @@ function build(idx){
     if(c==="B")bcs.push([i,j]);
     if(c==="K")kcs.push([i,j]);
     if(c==="N")ncs.push([i,j]);
+    if(c==="E")ecs.push([i,j]);
+    if(c==="G")gcs.push([i,j]);
     if(c==="P"){const g=new THREE.Group(),ride=model("hoca_donkey"),foot=model("hoca_walk");foot.spin.visible=false;ride.yaw=ride.off+Math.PI*.75;foot.yaw=Math.PI*.75;ride.spin.rotation.y=ride.yaw;g.add(blob(1.2),ride.spin,foot.spin);L.add(g);
       const dg=new THREE.Group(),dm=model("donkey");dg.add(blob(1),dm.spin);dg.visible=false;L.add(dg);
       hoca={g,ride,foot,x:i,z:j,r:.3,face:1,inv:0,stun:0,walk:0,foot0:false,isFoot:false,lx:i,lz:j,drip:0,dk:{g:dg,m:dm,x:i,z:j,r:.3,run:0,dir:0,walk:0,wt:0,back:0,face:1}}}
@@ -535,6 +607,8 @@ function build(idx){
   far(bcs,lv.books,P0).forEach(([i,j])=>addBook(i,j,bc++));
   far(kcs,lv.kids,P0).forEach(([i,j])=>addKid(i,j,kc++));
   far(ncs,lv.nbs,P0).forEach(([i,j])=>addNb(i,j,nc++));
+  if(lv.hens)ecs.slice(0,lv.hens).forEach(([i,j])=>addHen(i,j));
+  if(lv.geese)for(let n=0;n<lv.geese;n++){const [i,j]=gcs[n%gcs.length];addGoose(i+(n>1?.6:-.3),j+(n%2?.6:-.4),i,j)}
   arrow=makeArrow();L.add(arrow);hay=null;hayT=7;chest=null;chestT=8;clearBoost();lives=3;sniffT=3.5;cam.zoom=1;cam.updateProjectionMatrix();
   total=books.length;camT.set(hoca.x,0,hoca.z);
   $("hName").textContent=`${idx+1}. ${lv.name}`;hud();
@@ -543,7 +617,7 @@ function hud(){$("hBooks").textContent=`${hold}/${total}`;$("hHearts").innerHTML
 let toastT=0;
 function toast(html,sec=3.2){const t=$("toast");t.innerHTML=html;t.hidden=false;toastT=sec;const h=$("hud").getBoundingClientRect(),g=G.getBoundingClientRect();t.style.top=Math.max(54,h.bottom-g.top+8)+"px"}
 function hint(key,html,sec=4.5){if(prog.hints[key])return;prog.hints[key]=1;saveProg();toast(html,sec)}
-function loseLife(why){lives--;hoca.inv=1.8;play("lose",.8);const c=$("hLife");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");hud();
+function loseLife(why){lives--;lostN++;hoca.inv=1.8;play("lose",.8);const c=$("hLife");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");hud();
   if(why==="kid")setTimeout(()=>{if(state==="play"){say(hoca,"Eyvah, kitabım elimden gitti! Dikkat etmeliyim.","",2.6);play("h_can",1)}},500);
   if(lives<=0){state="over";setTimeout(gameOver,1400)}}
 function gameOver(){if(state!=="over")return;show(`<h2>Hoca çok yoruldu!</h2><p>Bütün canlar bitti. Merak etme, Hoca eşeğine yeniden biniyor.</p><div class="storyc"><p class="kick">Hikâye seni bekliyor</p><h3>${esc(STORIES[curStory].t)}</h3></div><p class="small">İpucu: Altın oku takip et, çocuklardan uzak dur, nehri köprüden geç.</p><div class="row"><button class="btn" id="again">Tekrar dene</button><button class="btn alt" id="menu">Bölümler</button></div>`);
@@ -606,7 +680,7 @@ function spotsFor(n){const out=[];for(const R of [1.7,2.3,2.9])for(let a=0;a<16;
     if(SOLID.includes(c)||c==="W"||c==="F"||pen(x,z,.24,true)>0)continue;if(out.some(p=>Math.hypot(p[0]-x,p[1]-z)<.75))continue;out.push([x,z,an])}
   /* kameraya bakan yarım daireyi öne al */
   out.sort((p,q)=>Math.abs(Math.atan2(Math.sin(p[2]-Math.PI*.25),Math.cos(p[2]-Math.PI*.25)))-Math.abs(Math.atan2(Math.sin(q[2]-Math.PI*.25),Math.cos(q[2]-Math.PI*.25))));return out}
-function startGather(){clearBoost();state="gather";gatherT=0;$("toast").hidden=true;$("stick").hidden=true;joy={x:0,y:0};arrow.visible=false;hoca.inv=0;
+function startGather(){clearBoost();playT=lvTime;state="gather";gatherT=0;$("toast").hidden=true;$("stick").hidden=true;joy={x:0,y:0};arrow.visible=false;hoca.inv=0;
   const ents=[...kids,...nbs],sp=spotsFor(ents.length);ents.forEach((e,i)=>{const p=sp[i]||[hoca.x+Math.sin(i)*2,hoca.z+Math.cos(i)*2];e.tx=p[0];e.tz=p[1];e.flee=0;e.fol=0;e.stop=0});
   say(hoca,"Gelin çocuklar, gelin komşular! Toplanın, size bir hikâye anlatayım.","",3.4);play("v_hoca_ders",1);
   if(AC)loadSnd("n_"+STORIES[curStory].id)}
@@ -645,7 +719,7 @@ function update(dt){
   if(GU.hoca_donkey){const U=GU.hoca_donkey;U.ph.value=hoca.walk*7;U.amp.value+=((moving&&!hoca.isFoot?GAIT.hoca_donkey.amp:0)-U.amp.value)*Math.min(1,dt*10)}
   hoca.g.visible=hoca.inv<=0||state!=="play"&&state!=="over"||Math.floor(t*12)%2===0;
   if(gathering()&&!hoca.isFoot)turn(hoca.ride,-1,-1,dt,4);
-  updHay(dt,t);updChest(dt,t);
+  updHay(dt,t);updChest(dt,t);updRhythm(dt);updHens(dt);updGeese(dt);
   if(toastT>0){toastT-=dt;if(toastT<=0)$("toast").hidden=true}
   /* eşeğin koku oku */
   let nb=null,nd=1e9;for(const b of books)if(b.alive){const d=Math.hypot(b.x-hoca.x,b.z-hoca.z);if(d<nd){nd=d;nb=b}}
@@ -668,11 +742,12 @@ function update(dt){
   /* çocuklar */
   let chasing=0;
   const gat=gathering();
-  for(const k of kids){if(gat){goSpot(k,dt);continue}k.cool=Math.max(0,k.cool-dt);k.flee=Math.max(0,k.flee-dt);
+  for(const k of kids){if(gat){goSpot(k,dt);continue}k.cool=Math.max(0,k.cool-dt);k.alert=Math.max(0,(k.alert||0)-dt);k.flee=Math.max(0,k.flee-dt);
     const dx=hoca.x-k.x,dz=hoca.z-k.z,d=Math.max(.001,Math.hypot(dx,dz));let vx=0,vz=0,sp=lv.kidSp;
     if(state==="celebrate"){if(d>1.1){vx=dx/d;vz=dz/d;sp=2.2}}
     else if(k.flee>0){vx=-dx/d;vz=-dz/d;sp=lv.kidSp*1.1}
-    else if(d<lv.chase&&state==="play"&&hoca.inv<=0&&k.cool<=0){vx=dx/d;vz=dz/d;chasing++;hint("kid",`<img src="ui/kid1.webp" alt=""><span>Yaramaz çocuk geliyor! Yakalarsa kitabını kapar ve <b>bir can</b> gider. Kaç!</span>`)}
+    else if(rhMode==="home"&&!(k.alert>0)&&lv.rhythm&&state==="play"){const hx=k.hx-k.x,hz=k.hz-k.z,hd=Math.hypot(hx,hz);if(hd>.4){vx=hx/hd;vz=hz/hd;sp=lv.kidSp}else{vx=0;vz=0}}
+    else if((d<lv.chase||k.alert>0&&d<lv.chase*1.8)&&state==="play"&&hoca.inv<=0&&k.cool<=0){vx=dx/d;vz=dz/d;chasing++;hint("kid",`<img src="ui/kid1.webp" alt=""><span>Yaramaz çocuk geliyor! Yakalarsa kitabını kapar ve <b>bir can</b> gider. Kaç!</span>`)}
     else{k.wt-=dt;if(k.wt<=0){k.dir=Math.random()*Math.PI*2;k.wt=1+Math.random()*1.5}vx=Math.sin(k.dir);vz=Math.cos(k.dir);sp=1.2}
     if(k.stuck>0){k.stuck-=dt;vx=Math.sin(k.dir);vz=Math.cos(k.dir)}
     const want=sp*dt*(vx||vz?1:0),dm=move(k,vx*sp,vz*sp,dt);
@@ -737,14 +812,18 @@ function title(){state="title";$("splash").hidden=true;
   show(`<h2>Hoca'nın Kitapları</h2>
   <p>Nasreddin Hoca eşeğine yine ters binmiş. Kitapları Akşehir'e dağılmış: hepsini topla, sonra herkes etrafına toplansın, Hoca bir fıkra anlatsın! Her bölümde 30 fıkradan biri rastgele gelir.</p>
   <div class="lesson"><b>"Hocam, neden eşeğe ters biniyorsun?"</b><br>"Önünüzden gitsem size sırtımı dönerim, arkanızdan gitsem siz bana sırtınızı dönersiniz. Böyle binince hep yüz yüzeyiz!"</div>
-  <h3>Bölümler</h3>
-  <div class="lvls">${LV.map((l,i)=>`<button class="lv" data-l="${i}" ${i>prog.unlocked?"disabled":""}><b>${i+1}. ${esc(l.name)}</b><span class="stars">${i>prog.unlocked?"Kilitli":starStr(prog.stars[i])}</span>${prog.best[i][0]?`<span class="small" style="display:block">En iyi ${fmt(prog.best[i][0].t)}</span>`:""}</button>`).join("")}</div>
+  ${CH.map((c,ci)=>{const open=chOpen(ci+1);return `<h3 class="chh">${esc(c.n)}<small>${open?esc(c.d):"1. Kısım'ın son bölümünü bitirince açılır."}</small></h3>
+  <div class="lvls">${LV.map((l,i)=>l.ch!==ci+1?"":`<button class="lv" data-l="${i}" ${i>prog.unlocked||!open?"disabled":""}><b>${i+1}. ${esc(l.name)}</b><span class="stars">${i>prog.unlocked||!open?"Kilitli":starStr(prog.stars[i])}</span>${prog.best[i][0]?`<span class="small" style="display:block">En iyi ${fmt(prog.best[i][0].t)}</span>`:""}</button>`).join("")}</div>`}).join("")}
   <div class="row"><button class="btn alt" id="hp">Nasıl oynanır?</button><button class="btn alt" id="rec">En iyi süreler</button><button class="btn alt" id="home">Ana ekran</button></div>
   <p class="keys">Telefonda sol alttaki joystick'i, bilgisayarda ok tuşlarını ya da WASD'yi kullan. Sesi sağ üstteki düğmeden açıp kapatabilirsin.</p>`);
   OV.querySelectorAll(".lv").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));$("rec").onclick=records;$("home").onclick=splash;$("hp").onclick=()=>help(title)}
-function pickStory(){if(!prog.sdeck.length){let d=shuffle(STORIES.map((_,i)=>i));if(d[0]===curStory)d.push(d.shift());prog.sdeck=d}const k=prog.sdeck.shift();saveProg();return k}
+function pickStory(lv){if(lv&&lv.tags){const tag=lv.tags[0],pool=STORIES.map((s,i)=>STAG[tag].includes(s.id)?i:-1).filter(i=>i>=0);let d=prog.tdeck[tag]||[];d=d.filter(i=>pool.includes(i));if(!d.length){d=shuffle(pool);if(d[0]===curStory)d.push(d.shift())}const k=d.shift();prog.tdeck[tag]=d;saveProg();return k}
+  if(!prog.sdeck.length){let d=shuffle(STORIES.map((_,i)=>i));if(d[0]===curStory)d.push(d.shift());prog.sdeck=d}const k=prog.sdeck.shift();saveProg();return k}
 const HAY_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="18" ry="4" fill="#e7dcc2"/><path d="M5 39C6 22 15 14 24 14s18 8 19 25z" fill="#d9a93a" stroke="#9c6d14" stroke-width="2"/><path d="M12 36l4-14M20 37l2-18M28 37l-1-17M36 36l-4-13M24 14l-3-7M26 14l4-8M22 15l-8-5" stroke="#f3d36b" stroke-width="2" stroke-linecap="round"/></svg>`;
 const CHEST_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="42" rx="19" ry="4" fill="#e7dcc2"/><rect x="6" y="20" width="36" height="20" rx="2" fill="#7a4a24" stroke="#4a2a10" stroke-width="2"/><path d="M6 20c0-9 8-12 18-12s18 3 18 12z" fill="#8a5a2c" stroke="#4a2a10" stroke-width="2"/><rect x="12" y="8.5" width="4" height="31.5" fill="#d9a93a"/><rect x="32" y="8.5" width="4" height="31.5" fill="#d9a93a"/><rect x="21" y="22" width="6" height="7" rx="1" fill="#d9a93a"/></svg>`;
+const DRUM_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="16" rx="15" ry="6" fill="#f3e6c4" stroke="#6b4a2e" stroke-width="2"/><path d="M9 16v16c0 3.3 6.7 6 15 6s15-2.7 15-6V16" fill="#b5402a" stroke="#6b4a2e" stroke-width="2"/><path d="M9 20l8 14M17 20l8 14M25 20l8 14M33 20l6 10" stroke="#e8c25a" stroke-width="1.6"/><path d="M30 4l-6 10M38 6l-10 8" stroke="#6b4a2e" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const GOOSE_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="15" ry="3" fill="#e7dcc2"/><path d="M10 30c0-7 8-10 16-9l4-12c1-3 7-3 7 1v4l6 2-6 1-3 12c3 3 3 9-2 11-6 3-22 2-22-10z" fill="#f4f1ea" stroke="#7a7466" stroke-width="2" stroke-linejoin="round"/><circle cx="34" cy="10" r="1.5" fill="#222"/><path d="M20 41v3M26 41v3" stroke="#e8902a" stroke-width="2.5"/></svg>`;
+const HEN_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="14" ry="3" fill="#e7dcc2"/><path d="M12 28c0-8 6-13 14-13 2-5 8-6 10-2l5 2-5 2c1 4 0 9-3 13-4 6-21 7-21-2z" fill="#a85a24" stroke="#5a2c10" stroke-width="2" stroke-linejoin="round"/><path d="M33 9c1-3 4-3 4 0 1-2 4-1 3 2" fill="#d2402f"/><circle cx="35" cy="14" r="1.4" fill="#222"/><path d="M10 26l-5-6 7 2" fill="#5a2c10"/><path d="M22 39v5M27 39v5" stroke="#e8b23a" stroke-width="2.5"/></svg>`;
 const HEART_SVG=`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.3 5.3 3.2 1.6-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="#ff5a5a"/></svg>`;
 const ARROW_SVG=`<svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="18" ry="7" fill="#e7dcc2"/><path d="M24 6l13 15h-7v16H18V21h-7z" fill="#ffc83a" stroke="#7a4a00" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const RIVER_SVG=`<svg viewBox="0 0 48 48"><path d="M2 30c8-4 12 4 22 0s14-4 22 0v14H2z" fill="#4aa3d8"/><path d="M6 28q18-22 36 0" fill="none" stroke="#a08c6a" stroke-width="7"/><path d="M15 28q9-10 18 0" fill="#4aa3d8"/></svg>`;
@@ -753,13 +832,16 @@ function goalsHtml(){const lv=LV[lvIdx];return `<div class="goals">
   <div class="goal"><img src="ui/book.webp" alt=""><span><b>${total} kitap</b>Bunları topla</span></div>
   <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Dikkatli ol</span></div>
   <div class="goal"><img src="ui/kid1.webp" alt=""><span><b>${kids.length} yaramaz çocuk</b>Kitap kapar, can alır</span></div>
-  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>${nbs.length} meraklı komşu</b>Lafa tutar</span></div>${lv.hay?`<div class="goal"><span class="ic">${HAY_SVG}</span><span><b>Saman yığını</b>Eşek yerse 1,5 kat hızlanır</span></div>`:""}${lv.chest?`<div class="goal"><span class="ic">${CHEST_SVG}</span><span><b>Şıra sandığı</b>Hoca içerse +1 can (en çok 5)</span></div>`:""}</div>`}
-function startLevel(i,keep){if(!keep||curStory==null)curStory=pickStory();build(i);state="intro";const lv=LV[i],S=STORIES[curStory];$("cap").hidden=true;$("toast").hidden=true;
+  <div class="goal"><img src="ui/nb_man.webp" alt=""><span><b>${nbs.length} meraklı komşu</b>Lafa tutar</span></div>${lv.rhythm?`<div class="goal"><span class="ic">${DRUM_SVG}</span><span><b>Davul</b>Çalınca çocuklar eve döner</span></div>`:""}${lv.geese?`<div class="goal"><span class="ic">${GOOSE_SVG}</span><span><b>${lv.geese} kaz</b>Bağırıp çocukları çağırır</span></div>`:""}${lv.hay?`<div class="goal"><span class="ic">${HAY_SVG}</span><span><b>Saman yığını</b>Eşek yerse 1,5 kat hızlanır</span></div>`:""}${lv.chest?`<div class="goal"><span class="ic">${CHEST_SVG}</span><span><b>Şıra sandığı</b>Hoca içerse +1 can (en çok 5)</span></div>`:""}</div>`}
+function startLevel(i,keep){if(!keep||curStory==null)curStory=pickStory(LV[i]);build(i);state="intro";const lv=LV[i],S=STORIES[curStory];$("cap").hidden=true;$("toast").hidden=true;
   if(AC)loadSnd("n_"+S.id);
-  const card=()=>{state="intro";show(`<h2>${i+1}. ${esc(lv.name)}</h2><div class="storyc"><p class="kick">Bu bölümün hikâyesi</p><h3>${esc(S.t)}</h3><p>${esc(S.teaser)}</p></div>${goalsHtml()}
+  const card=()=>{state="intro";show(`<h2>${i+1}. ${esc(lv.name)}</h2><div class="storyc"><p class="kick">Bu bölümün hikâyesi</p><h3>${esc(S.t)}</h3><p>${esc(S.teaser)}</p></div>${goalsHtml()}${tasksHtml(false)}
     ${prog.best[i][0]?`<p class="small">Bu bölümün rekoru: <b>${fmt(prog.best[i][0].t)}</b> (${esc(prog.best[i][0].n)})</p>`:""}<div class="row"><button class="btn" id="go">Başla</button><button class="btn alt" id="hlp">Nasıl oynanır?</button><button class="btn alt" id="back">Bölümler</button></div>`);
     $("go").onclick=()=>{state="play";hideOv()};$("back").onclick=title;$("hlp").onclick=()=>help(card)};
-  if(!prog.hints.tut){prog.hints.tut=1;saveProg();help(card)}else card()}
+
+  const first=lv.ch===2&&!prog.hints.ch2intro;
+  const go=()=>{if(!prog.hints.tut){prog.hints.tut=1;saveProg();help(card)}else card()};
+  if(first){prog.hints.ch2intro=1;saveProg();state="intro";show(`<p class="kick" style="margin:0;font-weight:800;color:#b5770d">${esc(CH[1].n)}</p><h2>Hoca Yolda</h2><div class="storyc"><p>Bir sabah Akşehir'e Timur'dan bir haberci geldi: <b>"Hoca, kitaplarını al da huzuruma gel!"</b></p><p>Hoca eşeğine yine ters bindi ve yola çıktı. Ama yol uzun, kitaplar da her durakta dağılıyor! İlk durak: Hoca'nın doğduğu köy, <b>Sivrihisar</b>.</p></div><div class="row"><button class="btn" id="chgo">Yola çık</button></div>`);$("chgo").onclick=go}else go()}
 function help(after){const prev=state;state="help";show(`<h2>Nasıl oynanır?</h2>
   <div class="ctl">${STICK_SVG}<p><b>Hoca'yı yönlendirmek için</b> sol alttaki <b>joystick</b>'i parmağınla istediğin yöne sürükle.<br><span class="small">Bilgisayarda: <span class="kbd">↑</span><span class="kbd">↓</span><span class="kbd">←</span><span class="kbd">→</span> ya da <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></span></p></div>
   <h3>Haritada neler var?</h3><div class="legend">
@@ -771,12 +853,15 @@ function help(after){const prev=state;state="help";show(`<h2>Nasıl oynanır?</h
   <div class="goal"><img src="ui/donkey.webp" alt=""><span><b>Kaçan eşek</b>Hoca ıslanınca eşek kaçar. Hoca yaya yürür, eşek dönünce yeniden biner.</span></div>
   <div class="goal"><span class="ic">${HAY_SVG}</span><span><b>Saman yığını (son bölüm)</b>Rastgele bir yerde belirir, kısa süre sonra kaybolur. Eşek yerse 8 saniye boyunca 1,5 kat hızlı koşar.</span></div>
   <div class="goal"><span class="ic">${CHEST_SVG}</span><span><b>Şıra sandığı (son bölüm)</b>Ara sıra belirir. Hoca sandığa varıp şıra içerse bir can kazanır; en çok 5 can olabilir.</span></div>
+  <div class="goal"><span class="ic">${DRUM_SVG}</span><span><b>Davul (2. Kısım)</b>Davul çalınca çocuklar evlerine döner, tekrar çalınca kovalamaya başlar. Kitapları toplamanın en iyi zamanı!</span></div>
+  <div class="goal"><span class="ic">${GOOSE_SVG}</span><span><b>Kazlar (Sivrihisar)</b>Hoca yaklaşınca bağırır, Hoca'yı bir an durdurur ve yakındaki çocukları çağırır.</span></div>
+  <div class="goal"><span class="ic">${HEN_SVG}</span><span><b>Kaybolan tavuklar (Sivrihisar)</b>Tavuğa dokununca Hoca'nın peşine takılır. Kümese götürürsen bir görev tamamlanır.</span></div>
   <div class="goal"><span class="ic">${HEART_SVG}</span><span><b>3 can</b>Can gidince Hoca yanıp söner. Canlar biterse bölüm baştan başlar.</span></div>
   <div class="goal"><img src="ui/hoca_donkey.webp" alt=""><span><b>Hikâye ve sorular</b>Hoca'nın anlattığı fıkrayı iyi dinle: ardından o hikâyeden sorular gelir. 30 fıkra var!</span></div>
   </div><div class="row"><button class="btn" id="ok">Anladım</button></div>`);
   $("ok").onclick=()=>{state=prev;if(after)after();else{hideOv();if(state==="paused")state="play"}}}
 $("help").onclick=()=>{if(state!=="play")return;state="paused";help(()=>{state="play";hideOv()})};
-function pause(){if(state!=="play")return;state="paused";show(`<h2>Mola</h2><p>Hoca eşeğinden inmeden bir nefes alıyor.</p><div class="row"><button class="btn" id="res">Devam et</button><button class="btn alt" id="rst">Baştan başla</button><button class="btn alt" id="menu">Bölümler</button></div>`);
+function pause(){if(state!=="play")return;state="paused";show(`<h2>Mola</h2><p>Hoca eşeğinden inmeden bir nefes alıyor.</p>${LV[lvIdx].tasks?`<p class="small">Kümesteki tavuk: <b>${hensIn}/${hens.length}</b> · Dereye düşme: <b>${wetCount}</b> · Süre: <b>${fmt(lvTime)}</b></p>`:""}${tasksHtml(true)}<div class="row"><button class="btn" id="res">Devam et</button><button class="btn alt" id="rst">Baştan başla</button><button class="btn alt" id="menu">Bölümler</button></div>`);
   $("res").onclick=()=>{state="play";hideOv()};$("rst").onclick=()=>startLevel(lvIdx,true);$("menu").onclick=title}
 $("pause").onclick=pause;
 $("snd").onclick=()=>{initAudio();setMute(!muted)};
@@ -828,18 +913,20 @@ function celebrate(){state="celebrate";celebT=3.4;hideOv();$("stick").hidden=tru
 function table(i,hl){const b=prog.best[i];if(!b.length)return `<p class="small">Henüz süre yok.</p>`;
   return `<table class="rt"><thead><tr><th>#</th><th>Oyuncu</th><th>Süre</th><th>Yıldız</th></tr></thead><tbody>${b.map((r,k)=>`<tr${k===hl?' class="me"':""}><td>${k+1}</td><td>${esc(r.n)}</td><td>${fmt(r.t)}</td><td class="stars">${starStr(r.s)}</td></tr>`).join("")}</tbody></table>`}
 function records(){state="title";show(`<h2>En iyi süreler</h2><p class="small">Her bölümün en hızlı 5 süresi, bu cihazda saklanır.</p>${LV.map((l,i)=>`<h3>${i+1}. ${esc(l.name)}</h3>${table(i,-1)}`).join("")}<div class="row"><button class="btn" id="bk">Geri</button><button class="btn alt" id="clr">Süreleri sil</button></div>`);
-  $("bk").onclick=title;$("clr").onclick=()=>{const b=$("clr");if(b.dataset.ok){prog.best=[[],[],[],[]];saveProg();records()}else{b.dataset.ok=1;b.textContent="Emin misin? Tekrar dokun"}}}
+  $("bk").onclick=title;$("clr").onclick=()=>{const b=$("clr");if(b.dataset.ok){prog.best=LV.map(()=>[]);saveProg();records()}else{b.dataset.ok=1;b.textContent="Emin misin? Tekrar dokun"}}}
 function levelDone(){state="done";play("win",.9);
   let s=Math.min(3,Math.max(1,lives));if(P.mist>=2)s--;s=Math.max(1,s);
+  const lvd=LV[lvIdx];let tdone=[];if(lvd.tasks){tdone=[...lvd.tasks,lvd.secret].filter(id=>id&&TASKS[id].ok()&&(id!==lvd.secret||prog.stars[lvIdx]>0));
+    const main=lvd.tasks.filter(id=>tdone.includes(id)).length;s=1+(main>=2?1:0)+(lostN===0||P.mist===0?1:0);prog.tasks[lvIdx]=[...new Set([...(prog.tasks[lvIdx]||[]),...tdone])]}
   prog.stars[lvIdx]=Math.max(prog.stars[lvIdx],s);prog.unlocked=Math.max(prog.unlocked,Math.min(LV.length-1,lvIdx+1));saveProg();
-  const t=Math.round(lvTime*10)/10,b=prog.best[lvIdx],qual=b.length<5||t<b[b.length-1].t,top=!b.length||t<b[0].t,last=lvIdx===LV.length-1;
-  const body=()=>`<h2>${last?"Akşehir uslandı!":"Bölüm tamam!"}</h2><p class="stars" style="font-size:34px">${starStr(s)}</p>
+  const t=Math.round(lvTime*10)/10,b=prog.best[lvIdx],qual=b.length<5||t<b[b.length-1].t,top=!b.length||t<b[0].t,last=lvIdx===LV.length-1||LV[lvIdx+1].ch!==LV[lvIdx].ch,chEnd=lvIdx===3;
+  const body=()=>`<h2>${chEnd?"Akşehir uslandı!":last?"Kısım tamam!":"Bölüm tamam!"}</h2><p class="stars" style="font-size:34px">${starStr(s)}</p>
   <p class="big">${fmt(t)}${top?' <span class="rec">Yeni rekor!</span>':""}</p>
-  <p>Kalan can: <b>${lives}</b> · Kaptırılan kitap: <b>${hits}</b> · Nehre düşme: <b>${wetCount}</b> · Soru hatası: <b>${P.mist}</b></p><div class="storyc"><p class="kick">Öğrendiğimiz hikâye</p><h3>${esc(STORIES[curStory].t)}</h3><p>${esc(STORIES[curStory].lesson)}</p></div>`;
+  <p>Kalan can: <b>${lives}</b> · Kaptırılan kitap: <b>${hits}</b> · Nehre düşme: <b>${wetCount}</b> · Soru hatası: <b>${P.mist}</b></p>${lvd.tasks?`<div class="tasks"><b>Görevler</b><ul>${[...lvd.tasks,lvd.secret].map(id=>`<li class="${tdone.includes(id)?"done":""}">${id===lvd.secret&&!(prog.stars[lvIdx]>0)?"<i>Gizli görev</i>":esc(TASKS[id].t)}${tdone.includes(id)?" ✓":""}</li>`).join("")}</ul></div>`:""}<div class="storyc"><p class="kick">Öğrendiğimiz hikâye</p><h3>${esc(STORIES[curStory].t)}</h3><p>${esc(STORIES[curStory].lesson)}</p></div>`;
   const after=hl=>{show(body()+`<h3>En iyi süreler</h3>${table(lvIdx,hl)}
-  ${last?`<p>Bütün çocuklar artık uslu, komşular da Hoca'yı rahat bırakıyor. Toplam yıldız: <b>${prog.stars.reduce((a,b)=>a+b,0)} / ${LV.length*3}</b></p>`:`<p class="small">Sıradaki: ${esc(LV[lvIdx+1].name)}</p>`}
-  <div class="row">${last?`<button class="btn" id="menu">Bölümler</button>`:`<button class="btn" id="nx">Sonraki bölüm</button><button class="btn alt" id="menu">Bölümler</button>`}<button class="btn alt" id="rp">Tekrar oyna</button></div>`);
-    $("menu").onclick=title;$("rp").onclick=()=>startLevel(lvIdx);if(!last)$("nx").onclick=()=>startLevel(lvIdx+1)};
+  ${last?`<p>${chEnd?"Bütün çocuklar artık uslu, komşular da Hoca'yı rahat bırakıyor.":"Hoca bu kısmı da tamamladı!"} Toplam yıldız: <b>${prog.stars.reduce((a,b)=>a+b,0)} / ${LV.length*3}</b></p>${chEnd&&LV[4]?`<div class="storyc"><p class="kick">Yeni kısım açıldı</p><h3>${esc(CH[1].n)}</h3><p>Timur'dan bir haberci geldi. Hoca kitaplarıyla yola çıkıyor!</p></div>`:""}`:`<p class="small">Sıradaki: ${esc(LV[lvIdx+1].name)}</p>`}
+  <div class="row">${last?`${chEnd&&LV[4]?`<button class="btn" id="nx2">2. Kısım'a başla</button>`:""}<button class="btn${chEnd&&LV[4]?" alt":""}" id="menu">Bölümler</button>`:`<button class="btn" id="nx">Sonraki bölüm</button><button class="btn alt" id="menu">Bölümler</button>`}<button class="btn alt" id="rp">Tekrar oyna</button></div>`);
+    $("menu").onclick=title;$("rp").onclick=()=>startLevel(lvIdx);if(!last)$("nx").onclick=()=>startLevel(lvIdx+1);if($("nx2"))$("nx2").onclick=()=>startLevel(4)};
   if(!qual){after(-1);return}
   show(body()+`<form id="nf"><label for="nm"><b>Süren tabloya girdi! Adını yaz:</b></label><div class="row" style="margin-top:6px"><input id="nm" maxlength="14" autocomplete="nickname" value="${esc(prog.name)}" placeholder="Adın"><button class="btn">Kaydet</button></div></form>`);
   const nm=$("nm");nm.focus({preventScroll:true});
